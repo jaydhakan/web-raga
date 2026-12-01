@@ -7,8 +7,12 @@ import { PackageCard } from '@/components/packages/PackageCard';
 import { travelPackages } from '@/data/packages';
 import { pageSeo } from '@/data/seo';
 import { getPackageCategories, getTravelKinds } from '@/utils/packageUtils';
+import { destinationCount, pricePlanCount, tripCount } from '@/utils/stats';
 
-const travelTypeFilters = ['Domestic', 'International', 'Group', 'Honeymoon'] as const;
+// Only offer chips that return at least one trip (no Domestic packages today).
+const travelTypeFilters = (['Domestic', 'International', 'Group', 'Honeymoon'] as const).filter((type) =>
+  travelPackages.some((item) => getTravelKinds(item).includes(type)),
+);
 
 export function PackagesPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -16,10 +20,6 @@ export function PackagesPage() {
   const [activeTravelType, setActiveTravelType] = useState('All');
 
   const categories = useMemo(() => ['All', ...getPackageCategories()], []);
-  const variantCount = useMemo(
-    () => travelPackages.reduce((total, item) => total + item.variants.length, 0),
-    [],
-  );
 
   const filteredPackages = useMemo(() => {
     const normalizedSearch = searchTerm.trim().toLowerCase();
@@ -79,15 +79,15 @@ export function PackagesPage() {
             </p>
             <div className="mt-5 grid grid-cols-2 gap-3 text-sm font-bold text-raga-pine sm:grid-cols-4">
               <div>
-                <p className="font-display text-3xl text-raga-ink">{travelPackages.length}</p>
+                <p className="font-display text-3xl text-raga-ink">{tripCount}</p>
                 Trips
               </div>
               <div>
-                <p className="font-display text-3xl text-raga-ink">{variantCount}</p>
+                <p className="font-display text-3xl text-raga-ink">{pricePlanCount}</p>
                 Price plans
               </div>
               <div>
-                <p className="font-display text-3xl text-raga-ink">6</p>
+                <p className="font-display text-3xl text-raga-ink">{destinationCount}</p>
                 Destinations
               </div>
               <div>

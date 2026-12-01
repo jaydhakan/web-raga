@@ -948,7 +948,7 @@ const onSubmit = (e: FormEvent<HTMLFormElement>) => {
 ---
 
 #### 003 — Honest labels and data-driven numbers
-- **Status:** TODO · **Severity:** P2 (contains P1 F-07) · **Area:** copy / states
+- **Status:** DONE (session 1) · Notes: the detail aside says "Popular choice" (the site's existing Standard badge) instead of the plan's "Most booked", which is a booking-stats claim with no source; owner can confirm "Most booked". Q4 ("Verified travel partner") and Q5 (Google rating) stay open with `TODO(owner)` markers in `HeroSection.tsx`, `homeContent.ts` and `site.ts` (`googleRating`). `destinationCount` counts distinct `country` values (5). The card's WhatsApp button still wraps at 1440 (F-06, plan 012) · **Severity:** P2 (contains P1 F-07) · **Area:** copy / states
 - **Findings:** F-07, F-08, F-09, F-10, F-11, F-45 · **Depends on:** none · **Scope:** 6 files, ~120 lines
 
 **Steps**
@@ -1636,7 +1636,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 001 | Navbar: tablet fix, dialog menu, scroll states | P1 | F-01, F-12, F-49 | — | DONE |
 | 002a | Contact: honest submit, no data loss, no dev copy | P1 | F-02, F-03, F-04, F-19 | (007) | DONE |
 | 002b | Contact: steppers, comfort radio, budget ranges, toast, check | P2 | (A-30, A-31) | 002a | DONE |
-| 003 | Honest labels and data-driven numbers | P1/P2 | F-07–F-11, F-45 | — | TODO |
+| 003 | Honest labels and data-driven numbers | P1/P2 | F-07–F-11, F-45 | — | DONE |
 | 004 | App shell: h1s, skip link, errors, suspense, scroll, sticky | P1 | F-05*, F-13–F-16, F-21, F-23 | — | TODO |
 | 006 | Tokens, type scale, contrast, fonts (006a/006b) | P1 | F-20, F-22, F-24, F-37, F-38, F-44, F-47, F-59 | — | TODO |
 | 007 | Button system + CTA vocabulary | P1 | F-07, F-28, F-29, F-53 | 006 | TODO |

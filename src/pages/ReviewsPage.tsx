@@ -6,10 +6,9 @@ import { ContactCtaSection } from '@/components/sections/ContactCtaSection';
 import { siteConfig } from '@/constants/site';
 import { pageSeo } from '@/data/seo';
 import { testimonials } from '@/data/testimonials';
+import { reviewCount } from '@/utils/stats';
 
 export function ReviewsPage() {
-  const averageRating = testimonials.reduce((sum, item) => sum + item.rating, 0) / testimonials.length;
-
   return (
     <>
       <Seo {...pageSeo.reviews} />
@@ -28,10 +27,17 @@ export function ReviewsPage() {
                 ))}
               </div>
               <p className="mt-3 font-display text-3xl font-semibold text-raga-ink">
-                {averageRating.toFixed(1)}{' '}
-                <span className="text-base font-sans font-bold text-raga-ink/60">
-                  · {testimonials.length} reviews
-                </span>
+                {siteConfig.googleRating ? (
+                  <>
+                    ★ {siteConfig.googleRating.value} on Google{' '}
+                    <span className="text-base font-sans font-bold text-raga-ink/60">· {siteConfig.googleRating.count} reviews</span>
+                  </>
+                ) : (
+                  <>
+                    {reviewCount} five-star reviews shown{' '}
+                    <span className="text-base font-sans font-bold text-raga-ink/60">· read them all on Google</span>
+                  </>
+                )}
               </p>
               <p className="mt-2 text-sm font-bold text-raga-pine">{siteConfig.name}</p>
               <p className="text-sm text-raga-ink/60">{siteConfig.address}</p>

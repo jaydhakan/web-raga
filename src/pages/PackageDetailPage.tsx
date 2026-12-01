@@ -92,7 +92,9 @@ export function PackageDetailPage() {
           </div>
 
           <aside className="rounded-premium border border-white/12 bg-raga-ivory p-6 text-raga-ink shadow-glow lg:sticky lg:top-28">
-            <p className="text-xs font-bold uppercase tracking-[0.28em] text-raga-rust">Popular this season</p>
+            <p className="text-xs font-bold uppercase tracking-[0.28em] text-raga-rust">
+              {selectedVariant.variantName === 'Standard' ? 'Popular choice' : 'Selected comfort level'}
+            </p>
             <h2 className="mt-3 font-display text-4xl font-semibold">{selectedVariant.variantName}</h2>
             <p className="mt-2 text-3xl font-extrabold text-raga-pine">{getDisplayPrice(selectedVariant)}</p>
             {selectedVariant.actualPrice && selectedVariant.discountedPrice ? (
@@ -115,7 +117,7 @@ export function PackageDetailPage() {
               className="focus-ring mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-raga-pine px-6 py-3 text-sm font-extrabold text-raga-ivory shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-raga-forest hover:shadow-glow"
             >
               <MessageCircle className="mr-2" size={18} aria-hidden="true" />
-              Check Availability
+              Get price on WhatsApp
             </a>
             <p className="mt-4 text-center text-xs font-semibold leading-5 text-raga-ink/48">
               Includes package, variant, duration, and price. No hidden charges in the final quote.

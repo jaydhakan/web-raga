@@ -3,6 +3,7 @@ import { Button } from '@/components/common/Button';
 import { Container } from '@/components/common/Container';
 import { usePausedOnReducedMotion } from '@/hooks/usePausedOnReducedMotion';
 import { mediaUrl } from '@/utils/media';
+import { pricePlanCount, tripCount } from '@/utils/stats';
 import { getGeneralTripPlanningWhatsAppUrl } from '@/utils/whatsapp';
 
 // Previous hero (Anderson Bridge) is still on the media host as videos/hero-anderson-bridge.*
@@ -50,6 +51,7 @@ export function HeroSection() {
             package variants, transparent inclusions, and WhatsApp-first planning support.
           </p>
           <div className="mt-6 flex flex-wrap gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-white/82">
+            {/* TODO(owner): §11 Q4. Name the verifier (IATA, TAAI, ...) or replace with "Since 2012". */}
             <span className="inline-flex items-center gap-2 rounded-full bg-white/14 px-3 py-2">
               <ShieldCheck size={14} aria-hidden="true" /> Verified travel partner
             </span>
@@ -78,8 +80,8 @@ export function HeroSection() {
             Free consultation. Transparent inclusions before payment. Best time to book: before peak-season rooms fill up.
           </p>
           <div className="mt-10 grid max-w-2xl grid-cols-3 gap-3 border-t border-white/18 pt-6 text-sm font-bold text-white/76 sm:gap-4">
-            <span className="rounded-brand bg-white/10 p-3"><strong className="block font-display text-3xl text-white">6</strong> curated routes</span>
-            <span className="rounded-brand bg-white/10 p-3"><strong className="block font-display text-3xl text-white">20+</strong> price variants</span>
+            <span className="rounded-brand bg-white/10 p-3"><strong className="block font-display text-3xl text-white">{tripCount}</strong> curated routes</span>
+            <span className="rounded-brand bg-white/10 p-3"><strong className="block font-display text-3xl text-white">{pricePlanCount}</strong> price variants</span>
             <span className="rounded-brand bg-white/10 p-3"><strong className="block font-display text-3xl text-white">24/7</strong> trip support</span>
           </div>
         </div>

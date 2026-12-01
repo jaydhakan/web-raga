@@ -43,6 +43,7 @@ export const whyChooseItems: WhyChooseItem[] = [
 ];
 
 export const trustBadges = [
+  // TODO(owner): §11 Q4. Name the verifier (IATA, TAAI, ...) or replace with 'Since 2012'.
   'Verified travel partner',
   '24/7 travel support',
   'Custom itineraries',

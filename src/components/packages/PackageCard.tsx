@@ -89,7 +89,7 @@ export function PackageCard({ item }: PackageCardProps) {
         {/* relative z-10 lifts both buttons above the stretched-link overlay */}
         <div className="relative z-10 mt-5 grid items-stretch gap-3 sm:grid-cols-2">
           <Button href={`/packages/${item.slug}`} variant="secondary" className="w-full">
-            Check Availability
+            View trip
           </Button>
           <a
             href={whatsappUrl}
@@ -98,7 +98,7 @@ export function PackageCard({ item }: PackageCardProps) {
             className="focus-ring inline-flex w-full min-h-12 items-center justify-center rounded-full bg-raga-pine px-6 py-3 text-sm font-extrabold text-raga-ivory shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-raga-forest hover:shadow-glow"
           >
             <MessageCircle className="mr-2" size={17} aria-hidden="true" />
-            Get Best Price
+            Get price on WhatsApp
           </a>
         </div>
         <p className="relative z-10 mt-3 text-center text-xs font-bold text-raga-ink/48">

@@ -4,6 +4,7 @@ import { Container } from '@/components/common/Container';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { siteConfig } from '@/constants/site';
 import { testimonials } from '@/data/testimonials';
+import { reviewCount } from '@/utils/stats';
 
 const FEATURED_IDS = ['review-rajat-bohara', 'review-aryan-padalia', 'review-ronit-vangani', 'review-harsh-parikh'];
 
@@ -11,7 +12,6 @@ export function TestimonialsSection() {
   const featured = FEATURED_IDS.map((id) => testimonials.find((item) => item.id === id)).filter(
     (item): item is (typeof testimonials)[number] => Boolean(item),
   );
-  const averageRating = testimonials.reduce((sum, item) => sum + item.rating, 0) / testimonials.length;
 
   return (
     <section className="section-shell border-y border-raga-ink/8 bg-raga-ivory">
@@ -29,10 +29,17 @@ export function TestimonialsSection() {
               ))}
             </div>
             <p className="mt-3 font-display text-3xl font-semibold text-raga-ink">
-              {averageRating.toFixed(1)}{' '}
-              <span className="text-base font-sans font-bold text-raga-ink/60">
-                · {testimonials.length} reviews
-              </span>
+              {siteConfig.googleRating ? (
+                <>
+                  ★ {siteConfig.googleRating.value} on Google{' '}
+                  <span className="text-base font-sans font-bold text-raga-ink/60">· {siteConfig.googleRating.count} reviews</span>
+                </>
+              ) : (
+                <>
+                  {reviewCount} five-star reviews shown{' '}
+                  <span className="text-base font-sans font-bold text-raga-ink/60">· read them all on Google</span>
+                </>
+              )}
             </p>
             <p className="mt-1 text-sm text-raga-ink/60">{siteConfig.address}</p>
             <a
