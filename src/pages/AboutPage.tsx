@@ -12,6 +12,7 @@ export function AboutPage() {
       <section className="section-shell">
         <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <SectionHeading
+            as="h1"
             eyebrow="About RAGA International"
             title="International travel planning with a human point of view."
             description="RAGA International helps travellers choose the right destination, hotel tier, sightseeing pace, and package variant without feeling overwhelmed."

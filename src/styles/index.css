@@ -19,7 +19,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   -webkit-tap-highlight-color: rgba(200, 154, 76, 0.18);
 }
 
@@ -169,6 +169,12 @@ img {
 }
 @keyframes check-draw {
   to { stroke-dashoffset: 0; }
+}
+
+/* Suspense fallback bar (RouteProgress) */
+@keyframes route-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(0.8); }
 }
 
 /* Lock page scroll while the menu sheet is open */

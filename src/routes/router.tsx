@@ -2,6 +2,7 @@ import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { HomePage } from '@/pages/HomePage';
+import { RouteError } from '@/pages/RouteError';
 
 const AboutPage = lazy(() =>
   import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage })),
@@ -32,18 +33,24 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <AppLayout />,
-    errorElement: <NotFoundPage />,
+    // Fallback if the layout itself fails; page errors are caught below, inside the layout.
+    errorElement: <RouteError />,
     children: [
-      { index: true, element: <HomePage /> },
-      { path: 'packages', element: <PackagesPage /> },
-      { path: 'packages/:slug', element: <PackageDetailPage /> },
-      { path: 'gallery', element: <GalleryPage /> },
-      { path: 'reviews', element: <ReviewsPage /> },
-      { path: 'about', element: <AboutPage /> },
-      { path: 'faq', element: <FaqPage /> },
-      { path: 'contact', element: <ContactPage /> },
-      { path: '404', element: <NotFoundPage /> },
-      { path: '*', element: <NotFoundPage /> },
+      {
+        errorElement: <RouteError />,
+        children: [
+          { index: true, element: <HomePage /> },
+          { path: 'packages', element: <PackagesPage /> },
+          { path: 'packages/:slug', element: <PackageDetailPage /> },
+          { path: 'gallery', element: <GalleryPage /> },
+          { path: 'reviews', element: <ReviewsPage /> },
+          { path: 'about', element: <AboutPage /> },
+          { path: 'faq', element: <FaqPage /> },
+          { path: 'contact', element: <ContactPage /> },
+          { path: '404', element: <NotFoundPage /> },
+          { path: '*', element: <NotFoundPage /> },
+        ],
+      },
     ],
   },
 ]);

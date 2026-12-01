@@ -13,6 +13,7 @@ export function FaqSection({ preview = false }: FaqSectionProps) {
     <section className="section-shell">
       <Container>
         <SectionHeading
+          as={preview ? 'h2' : 'h1'}
           eyebrow="Before you book"
           title={preview ? 'Quick answers for new travellers' : 'Frequently asked questions'}
           description="Straight answers on customization, pricing, group travel, and how the enquiry process works."

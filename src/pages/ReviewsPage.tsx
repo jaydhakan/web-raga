@@ -16,6 +16,7 @@ export function ReviewsPage() {
         <Container>
           <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
             <SectionHeading
+              as="h1"
               eyebrow="Google reviews"
               title="What travellers say, straight from Google."
               description="Every review below is real and publicly visible on our Google Business Profile — nothing written for this page."

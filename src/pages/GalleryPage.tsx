@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Play, X } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Seo } from '@/components/common/Seo';
 import { Container } from '@/components/common/Container';
 import { SectionHeading } from '@/components/common/SectionHeading';
@@ -9,6 +9,17 @@ import { pageSeo } from '@/data/seo';
 
 export function GalleryPage() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const isOpen = activeIndex !== null;
+
+  // Interim fix until the <dialog> lightbox (plan 015): focus moves in on open, back on close.
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    closeButtonRef.current?.focus();
+    return () => openerRef.current?.focus();
+  }, [isOpen]);
 
   const close = useCallback(() => setActiveIndex(null), []);
   const showPrev = useCallback(
@@ -46,6 +57,7 @@ export function GalleryPage() {
       <section className="section-shell">
         <Container>
           <SectionHeading
+            as="h1"
             eyebrow="Traveller photos & videos"
             title="Real trips, real travellers."
             description="Every photo and video here is from an actual RAGA International trip, not stock photography. Tap any one for a closer look."
@@ -88,6 +100,7 @@ export function GalleryPage() {
           onClick={close}
         >
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={close}
             aria-label="Close"
