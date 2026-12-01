@@ -69,13 +69,13 @@ export function GalleryPage() {
                 key={photo.id}
                 type="button"
                 onClick={() => setActiveIndex(index)}
-                className="focus-ring group mb-5 block w-full overflow-hidden rounded-premium border border-raga-ink/8 bg-raga-ivory shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lifted"
+                className="focus-ring group mb-5 block w-full overflow-hidden rounded-premium border border-line bg-raga-ivory shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lifted"
               >
                 <span className="relative block">
                   <img src={photo.src} alt={photo.alt} className="image-zoom w-full object-cover" loading="lazy" />
                   {photo.video ? (
                     <span className="absolute inset-0 flex items-center justify-center bg-raga-ink/15">
-                      <span className="inline-flex size-14 items-center justify-center rounded-full bg-raga-ivory/92 text-raga-pine shadow-card transition duration-300 group-hover:scale-105">
+                      <span className="inline-flex size-14 items-center justify-center rounded-full bg-raga-ivory/[0.92] text-raga-pine shadow-card transition duration-300 group-hover:scale-105">
                         <Play size={22} className="ml-0.5 fill-current" aria-hidden="true" />
                       </span>
                     </span>
@@ -83,7 +83,7 @@ export function GalleryPage() {
                 </span>
                 <span className="block p-4 text-left">
                   <span className="block text-sm font-bold text-raga-pine">{photo.location}</span>
-                  <span className="mt-1 block text-sm leading-6 text-raga-ink/62">{photo.caption}</span>
+                  <span className="mt-1 block text-sm leading-6 text-fg-3">{photo.caption}</span>
                 </span>
               </button>
             ))}
@@ -93,7 +93,7 @@ export function GalleryPage() {
 
       {activePhoto ? (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-raga-ink/92 p-4 sm:p-8"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-raga-ink/[0.92] p-4 sm:p-8"
           role="dialog"
           aria-modal="true"
           aria-label={activePhoto.alt}
@@ -104,7 +104,7 @@ export function GalleryPage() {
             type="button"
             onClick={close}
             aria-label="Close"
-            className="focus-ring absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full bg-white/12 text-white transition hover:bg-white/22"
+            className="focus-ring absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full bg-white/[0.12] text-white transition hover:bg-white/[0.22]"
           >
             <X size={20} aria-hidden="true" />
           </button>
@@ -116,7 +116,7 @@ export function GalleryPage() {
               showPrev();
             }}
             aria-label="Previous"
-            className="focus-ring absolute left-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/12 text-white transition hover:bg-white/22 sm:left-6"
+            className="focus-ring absolute left-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/[0.12] text-white transition hover:bg-white/[0.22] sm:left-6"
           >
             <ChevronLeft size={22} aria-hidden="true" />
           </button>
@@ -136,7 +136,7 @@ export function GalleryPage() {
             ) : (
               <img src={activePhoto.src} alt={activePhoto.alt} className="max-h-[75vh] w-full rounded-premium object-contain" />
             )}
-            <figcaption className="mt-4 text-center text-sm text-raga-ivory/80">
+            <figcaption className="mt-4 text-center text-sm text-fg-inv-2">
               <span className="font-bold text-raga-gold">{activePhoto.location}</span> — {activePhoto.caption}
             </figcaption>
           </figure>
@@ -148,7 +148,7 @@ export function GalleryPage() {
               showNext();
             }}
             aria-label="Next"
-            className="focus-ring absolute right-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/12 text-white transition hover:bg-white/22 sm:right-6"
+            className="focus-ring absolute right-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/[0.12] text-white transition hover:bg-white/[0.22] sm:right-6"
           >
             <ChevronRight size={22} aria-hidden="true" />
           </button>

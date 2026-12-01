@@ -45,25 +45,25 @@ export function HeroSection() {
       <div id="hero-end" aria-hidden="true" className="absolute top-[calc(100svh-80px)] h-px w-px" />
       <Container className="relative flex min-h-[calc(100vh-5rem)] items-center py-24">
         <div className="reveal-section max-w-4xl">
-          <p className="text-xs font-bold uppercase tracking-[0.32em] text-raga-gold">
+          <p className="text-eyebrow font-bold uppercase text-raga-gold">
             International holidays for couples, families, and groups
           </p>
-          <h1 className="mt-6 font-display text-6xl font-semibold leading-[0.9] sm:text-7xl lg:text-8xl">
+          <h1 className="mt-6 font-display text-display-xl font-semibold">
             Get a clear travel plan before you book.
           </h1>
-          <p className="mt-7 max-w-2xl text-base leading-8 text-white/78 sm:text-xl sm:leading-9">
+          <p className="mt-7 max-w-2xl text-base leading-8 text-fg-inv-2 sm:text-xl sm:leading-9">
             RAGA International curates Dubai, Bali, Thailand, Singapore, Malaysia, and cruise holidays with
             package variants, transparent inclusions, and WhatsApp-first planning support.
           </p>
-          <div className="mt-6 flex flex-wrap gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-white/82">
+          <div className="text-chip mt-6 flex flex-wrap gap-2 font-semibold uppercase text-fg-inv-2">
             {/* TODO(owner): §11 Q4. Name the verifier (IATA, TAAI, ...) or replace with "Since 2012". */}
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/14 px-3 py-2">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/[0.14] px-3 py-2">
               <ShieldCheck size={14} aria-hidden="true" /> Verified travel partner
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/14 px-3 py-2">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/[0.14] px-3 py-2">
               <Headphones size={14} aria-hidden="true" /> 24/7 support
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/14 px-3 py-2">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/[0.14] px-3 py-2">
               <Sparkles size={14} aria-hidden="true" /> Custom itineraries
             </span>
           </div>
@@ -75,16 +75,16 @@ export function HeroSection() {
               href={getGeneralTripPlanningWhatsAppUrl()}
               target="_blank"
               rel="noreferrer"
-              className="focus-ring inline-flex min-h-12 items-center justify-center rounded-full border border-white/20 bg-raga-ivory/95 px-6 py-3 text-sm font-bold text-raga-pine shadow-card transition hover:-translate-y-0.5 hover:bg-white hover:shadow-lifted"
+              className="focus-ring inline-flex min-h-12 items-center justify-center rounded-full border border-line-inv bg-raga-ivory/95 px-6 py-3 text-sm font-bold text-raga-pine shadow-card transition hover:-translate-y-0.5 hover:bg-white hover:shadow-lifted"
             >
               <MessageCircle className="mr-2" size={18} aria-hidden="true" />
               Plan My Trip
             </a>
           </div>
-          <p className="mt-4 text-sm font-semibold text-white/68">
+          <p className="mt-4 text-sm font-semibold text-fg-inv-3">
             Free consultation. Transparent inclusions before payment. Best time to book: before peak-season rooms fill up.
           </p>
-          <div className="mt-10 grid max-w-2xl grid-cols-3 gap-3 border-t border-white/18 pt-6 text-sm font-bold text-white/76 sm:gap-4">
+          <div className="mt-10 grid max-w-2xl grid-cols-3 gap-3 border-t border-line-inv pt-6 text-sm font-bold text-fg-inv-2 sm:gap-4">
             <span className="rounded-brand bg-white/10 p-3"><strong className="block font-display text-3xl text-white">{tripCount}</strong> curated routes</span>
             <span className="rounded-brand bg-white/10 p-3"><strong className="block font-display text-3xl text-white">{pricePlanCount}</strong> price variants</span>
             <span className="rounded-brand bg-white/10 p-3"><strong className="block font-display text-3xl text-white">24/7</strong> trip support</span>

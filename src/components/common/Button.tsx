@@ -43,7 +43,7 @@ const sizeClasses: Record<ButtonSize, string> = {
 };
 
 const baseClasses =
-  'inline-flex items-center justify-center rounded-full font-extrabold tracking-[0.01em] transition duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-raga-linen';
+  'inline-flex items-center justify-center rounded-full font-semibold tracking-[0.01em] transition duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-raga-linen';
 
 export function Button(props: ButtonProps | ButtonLinkProps) {
   const {

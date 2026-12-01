@@ -47,13 +47,13 @@ export function WhyChooseSection() {
               <div className="mb-6 inline-flex size-12 items-center justify-center rounded-full bg-raga-pine text-raga-ivory">
                 <Icon size={22} aria-hidden="true" />
               </div>
-              <h3 className="font-display text-3xl font-semibold">{title}</h3>
-              <p className="mt-3 text-sm leading-7 text-raga-ink/68">{description}</p>
+              <h3 className="font-display text-display-s font-semibold">{title}</h3>
+              <p className="mt-3 text-sm leading-7 text-fg-2">{description}</p>
             </article>
             );
           })}
         </div>
-        <div className="mt-8 grid gap-3 rounded-premium border border-raga-ink/8 bg-raga-ivory p-5 shadow-card sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-3 rounded-premium border border-line bg-raga-ivory p-5 shadow-card sm:grid-cols-2 lg:grid-cols-4">
           {trustBadges.map((badge) => (
             <div key={badge} className="flex items-center gap-3 text-sm font-bold text-raga-pine">
               <ShieldCheck size={18} className="text-raga-gold" aria-hidden="true" />
@@ -95,11 +95,11 @@ export function PopularDestinationsSection() {
                 width="900"
                 height="675"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-raga-ink/88 via-raga-ink/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-raga-ink/[0.88] via-raga-ink/20 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-raga-ivory">
-                <p className="text-xs font-bold uppercase tracking-[0.22em] text-raga-gold">{item.country}</p>
-                <h3 className="mt-2 font-display text-4xl font-semibold">{item.title}</h3>
-                <p className="mt-2 text-sm font-semibold text-raga-ivory/76">{item.packageType}</p>
+                <p className="text-eyebrow font-bold uppercase text-raga-gold">{item.country}</p>
+                <h3 className="mt-2 font-display text-display-s font-semibold">{item.title}</h3>
+                <p className="mt-2 text-sm font-semibold text-fg-inv-2">{item.packageType}</p>
               </div>
             </Link>
           ))}
@@ -114,17 +114,17 @@ export function CustomTripsCtaSection() {
     <section className="surface-dark section-shell bg-raga-pine text-raga-ivory">
       <Container className="grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-center">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.28em] text-raga-gold">Groups and custom holidays</p>
-          <h2 className="mt-4 font-display text-5xl font-semibold leading-[1.02] sm:text-6xl">
+          <p className="text-eyebrow font-bold uppercase text-raga-gold">Groups and custom holidays</p>
+          <h2 className="mt-4 font-display text-display-m font-semibold">
             Travelling as a family, friends group, or honeymoon couple?
           </h2>
-          <p className="mt-5 max-w-2xl text-sm leading-7 text-raga-ivory/76">
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-fg-inv-2">
             Share your dates, group size, comfort level, and must-do experiences. We will shape a practical route
             with the right rooming, transfers, and price tier.
           </p>
         </div>
-        <div className="rounded-premium border border-raga-ivory/12 bg-white/8 p-6 shadow-lifted backdrop-blur-md">
-          <div className="grid gap-4 text-sm font-bold text-raga-ivory/82">
+        <div className="rounded-premium border border-line-inv bg-white/[0.08] p-6 shadow-lifted backdrop-blur-md">
+          <div className="grid gap-4 text-sm font-bold text-fg-inv-2">
             {customTripPoints.map(({ label, icon }) => {
               const Icon = iconMap[icon];
 
@@ -142,7 +142,7 @@ export function CustomTripsCtaSection() {
             })}
             target="_blank"
             rel="noreferrer"
-            className="focus-ring mt-7 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-raga-gold px-6 py-3 text-sm font-extrabold text-raga-ink shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-raga-sand hover:shadow-glow"
+            className="focus-ring mt-7 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-raga-gold px-6 py-3 text-sm font-semibold text-raga-ink shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-raga-sand hover:shadow-glow"
           >
             Plan My Custom Trip
           </a>
@@ -164,14 +164,14 @@ export function SocialProofSection() {
             title="Real trips, real travellers."
             description="Genuine moments from RAGA International travellers — no stock photography, just the trips we actually planned."
           />
-          <div className="rounded-premium border border-raga-ink/8 bg-raga-linen p-6 shadow-card">
+          <div className="rounded-premium border border-line bg-raga-linen p-6 shadow-card">
             <div className="flex items-start gap-4">
               <div className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-raga-pine text-raga-ivory">
                 <Instagram size={22} aria-hidden="true" />
               </div>
               <div>
                 <p className="font-bold text-raga-pine">{siteConfig.instagramHandle}</p>
-                <p className="mt-2 text-sm leading-7 text-raga-ink/66">
+                <p className="mt-2 text-sm leading-7 text-fg-2">
                   Follow RAGA International for destination reels, hotel previews, itinerary inspiration,
                   and real customer travel moments shared from Dubai, Bali, Thailand, and beyond.
                 </p>
@@ -179,7 +179,7 @@ export function SocialProofSection() {
                   href={siteConfig.instagramUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="focus-ring mt-4 inline-flex rounded-sm text-sm font-extrabold text-raga-rust transition hover:text-raga-ink"
+                  className="focus-ring mt-4 inline-flex rounded-sm text-sm font-semibold text-raga-rust transition hover:text-raga-ink"
                 >
                   Follow on Instagram
                 </a>
@@ -190,17 +190,17 @@ export function SocialProofSection() {
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {preview.map((photo) => (
-            <article key={photo.id} className="group overflow-hidden rounded-premium border border-raga-ink/8 bg-raga-ivory shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-lifted">
+            <article key={photo.id} className="group overflow-hidden rounded-premium border border-line bg-raga-ivory shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-lifted">
               <div className="relative">
                 <img src={photo.src} alt={photo.alt} className="image-zoom aspect-square w-full object-cover" loading="lazy" width="700" height="700" />
-                <div className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-raga-ivory/92 px-3 py-1.5 text-xs font-bold text-raga-pine shadow-card">
+                <div className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-raga-ivory/[0.92] px-3 py-1.5 text-xs font-bold text-raga-pine shadow-card">
                   <Star size={13} className="text-raga-gold" aria-hidden="true" />
                   Featured
                 </div>
               </div>
               <div className="p-4">
                 <p className="text-sm font-bold text-raga-pine">{photo.location}</p>
-                <p className="mt-2 text-sm leading-6 text-raga-ink/62">{photo.caption}</p>
+                <p className="mt-2 text-sm leading-6 text-fg-3">{photo.caption}</p>
               </div>
             </article>
           ))}

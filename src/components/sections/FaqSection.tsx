@@ -20,14 +20,14 @@ export function FaqSection({ preview = false }: FaqSectionProps) {
         />
         <div className="mt-12 grid gap-4">
           {visibleFaqs.map((item) => (
-            <details key={item.id} className="group rounded-premium border border-raga-ink/10 bg-raga-ivory p-6 shadow-card transition duration-300 open:border-raga-gold/40 open:shadow-lifted">
+            <details key={item.id} className="group rounded-premium border border-line bg-raga-ivory p-6 shadow-card transition duration-300 open:border-raga-gold/40 open:shadow-lifted">
               <summary className="focus-ring cursor-pointer list-none rounded-brand font-bold">
                 <span className="flex items-center justify-between gap-4">
                   {item.question}
                   <span className="text-xl text-raga-rust transition duration-300 group-open:rotate-45">+</span>
                 </span>
               </summary>
-              <p className="mt-4 grid text-sm leading-7 text-raga-ink/68 transition-opacity duration-300">{item.answer}</p>
+              <p className="mt-4 grid text-sm leading-7 text-fg-2 transition-opacity duration-300">{item.answer}</p>
             </details>
           ))}
         </div>

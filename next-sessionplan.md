@@ -1004,7 +1004,7 @@ export const lowestPrice = Math.min(...travelPackages.flatMap((p) => p.variants.
 ### Phase B — Foundations
 
 #### 006 — Design tokens, type scale, contrast, fonts
-- **Status:** 006a DONE · 006b TODO · 006a notes: `fg.placeholder` token added up front; the header gets `surface-dark` while it's over the hero; the detail price `aside` (light card inside the dark hero) resets `--focus` to pine; `PackageDetailPage.tsx:195` (pine itinerary card) also gets `surface-dark`. Contrast re-run: all text tokens ≥4.5:1, focus 11.4:1 (pine/linen) and 7.5–10.7:1 (amber/pine, ink) · **Severity:** P1 · **Area:** system
+- **Status:** 006a DONE · 006b DONE · 006a notes: `fg.placeholder` token added up front; the header gets `surface-dark` while it's over the hero; the detail price `aside` (light card inside the dark hero) resets `--focus` to pine; `PackageDetailPage.tsx:195` (pine itinerary card) also gets `surface-dark`. Contrast re-run: all text tokens ≥4.5:1, focus 11.4:1 (pine/linen) and 7.5–10.7:1 (amber/pine, ink). 006b notes: done by a repeatable script (session scratchpad `sweep006b.py`); light-on-dark borders (`raga-linen|ivory|white /12–20`) map to `border-line-inv`; non-text opacities that weren't multiples of 5 keep their exact value as arbitrary modifiers (`bg-white/[0.14]`, `opacity-[0.44]`) so nothing shifts; `/80` (added in session 1) maps to `fg-2`/`fg-inv-2`. `Button.tsx`'s `tracking-[0.01em]` is left for 007 · **Severity:** P1 · **Area:** system
 - **Findings:** F-20, F-22, F-24, F-37, F-38, F-44, F-47 (partial), F-59 · **Depends on:** none · **Scope:** `tailwind.config.ts`, `index.css`, `index.html`, plus a sweep of ~35 files (mechanical). Split into **006a** (tokens + config) and **006b** (sweep).
 
 **006a steps**
@@ -1639,7 +1639,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 003 | Honest labels and data-driven numbers | P1/P2 | F-07–F-11, F-45 | — | DONE |
 | 004 | App shell: h1s, skip link, errors, suspense, scroll, sticky | P1 | F-05*, F-13–F-16, F-21, F-23 | — | DONE |
 | 006a | Tokens, config, focus, fonts | P1 | F-22, F-24, F-44, F-59 | — | DONE |
-| 006b | Token sweep: text, borders, type scale | P1 | F-20, F-37, F-38, F-47 | 006a | TODO |
+| 006b | Token sweep: text, borders, type scale | P1 | F-20, F-37, F-38, F-47 | 006a | DONE |
 | 007 | Button system + CTA vocabulary | P1 | F-07, F-28, F-29, F-53 | 006 | TODO |
 | 008 | Primitives: Section, Heading, Chip, Ticket, Stat | P2 | F-30 | 006 | TODO |
 | 009 | Motion system: Reveal, deletions, gentle RM | P1 | F-25, F-46–F-48 | 006 | TODO |

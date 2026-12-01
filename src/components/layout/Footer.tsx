@@ -11,19 +11,19 @@ export function Footer() {
       <Container className="grid gap-12 md:grid-cols-[1.35fr_1fr_1fr]">
         <div>
           <img src={ragaLogo} alt={siteConfig.name} className="h-14 w-auto sm:h-16" />
-          <p className="mt-5 max-w-md text-sm leading-7 text-raga-linen/68">{siteConfig.tagline}</p>
-          <p className="mt-4 flex items-start gap-2 max-w-md text-sm leading-6 text-raga-linen/60">
+          <p className="mt-5 max-w-md text-sm leading-7 text-fg-inv-3">{siteConfig.tagline}</p>
+          <p className="mt-4 flex items-start gap-2 max-w-md text-sm leading-6 text-fg-inv-3">
             <MapPin size={16} className="mt-0.5 shrink-0 text-raga-gold" aria-hidden="true" />
             {siteConfig.address}
           </p>
-          <div className="mt-6 flex flex-wrap gap-2 text-xs font-bold uppercase tracking-[0.16em] text-raga-linen/60">
-            <span className="rounded-full border border-raga-linen/12 px-3 py-1.5">International holidays</span>
-            <span className="rounded-full border border-raga-linen/12 px-3 py-1.5">Custom groups</span>
+          <div className="text-chip mt-6 flex flex-wrap gap-2 font-bold uppercase text-fg-inv-3">
+            <span className="rounded-full border border-line-inv px-3 py-1.5">International holidays</span>
+            <span className="rounded-full border border-line-inv px-3 py-1.5">Custom groups</span>
           </div>
         </div>
         <div>
-          <p className="mb-5 text-xs font-bold uppercase tracking-[0.26em] text-raga-gold">Explore</p>
-          <div className="grid gap-3 text-sm text-raga-linen/72">
+          <p className="text-eyebrow mb-5 font-bold uppercase text-raga-gold">Explore</p>
+          <div className="grid gap-3 text-sm text-fg-inv-2">
             {navigationLinks.map((link) => (
               <Link key={link.href} to={link.href} className="focus-ring rounded-sm transition hover:translate-x-1 hover:text-white">
                 {link.label}
@@ -32,8 +32,8 @@ export function Footer() {
           </div>
         </div>
         <div>
-          <p className="mb-5 text-xs font-bold uppercase tracking-[0.26em] text-raga-gold">Contact</p>
-          <div className="grid gap-3 text-sm text-raga-linen/72">
+          <p className="text-eyebrow mb-5 font-bold uppercase text-raga-gold">Contact</p>
+          <div className="grid gap-3 text-sm text-fg-inv-2">
             <a className="focus-ring rounded-sm transition hover:text-white" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
             <a className="focus-ring rounded-sm transition hover:text-white" href={`tel:${siteConfig.phone.replaceAll(' ', '')}`}>{siteConfig.phone}</a>
             <a

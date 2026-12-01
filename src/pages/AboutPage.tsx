@@ -17,7 +17,7 @@ export function AboutPage() {
             title="International travel planning with a human point of view."
             description="RAGA International helps travellers choose the right destination, hotel tier, sightseeing pace, and package variant without feeling overwhelmed."
           />
-          <div className="premium-panel space-y-5 p-7 text-base leading-8 text-raga-ink/68 sm:p-9">
+          <div className="premium-panel space-y-5 p-7 text-base leading-8 text-fg-2 sm:p-9">
             <p>
               Our approach is simple: start with proven international routes, explain the real differences
               between budget and premium options, then customize the journey around your dates, group size,

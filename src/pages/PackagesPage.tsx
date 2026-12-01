@@ -61,16 +61,16 @@ export function PackagesPage() {
       <Container>
         <div className="reveal-section grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.28em] text-raga-rust">RAGA International</p>
-            <h1 className="mt-5 font-display text-6xl font-semibold leading-[0.92] text-raga-ink sm:text-7xl">
+            <p className="text-eyebrow font-bold uppercase text-raga-rust">RAGA International</p>
+            <h1 className="mt-5 font-display text-display-l font-semibold text-raga-ink">
               Compare packages. Check availability. Get the best price.
             </h1>
-            <p className="mt-6 max-w-2xl text-base font-semibold leading-8 text-raga-ink/64">
+            <p className="mt-6 max-w-2xl text-base font-semibold leading-8 text-fg-2">
               Choose a destination, compare variants, then send the exact package to WhatsApp for a free consultation.
             </p>
           </div>
           <div className="premium-panel p-6">
-            <p className="text-base leading-8 text-raga-ink/70">
+            <p className="text-base leading-8 text-fg-2">
               Pricing is variant-wise and inclusion-led, so you can compare comfort levels before asking
               RAGA International to check availability for your dates.
             </p>
@@ -98,18 +98,18 @@ export function PackagesPage() {
           </div>
         </div>
 
-        <div className="mt-12 rounded-premium border border-raga-ink/10 bg-raga-ivory p-5 shadow-lifted">
+        <div className="mt-12 rounded-premium border border-line bg-raga-ivory p-5 shadow-lifted">
           <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
             <label className="relative block">
               <Search
-                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-raga-ink/42"
+                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-fg-3"
                 size={20}
                 aria-hidden="true"
               />
               <input
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
-                className="focus-ring min-h-14 w-full rounded-full border border-raga-ink/10 bg-white px-12 text-sm font-semibold text-raga-ink outline-none transition placeholder:text-raga-ink/38 focus:border-raga-gold focus:shadow-card"
+                className="focus-ring min-h-14 w-full rounded-full border border-line bg-white px-12 text-sm font-semibold text-raga-ink outline-none transition placeholder:text-fg-placeholder focus:border-raga-gold focus:shadow-card"
                 placeholder="Search Dubai, Bali, cruise, honeymoon…"
                 type="search"
                 name="package-search"
@@ -117,14 +117,14 @@ export function PackagesPage() {
               />
             </label>
 
-            <div className="flex items-center gap-3 rounded-full bg-raga-linen px-4 py-3 text-sm font-bold text-raga-ink/70">
+            <div className="flex items-center gap-3 rounded-full bg-raga-linen px-4 py-3 text-sm font-bold text-fg-2">
               <SlidersHorizontal size={18} aria-hidden="true" />
               {filteredPackages.length} packages found
             </div>
           </div>
 
-          <div className="mt-5 border-t border-raga-ink/10 pt-5">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-raga-ink/45">Category</p>
+          <div className="mt-5 border-t border-line pt-5">
+            <p className="text-eyebrow mb-3 font-bold uppercase text-fg-3">Category</p>
             <div className="flex flex-wrap gap-3">
               {categories.map((category) => (
                 <button
@@ -132,7 +132,7 @@ export function PackagesPage() {
                   className={`focus-ring min-h-11 cursor-pointer rounded-full border px-5 py-2.5 text-sm font-bold transition ${
                     activeCategory === category
                       ? 'border-raga-pine bg-raga-pine text-raga-ivory shadow-card'
-                      : 'border-raga-ink/10 bg-white/75 text-raga-ink/68 hover:border-raga-gold hover:text-raga-pine'
+                      : 'border-line bg-white/75 text-fg-2 hover:border-raga-gold hover:text-raga-pine'
                   }`}
                   type="button"
                   aria-pressed={activeCategory === category}
@@ -144,14 +144,14 @@ export function PackagesPage() {
             </div>
           </div>
 
-          <div className="mt-5 border-t border-raga-ink/10 pt-5">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-raga-ink/45">Trip style</p>
+          <div className="mt-5 border-t border-line pt-5">
+            <p className="text-eyebrow mb-3 font-bold uppercase text-fg-3">Trip style</p>
             <div className="flex flex-wrap gap-3">
               <button
                 className={`focus-ring min-h-11 cursor-pointer rounded-full border px-5 py-2.5 text-sm font-bold transition ${
                   activeTravelType === 'All'
                     ? 'border-raga-pine bg-raga-pine text-raga-ivory shadow-card'
-                    : 'border-raga-ink/10 bg-white/75 text-raga-ink/68 hover:border-raga-gold hover:text-raga-pine'
+                    : 'border-line bg-white/75 text-fg-2 hover:border-raga-gold hover:text-raga-pine'
                 }`}
                 type="button"
                 aria-pressed={activeTravelType === 'All'}
@@ -165,7 +165,7 @@ export function PackagesPage() {
                   className={`focus-ring min-h-11 cursor-pointer rounded-full border px-5 py-2.5 text-sm font-bold transition ${
                     activeTravelType === filter
                       ? 'border-raga-pine bg-raga-pine text-raga-ivory shadow-card'
-                      : 'border-raga-ink/10 bg-white/75 text-raga-ink/68 hover:border-raga-gold hover:text-raga-pine'
+                      : 'border-line bg-white/75 text-fg-2 hover:border-raga-gold hover:text-raga-pine'
                   }`}
                   type="button"
                   aria-pressed={activeTravelType === filter}
@@ -196,10 +196,10 @@ export function PackagesPage() {
             ))}
           </div>
         ) : (
-          <div className="mt-10 rounded-premium border border-dashed border-raga-ink/18 bg-raga-ivory p-10 text-center shadow-card">
-            <p className="text-xs font-bold uppercase tracking-[0.28em] text-raga-rust">No trips found</p>
-            <h2 className="mt-4 font-display text-5xl font-semibold">Try a wider search.</h2>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-raga-ink/68">
+          <div className="mt-10 rounded-premium border border-dashed border-line-strong bg-raga-ivory p-10 text-center shadow-card">
+            <p className="text-eyebrow font-bold uppercase text-raga-rust">No trips found</p>
+            <h2 className="mt-4 font-display text-display-m font-semibold">Try a wider search.</h2>
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-fg-2">
               We could not match that exact combination. Clear filters or search for a destination like
               Dubai, Bali, Singapore, Thailand, or cruise.
             </p>

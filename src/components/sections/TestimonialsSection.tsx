@@ -14,7 +14,7 @@ export function TestimonialsSection() {
   );
 
   return (
-    <section className="section-shell border-y border-raga-ink/8 bg-raga-ivory">
+    <section className="section-shell border-y border-line bg-raga-ivory">
       <Container>
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <SectionHeading
@@ -22,7 +22,7 @@ export function TestimonialsSection() {
             title="What travellers say, straight from Google."
             description="Real, verified reviews from couples, families, and groups who planned their holidays with RAGA International."
           />
-          <div className="rounded-premium border border-raga-ink/8 bg-raga-linen p-6 shadow-card">
+          <div className="rounded-premium border border-line bg-raga-linen p-6 shadow-card">
             <div className="flex items-center gap-1 text-raga-gold" aria-hidden="true">
               {Array.from({ length: 5 }).map((_, index) => (
                 <Star key={index} size={20} fill="currentColor" />
@@ -32,21 +32,21 @@ export function TestimonialsSection() {
               {siteConfig.googleRating ? (
                 <>
                   ★ {siteConfig.googleRating.value} on Google{' '}
-                  <span className="text-base font-sans font-bold text-raga-ink/60">· {siteConfig.googleRating.count} reviews</span>
+                  <span className="text-base font-sans font-bold text-fg-3">· {siteConfig.googleRating.count} reviews</span>
                 </>
               ) : (
                 <>
                   {reviewCount} five-star reviews shown{' '}
-                  <span className="text-base font-sans font-bold text-raga-ink/60">· read them all on Google</span>
+                  <span className="text-base font-sans font-bold text-fg-3">· read them all on Google</span>
                 </>
               )}
             </p>
-            <p className="mt-1 text-sm text-raga-ink/60">{siteConfig.address}</p>
+            <p className="mt-1 text-sm text-fg-3">{siteConfig.address}</p>
             <a
               href={siteConfig.googleReviewsUrl}
               target="_blank"
               rel="noreferrer"
-              className="focus-ring mt-4 inline-flex items-center gap-1.5 rounded-sm text-sm font-extrabold text-raga-rust transition hover:text-raga-ink"
+              className="focus-ring mt-4 inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-raga-rust transition hover:text-raga-ink"
             >
               View on Google <ExternalLink size={14} aria-hidden="true" />
             </a>
@@ -61,10 +61,10 @@ export function TestimonialsSection() {
                   <Star key={index} size={15} fill="currentColor" aria-hidden="true" />
                 ))}
               </div>
-              <blockquote className="flex-1 text-sm leading-7 text-raga-ink/74">&ldquo;{item.quote}&rdquo;</blockquote>
-              <figcaption className="mt-5 border-t border-raga-ink/10 pt-4">
+              <blockquote className="flex-1 text-sm leading-7 text-fg-2">&ldquo;{item.quote}&rdquo;</blockquote>
+              <figcaption className="mt-5 border-t border-line pt-4">
                 <p className="text-sm font-bold">{item.name}</p>
-                <p className="text-xs text-raga-ink/52">
+                <p className="text-xs text-fg-3">
                   {item.reviewerMeta} · {item.timeAgo}
                   {item.destination ? ` · ${item.destination}` : ''}
                 </p>

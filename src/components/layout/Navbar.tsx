@@ -55,7 +55,7 @@ export function Navbar() {
     <header
       data-hidden={hidden && !isOpen}
       className={`site-header ${pathname === '/' ? 'fixed' : 'sticky'} inset-x-0 top-0 z-50 h-[var(--header-h)] border-b ${
-        onDark ? 'surface-dark border-transparent bg-transparent text-raga-ivory' : 'border-raga-ink/10 bg-raga-ivory/95 text-raga-ink backdrop-blur-md'
+        onDark ? 'surface-dark border-transparent bg-transparent text-raga-ivory' : 'border-line bg-raga-ivory/95 text-raga-ink backdrop-blur-md'
       }`}
     >
       <Container className="flex h-full items-center justify-between gap-6">
@@ -71,8 +71,8 @@ export function Navbar() {
               className={({ isActive }) =>
                 `focus-ring relative rounded-sm px-3 py-2 text-[15px] font-medium transition-colors duration-[160ms] ${
                   onDark
-                    ? isActive ? 'text-raga-ivory' : 'text-raga-ivory/80 hover:text-raga-ivory'
-                    : isActive ? 'text-raga-ink' : 'text-raga-ink/80 hover:text-raga-ink'
+                    ? isActive ? 'text-raga-ivory' : 'text-fg-inv-2 hover:text-raga-ivory'
+                    : isActive ? 'text-raga-ink' : 'text-fg-2 hover:text-raga-ink'
                 } ${
                   isActive
                     ? 'after:absolute after:bottom-0.5 after:left-1/2 after:h-0.5 after:w-4 after:-translate-x-1/2 after:rounded-full after:bg-raga-gold'
@@ -138,7 +138,7 @@ export function Navbar() {
 
           <Container>
             <nav aria-label="Menu links">
-              <ul className="divide-y divide-raga-ink/10 border-y border-raga-ink/10">
+              <ul className="divide-y divide-line border-y border-line">
                 {navigationLinks.map((link, index) => (
                   <li key={link.href} data-stagger style={stagger(index)}>
                     <NavLink
@@ -175,7 +175,7 @@ export function Navbar() {
               </Button>
             </div>
 
-            <div data-stagger style={stagger(navigationLinks.length)} className="mt-4 grid text-sm font-semibold text-raga-ink/80">
+            <div data-stagger style={stagger(navigationLinks.length)} className="mt-4 grid text-sm font-semibold text-fg-2">
               <a className="focus-ring flex min-h-11 items-center gap-3 rounded-sm" href={`tel:${siteConfig.phone.replaceAll(' ', '')}`}>
                 <Phone size={18} aria-hidden="true" /> {siteConfig.phone}
               </a>

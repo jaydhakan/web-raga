@@ -121,9 +121,9 @@ export function ContactPage() {
       <Seo {...pageSeo.contact} />
       <Container className="grid gap-12 lg:grid-cols-[0.78fr_1.22fr]">
         <div className="reveal-section">
-          <p className="text-xs font-bold uppercase tracking-[0.28em] text-raga-rust">Contact RAGA International</p>
-          <h1 className="mt-5 font-display text-6xl font-semibold leading-[0.98]">Get a clear quote path before you book.</h1>
-          <p className="mt-6 text-base leading-8 text-raga-ink/68">
+          <p className="text-eyebrow font-bold uppercase text-raga-rust">Contact RAGA International</p>
+          <h1 className="mt-5 font-display text-display-l font-semibold">Get a clear quote path before you book.</h1>
+          <p className="mt-6 text-base leading-8 text-fg-2">
             Share your destination, travel month, number of travellers, hotel preference, and approximate
             budget. We will prepare the enquiry for WhatsApp so RAGA International can suggest the right package variant.
           </p>
@@ -133,32 +133,32 @@ export function ContactPage() {
             <span>Availability checked before final quote</span>
           </div>
           <div className="mt-9 grid gap-4 text-sm font-semibold">
-            <a className="focus-ring flex items-center gap-3 rounded-sm text-raga-ink/76 transition hover:text-raga-rust" href={`mailto:${siteConfig.email}`}>
+            <a className="focus-ring flex items-center gap-3 rounded-sm text-fg-2 transition hover:text-raga-rust" href={`mailto:${siteConfig.email}`}>
               <Mail size={18} aria-hidden="true" /> {siteConfig.email}
             </a>
-            <a className="focus-ring flex items-center gap-3 rounded-sm text-raga-ink/76 transition hover:text-raga-rust" href={`tel:${siteConfig.phone.replaceAll(' ', '')}`}>
+            <a className="focus-ring flex items-center gap-3 rounded-sm text-fg-2 transition hover:text-raga-rust" href={`tel:${siteConfig.phone.replaceAll(' ', '')}`}>
               <Phone size={18} aria-hidden="true" /> {siteConfig.phone}
             </a>
-            <a className="focus-ring flex items-center gap-3 rounded-sm text-raga-ink/76 transition hover:text-raga-rust" href={getGeneralTripPlanningWhatsAppUrl()} target="_blank" rel="noreferrer">
+            <a className="focus-ring flex items-center gap-3 rounded-sm text-fg-2 transition hover:text-raga-rust" href={getGeneralTripPlanningWhatsAppUrl()} target="_blank" rel="noreferrer">
               <MessageCircle size={18} aria-hidden="true" /> Enquire on WhatsApp
             </a>
-            <p className="flex items-start gap-3 text-raga-ink/76">
+            <p className="flex items-start gap-3 text-fg-2">
               <MapPin size={18} className="mt-0.5 shrink-0" aria-hidden="true" /> {siteConfig.address}
             </p>
           </div>
         </div>
 
-        <div className="rounded-premium border border-raga-ink/10 bg-raga-ivory p-6 shadow-lifted sm:p-9">
+        <div className="rounded-premium border border-line bg-raga-ivory p-6 shadow-lifted sm:p-9">
           {sentUrl ? (
             <div className="grid justify-items-start gap-4">
               <svg viewBox="0 0 48 48" className="size-12 text-raga-pine" aria-hidden="true">
                 <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" strokeOpacity="0.2" strokeWidth="2" />
                 <path className="check-draw" d="M15 24.5l6 6 12-13" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" pathLength={1} />
               </svg>
-              <h2 ref={successRef} tabIndex={-1} className="font-display text-4xl font-semibold focus:outline-none">
+              <h2 ref={successRef} tabIndex={-1} className="font-display text-display-m font-semibold focus:outline-none">
                 Your brief is ready in WhatsApp.
               </h2>
-              <p className="text-base leading-7 text-raga-ink/80">
+              <p className="text-base leading-7 text-fg-2">
                 Press send in WhatsApp and RAGA International will reply there. If WhatsApp didn&apos;t open,{' '}
                 <a className="focus-ring rounded-sm font-semibold text-raga-pine underline underline-offset-4" href={sentUrl} target="_blank" rel="noopener noreferrer">
                   tap here
@@ -173,8 +173,8 @@ export function ContactPage() {
           ) : (
             <form ref={formRef} noValidate onSubmit={handleSubmit}>
               <div className="mb-7">
-                <h2 className="font-display text-4xl font-semibold">Your travel brief</h2>
-                <p className="mt-2 text-sm text-raga-ink/70">
+                <h2 className="font-display text-display-m font-semibold">Your travel brief</h2>
+                <p className="mt-2 text-sm text-fg-2">
                   Takes less than a minute. Add your name and where you&apos;d like to go; the rest is optional.
                 </p>
               </div>

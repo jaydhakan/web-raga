@@ -12,10 +12,10 @@ export function RouteError() {
   return (
     <section className="section-shell">
       <Container className="text-center">
-        <h1 className="font-display text-5xl font-semibold leading-none sm:text-6xl">
+        <h1 className="font-display text-display-l font-semibold">
           {notFound ? 'Page not found' : 'Something went wrong loading this page'}
         </h1>
-        <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-raga-ink/80">
+        <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-fg-2">
           {notFound
             ? 'This link may be old or mistyped.'
             : 'Reloading usually fixes it. If it keeps happening, message us and we will help you plan your trip directly.'}

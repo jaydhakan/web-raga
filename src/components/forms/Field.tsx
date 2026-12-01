@@ -17,7 +17,7 @@ export function FieldShell({ id, label, hint, error, optional, className = '', c
     <div className={`grid content-start gap-2 ${className}`}>
       <label htmlFor={id} className={labelClasses}>
         {label}
-        {optional ? <span className="font-normal text-raga-ink/70"> (optional)</span> : null}
+        {optional ? <span className="font-normal text-fg-2"> (optional)</span> : null}
       </label>
       {children}
       {error ? (
@@ -25,7 +25,7 @@ export function FieldShell({ id, label, hint, error, optional, className = '', c
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className="text-sm text-raga-ink/70">
+        <p id={`${id}-hint`} className="text-sm text-fg-2">
           {hint}
         </p>
       ) : null}

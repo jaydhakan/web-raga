@@ -31,17 +31,17 @@ export function PackageCard({ item }: PackageCardProps) {
           width="900"
           height="675"
         />
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-raga-ink/72 to-transparent" />
-        <div className="absolute left-4 top-4 rounded-full bg-raga-ivory/94 px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-raga-pine shadow-card">
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-raga-ink/[0.72] to-transparent" />
+        <div className="text-chip absolute left-4 top-4 rounded-full bg-raga-ivory/[0.94] px-3 py-1.5 font-semibold uppercase text-raga-pine shadow-card">
           {item.packageType}
         </div>
-        <div className="absolute bottom-4 left-4 inline-flex max-w-[calc(100%-2rem)] items-center gap-2 rounded-full bg-raga-gold px-3 py-1.5 text-xs font-extrabold text-raga-ink shadow-card">
+        <div className="absolute bottom-4 left-4 inline-flex max-w-[calc(100%-2rem)] items-center gap-2 rounded-full bg-raga-gold px-3 py-1.5 text-xs font-semibold text-raga-ink shadow-card">
           <Sparkles size={13} aria-hidden="true" />
           Popular choice: {bestSellingVariant.variantName}
         </div>
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <div className="mb-4 flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.24em] text-raga-rust">
+        <div className="text-eyebrow mb-4 flex items-center gap-2 font-semibold uppercase text-raga-rust">
           <MapPin size={14} aria-hidden="true" />
           {item.destination}, {item.country}
         </div>
@@ -50,7 +50,7 @@ export function PackageCard({ item }: PackageCardProps) {
           the entire card (position: absolute; inset: 0). All interactive elements below use
           `relative z-10` to sit above it — no stopPropagation needed.
         */}
-        <h3 className="font-display text-3xl font-semibold leading-tight">
+        <h3 className="font-display text-display-s font-semibold">
           <Link
             to={`/packages/${item.slug}`}
             className="focus-ring rounded-sm after:absolute after:inset-0 after:z-0 after:content-['']"
@@ -59,9 +59,9 @@ export function PackageCard({ item }: PackageCardProps) {
             {item.title}
           </Link>
         </h3>
-        <p className="mt-4 text-sm leading-7 text-raga-ink/68">{item.shortDescription}</p>
+        <p className="mt-4 text-sm leading-7 text-fg-2">{item.shortDescription}</p>
 
-        <ul className="mt-5 grid gap-2 text-sm font-semibold leading-6 text-raga-ink/72">
+        <ul className="mt-5 grid gap-2 text-sm font-semibold leading-6 text-fg-2">
           {item.highlights.slice(0, 3).map((highlight) => (
             <li key={highlight} className="flex gap-2">
               <span className="mt-2 size-1.5 shrink-0 rounded-full bg-raga-gold" />
@@ -71,16 +71,16 @@ export function PackageCard({ item }: PackageCardProps) {
         </ul>
 
         <div className="mt-auto pt-6">
-          <div className="rounded-brand border border-raga-ink/8 bg-white/72 p-4 shadow-sm">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-raga-ink/45">
+          <div className="rounded-brand border border-line bg-white/[0.72] p-4 shadow-sm">
+            <p className="text-eyebrow font-bold uppercase text-fg-3">
               Duration
             </p>
             <p className="mt-1 text-sm font-bold text-raga-ink">{durationRange}</p>
-            <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-raga-ink/45">
+            <p className="text-eyebrow mt-4 font-bold uppercase text-fg-3">
               Starting from
             </p>
-            <p className="mt-1 text-xl font-extrabold text-raga-pine">{lowestVariant.priceLabel}</p>
-            <p className="mt-2 text-xs font-bold text-raga-ink/52">
+            <p className="mt-1 text-xl font-bold text-raga-pine">{lowestVariant.priceLabel}</p>
+            <p className="mt-2 text-xs font-bold text-fg-3">
               Transparent inclusions. Variant-wise pricing.
             </p>
           </div>
@@ -95,20 +95,20 @@ export function PackageCard({ item }: PackageCardProps) {
             href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
-            className="focus-ring inline-flex w-full min-h-12 items-center justify-center rounded-full bg-raga-pine px-6 py-3 text-sm font-extrabold text-raga-ivory shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-raga-forest hover:shadow-glow"
+            className="focus-ring inline-flex w-full min-h-12 items-center justify-center rounded-full bg-raga-pine px-6 py-3 text-sm font-semibold text-raga-ivory shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-raga-forest hover:shadow-glow"
           >
             <MessageCircle className="mr-2" size={17} aria-hidden="true" />
             Get price on WhatsApp
           </a>
         </div>
-        <p className="relative z-10 mt-3 text-center text-xs font-bold text-raga-ink/48">
+        <p className="relative z-10 mt-3 text-center text-xs font-bold text-fg-3">
           Free WhatsApp consultation. No hidden charges in final quote.
         </p>
-        <div className="relative z-10 mt-4 flex shrink-0 flex-wrap items-center gap-2 border-t border-raga-ink/10 pt-4">
+        <div className="relative z-10 mt-4 flex shrink-0 flex-wrap items-center gap-2 border-t border-line pt-4">
           {item.variants.map((variant) => (
             <span
               key={variant.variantName}
-              className="rounded-full border border-raga-ink/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-raga-ink/55"
+              className="text-chip rounded-full border border-line px-3 py-1 font-bold uppercase text-fg-3"
             >
               {variant.variantName}
             </span>

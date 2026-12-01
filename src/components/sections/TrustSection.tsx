@@ -15,7 +15,7 @@ export function TrustSection() {
     <section className="section-shell bg-raga-ivory">
       <Container className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-center">
         <div className="reveal-section mx-auto w-full max-w-[280px]">
-          <div className="overflow-hidden rounded-premium border border-raga-ink/10 shadow-lifted">
+          <div className="overflow-hidden rounded-premium border border-line shadow-lifted">
             <video
               ref={videoRef}
               className="aspect-[9/16] w-full object-cover"
@@ -32,19 +32,19 @@ export function TrustSection() {
         </div>
 
         <div className="reveal-section">
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-raga-rust">Built on trust</p>
-          <h2 className="mt-4 font-display text-[2.7rem] font-semibold leading-[0.96] text-raga-ink sm:text-5xl lg:text-6xl">
+          <p className="text-eyebrow font-bold uppercase text-raga-rust">Built on trust</p>
+          <h2 className="mt-4 font-display text-display-m font-semibold text-raga-ink">
             10,000+ Guests. Thousands of Memories.
           </h2>
-          <p className="mt-5 max-w-xl text-base leading-8 text-raga-ink/66 sm:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-8 text-fg-2 sm:text-lg">
             From your first enquiry to your return home, we&apos;re with you every step of the way.
           </p>
 
-          <div className="mt-9 grid grid-cols-3 gap-3 rounded-premium border border-raga-ink/8 bg-raga-linen p-5 shadow-card sm:max-w-lg">
+          <div className="mt-9 grid grid-cols-3 gap-3 rounded-premium border border-line bg-raga-linen p-5 shadow-card sm:max-w-lg">
             {founderStats.map((stat) => (
               <div key={stat.label}>
                 <p className="font-display text-3xl font-semibold text-raga-pine sm:text-4xl">{stat.value}</p>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-raga-ink/50">
+                <p className="text-chip mt-1 font-semibold uppercase text-fg-3">
                   {stat.label}
                 </p>
               </div>
@@ -55,7 +55,7 @@ export function TrustSection() {
             href={getGeneralTripPlanningWhatsAppUrl()}
             target="_blank"
             rel="noreferrer"
-            className="focus-ring mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-raga-pine px-6 py-3 text-sm font-extrabold text-raga-ivory shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-raga-forest hover:shadow-glow"
+            className="focus-ring mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-raga-pine px-6 py-3 text-sm font-semibold text-raga-ivory shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-raga-forest hover:shadow-glow"
           >
             <MessageCircle className="mr-2" size={18} aria-hidden="true" />
             Plan My Trip

@@ -13,7 +13,7 @@ type StepperProps = {
 };
 
 const stepButton =
-  'focus-ring inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-raga-ink/20 text-raga-pine ' +
+  'focus-ring inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line-strong text-raga-pine ' +
   'transition-colors duration-[160ms] hover:bg-raga-ink/5 disabled:opacity-40';
 
 export function Stepper({ id, label, value, min, max, unit, onChange }: StepperProps) {

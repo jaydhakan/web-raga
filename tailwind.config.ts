@@ -1,12 +1,5 @@
 import type { Config } from 'tailwindcss';
 
-// Tailwind's default opacity scale only ships multiples of 5 (5, 10, ..., 95). This codebase
-// uses finer-grained color opacity modifiers (e.g. text-raga-ink/66) throughout, which silently
-// produce no CSS without every integer step registered here.
-const fullOpacityScale = Object.fromEntries(
-  Array.from({ length: 101 }, (_, value) => [String(value), (value / 100).toString()]),
-);
-
 const raised = '0 1px 2px rgb(17 23 20 / 0.06), 0 12px 32px -16px rgb(17 23 20 / 0.18)';
 
 export default {
@@ -15,7 +8,6 @@ export default {
   future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
-      opacity: fullOpacityScale,
       colors: {
         raga: {
           ink: '#111714',
