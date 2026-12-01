@@ -897,7 +897,7 @@ Ordered within each area by leverage. **Plan** = the plan that fixes it.
 ---
 
 #### 002 — Contact: a single honest WhatsApp submit, no data loss, no dev copy
-- **Status:** 002a DONE · 002b TODO · 002a notes: the plan's `window.open(url, '_blank', 'noopener')` always returns `null` (spec), so blocked-popup detection opens without the feature and sets `win.opener = null`; the detail-page line uses the plan's suggested wording (owner may prefer deleting it); travellers/hotel/budget keep their current inputs until 002b · **Split (approved, session 1):** **002a** = message builder fields, dev-copy removal, one validated submit, month select, destination select, success panel, `Field`/`Select`/`TextArea` primitives. **002b** = adults/children `Stepper`, comfort `SegmentedRadio`, budget ranges, notes counter, A-30 toast, A-31 check draw · **Severity:** P1 · **Area:** states / forms / copy
+- **Status:** 002a DONE · 002b DONE · 002a notes: the plan's `window.open(url, '_blank', 'noopener')` always returns `null` (spec), so blocked-popup detection opens without the feature and sets `win.opener = null`; the detail-page line uses the plan's suggested wording (owner may prefer deleting it); 002b: the hotel line in the brief now carries the variant name ("Premium") instead of "Premium / 4-star superior"; the toast gets a `line-inv` hairline so it separates from the ink footer · **Split (approved, session 1):** **002a** = message builder fields, dev-copy removal, one validated submit, month select, destination select, success panel, `Field`/`Select`/`TextArea` primitives. **002b** = adults/children `Stepper`, comfort `SegmentedRadio`, budget ranges, notes counter, A-30 toast, A-31 check draw · **Severity:** P1 · **Area:** states / forms / copy
 - **Findings:** F-02, F-03, F-04, F-19 (+ A-30, A-31) · **Depends on:** 007 is nice-to-have (Button) · **Scope:** 3 files, ~280 lines
 
 **Problem**
@@ -1635,7 +1635,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | --- | --- | --- | --- | --- | --- |
 | 001 | Navbar: tablet fix, dialog menu, scroll states | P1 | F-01, F-12, F-49 | — | DONE |
 | 002a | Contact: honest submit, no data loss, no dev copy | P1 | F-02, F-03, F-04, F-19 | (007) | DONE |
-| 002b | Contact: steppers, comfort radio, budget ranges, toast, check | P2 | (A-30, A-31) | 002a | TODO |
+| 002b | Contact: steppers, comfort radio, budget ranges, toast, check | P2 | (A-30, A-31) | 002a | DONE |
 | 003 | Honest labels and data-driven numbers | P1/P2 | F-07–F-11, F-45 | — | TODO |
 | 004 | App shell: h1s, skip link, errors, suspense, scroll, sticky | P1 | F-05*, F-13–F-16, F-21, F-23 | — | TODO |
 | 006 | Tokens, type scale, contrast, fonts (006a/006b) | P1 | F-20, F-22, F-24, F-37, F-38, F-44, F-47, F-59 | — | TODO |

@@ -1,10 +1,13 @@
-import { CheckCircle2, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { type FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { Seo } from '@/components/common/Seo';
 import { Container } from '@/components/common/Container';
 import { Button } from '@/components/common/Button';
 import { Field, TextArea } from '@/components/forms/Field';
+import { SegmentedRadio } from '@/components/forms/SegmentedRadio';
 import { Select } from '@/components/forms/Select';
+import { Stepper } from '@/components/forms/Stepper';
+import { Toast } from '@/components/forms/Toast';
 import { siteConfig } from '@/constants/site';
 import { travelPackages } from '@/data/packages';
 import { pageSeo } from '@/data/seo';
@@ -12,7 +15,9 @@ import { getGeneralTripPlanningWhatsAppUrl } from '@/utils/whatsapp';
 
 const SOMETHING_ELSE = 'Something else';
 const destinationOptions = [...travelPackages.map((item) => item.title), SOMETHING_ELSE, 'Not sure yet'];
-const hotelOptions = ['Budget / 3-star', 'Standard / 4-star', 'Premium / 4-star superior', 'Luxury / 5-star'];
+const comfortLevels = ['Budget', 'Standard', 'Premium', 'Luxury'] as const;
+const budgetOptions = ['Under ₹50k', '₹50k–1L', '₹1–1.5L', '₹1.5L+', 'Not sure'] as const;
+const NOTES_MAX = 500;
 
 const getMonthOptions = () => {
   const now = new Date();
@@ -29,8 +34,9 @@ const initialForm = {
   destination: '',
   otherDestination: '',
   travelMonth: '',
-  travelers: '',
-  hotelPreference: '',
+  adults: 2,
+  children: 0,
+  comfort: '',
   budget: '',
   notes: '',
 };
@@ -56,9 +62,10 @@ const toEnquiry = (form: ContactForm) => ({
   email: form.email.trim(),
   destination: getDestination(form),
   travelMonth: form.travelMonth,
-  travelers: form.travelers.trim(),
-  hotelPreference: form.hotelPreference,
-  budget: form.budget.trim(),
+  adults: form.adults,
+  children: form.children,
+  hotelPreference: form.comfort,
+  budget: form.budget && form.budget !== 'Not sure' ? `${form.budget} per person` : form.budget,
   notes: form.notes.trim(),
 });
 
@@ -66,12 +73,14 @@ export function ContactPage() {
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState<FormErrors>({});
   const [sentUrl, setSentUrl] = useState<string | null>(null);
+  const [toastUrl, setToastUrl] = useState<string | null>(null);
   const [monthOptions] = useState(getMonthOptions);
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
 
-  const updateField = (field: keyof ContactForm, value: string) =>
+  const updateField = <K extends keyof ContactForm>(field: K, value: ContactForm[K]) =>
     setForm((currentForm) => ({ ...currentForm, [field]: value }));
+  const dismissToast = useCallback(() => setToastUrl(null), []);
 
   useEffect(() => {
     if (sentUrl) successRef.current?.focus();
@@ -93,6 +102,7 @@ export function ContactPage() {
     const win = window.open(url, '_blank');
     if (win) win.opener = null;
     setSentUrl(url);
+    setToastUrl(url);
   };
 
   const editBrief = () => {
@@ -141,7 +151,10 @@ export function ContactPage() {
         <div className="rounded-premium border border-raga-ink/10 bg-raga-ivory p-6 shadow-lifted sm:p-9">
           {sentUrl ? (
             <div className="grid justify-items-start gap-4">
-              <CheckCircle2 size={40} className="text-raga-pine" aria-hidden="true" />
+              <svg viewBox="0 0 48 48" className="size-12 text-raga-pine" aria-hidden="true">
+                <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" strokeOpacity="0.2" strokeWidth="2" />
+                <path className="check-draw" d="M15 24.5l6 6 12-13" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" pathLength={1} />
+              </svg>
               <h2 ref={successRef} tabIndex={-1} className="font-display text-4xl font-semibold focus:outline-none">
                 Your brief is ready in WhatsApp.
               </h2>
@@ -175,10 +188,25 @@ export function ContactPage() {
                 {form.destination === SOMETHING_ELSE ? (
                   <Field id="contact-other-destination" label="Where would you like to go?" name="other-destination" autoComplete="off" value={form.otherDestination} onChange={(e) => updateField('otherDestination', e.target.value)} className="sm:col-span-2" />
                 ) : null}
-                <Field id="contact-travellers" label="Travellers" optional name="travelers" autoComplete="off" placeholder="2 adults, 1 child" value={form.travelers} onChange={(e) => updateField('travelers', e.target.value)} />
-                <Select id="contact-hotel" label="Hotel preference" optional name="hotel-preference" placeholder="Choose a comfort level" options={hotelOptions} value={form.hotelPreference} onChange={(e) => updateField('hotelPreference', e.target.value)} />
-                <Field id="contact-budget" label="Budget per person" optional name="budget" autoComplete="off" placeholder="About ₹60,000" value={form.budget} onChange={(e) => updateField('budget', e.target.value)} className="sm:col-span-2" />
-                <TextArea id="contact-notes" label="Notes" optional name="notes" autoComplete="off" placeholder="Honeymoon, family trip, group travel, cruise, fixed dates…" value={form.notes} onChange={(e) => updateField('notes', e.target.value)} className="sm:col-span-2" />
+                <Stepper id="contact-adults" label="Adults" unit="adult" min={1} max={40} value={form.adults} onChange={(value) => updateField('adults', value)} />
+                <Stepper id="contact-children" label="Children" unit="child" min={0} max={20} value={form.children} onChange={(value) => updateField('children', value)} />
+                <div className="sm:col-span-2">
+                  <SegmentedRadio name="comfort" legend="Comfort level" optional options={comfortLevels} value={form.comfort} onChange={(value) => updateField('comfort', value)} />
+                </div>
+                <Select id="contact-budget" label="Budget per person" optional name="budget" placeholder="Choose a range" options={budgetOptions} value={form.budget} onChange={(e) => updateField('budget', e.target.value)} className="sm:col-span-2" />
+                <TextArea
+                  id="contact-notes"
+                  label="Notes"
+                  optional
+                  name="notes"
+                  autoComplete="off"
+                  maxLength={NOTES_MAX}
+                  placeholder="Honeymoon, family trip, group travel, cruise, fixed dates…"
+                  hint={`${form.notes.length}/${NOTES_MAX} characters`}
+                  value={form.notes}
+                  onChange={(e) => updateField('notes', e.target.value)}
+                  className="sm:col-span-2"
+                />
               </div>
 
               <Button type="submit" size="lg" fullWidth className="mt-7 sm:w-auto" leadingIcon={<MessageCircle size={20} />}>
@@ -188,6 +216,15 @@ export function ContactPage() {
           )}
         </div>
       </Container>
+      {toastUrl ? (
+        <Toast onDismiss={dismissToast}>
+          Opening WhatsApp… If nothing happened,{' '}
+          <a className="font-semibold underline underline-offset-4" href={toastUrl} target="_blank" rel="noopener noreferrer">
+            tap here
+          </a>
+          .
+        </Toast>
+      ) : null}
     </section>
   );
 }
