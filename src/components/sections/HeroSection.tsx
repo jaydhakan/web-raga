@@ -35,6 +35,8 @@ export function HeroSection() {
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(17,23,20,0.94)_0%,rgba(17,23,20,0.72)_45%,rgba(17,23,20,0.30)_100%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(200,154,76,0.20),transparent_24rem)]" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-raga-linen to-transparent" />
+      {/* Navbar watches this: the header stays transparent until it scrolls past (A-01). */}
+      <div id="hero-end" aria-hidden="true" className="absolute top-[calc(100svh-80px)] h-px w-px" />
       <Container className="relative flex min-h-[calc(100vh-5rem)] items-center py-24">
         <div className="reveal-section max-w-4xl">
           <p className="text-xs font-bold uppercase tracking-[0.32em] text-raga-gold">

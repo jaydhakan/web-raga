@@ -11,6 +11,11 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --header-h: 72px;
 }
 
 html {
@@ -96,6 +101,65 @@ img {
   .focus-ring {
     @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-raga-gold focus-visible:ring-offset-2 focus-visible:ring-offset-raga-linen;
   }
+
+  /* Header: transparent over the home hero (A-01), hides on scroll down under 1024px (A-02) */
+  .site-header {
+    transition: transform 200ms var(--ease-out), background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  }
+  .site-header[data-hidden='true'] {
+    transform: translateY(-100%);
+    transition-duration: 240ms, 200ms, 200ms, 200ms;
+  }
+
+  /* Hamburger: two 2px bars that rotate into an X */
+  .menu-icon {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 12px;
+  }
+  .menu-bar {
+    position: absolute;
+    left: 0;
+    width: 18px;
+    height: 2px;
+    border-radius: 9999px;
+    background: currentColor;
+    transition: transform 200ms var(--ease-out);
+  }
+  .menu-bar:first-child { top: 2px; }
+  .menu-bar:last-child { top: 8px; }
+  .menu-icon[data-open='true'] .menu-bar:first-child { transform: translateY(3px) rotate(45deg); }
+  .menu-icon[data-open='true'] .menu-bar:last-child { transform: translateY(-3px) rotate(-45deg); }
+
+  /* Mobile menu sheet (A-04) */
+  .menu-sheet { inset: 0 0 auto 0; margin: 0; width: 100%; max-width: none; max-height: 100svh; padding: 0;
+    border: 0; background: var(--raga-ivory, #fffaf0); box-shadow: 0 24px 64px -24px rgb(17 23 20 / .4);
+    transform: translateY(-12px); opacity: 0;
+    transition: transform 240ms var(--ease-drawer), opacity 200ms ease, overlay 240ms allow-discrete, display 240ms allow-discrete; }
+  .menu-sheet[open] { transform: none; opacity: 1; }
+  @starting-style { .menu-sheet[open] { transform: translateY(-12px); opacity: 0; } }
+  .menu-sheet::backdrop { background: rgb(17 23 20 / 0); transition: background 200ms ease, overlay 200ms allow-discrete, display 200ms allow-discrete; }
+  .menu-sheet[open]::backdrop { background: rgb(17 23 20 / .45); }
+  @starting-style { .menu-sheet[open]::backdrop { background: rgb(17 23 20 / 0); } }
+  .menu-sheet [data-stagger] { opacity: 0; transform: translateY(6px); transition: opacity 200ms ease, transform 240ms var(--ease-out); transition-delay: calc(var(--i) * 35ms); }
+  .menu-sheet[open] [data-stagger] { opacity: 1; transform: none; }
+  /* The close button's bars start as the hamburger, so opening reads as one morph */
+  @starting-style { .menu-sheet[open] .menu-bar { transform: none; } }
+}
+
+/* Lock page scroll while the menu sheet is open */
+html:has(.menu-sheet[open]) {
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .site-header[data-hidden='true'] { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header[data-hidden='true'] { transform: none; }
+  .menu-sheet, .menu-sheet [data-stagger] { transform: none !important; transition-property: opacity; transition-delay: 0ms; }
 }
 
 @media (prefers-reduced-motion: reduce) {

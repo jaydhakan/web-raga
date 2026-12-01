@@ -832,7 +832,7 @@ Ordered within each area by leverage. **Plan** = the plan that fixes it.
 ### Phase A — Fix what's broken
 
 #### 001 — Navbar: fix the tablet break, `<dialog>` mobile menu, scroll states
-- **Status:** TODO · **Severity:** P1 · **Area:** responsive / a11y / motion
+- **Status:** DONE (session 1) · Notes: optional step 8 (A-03 sliding indicator) not done; §6.1 extras outside the steps (xl phone link, 64 px desktop-after-scroll) not done; `Button` gained additive `size`/`accent`/`leadingIcon`/`external`/`externalLabel`/`fullWidth` props as a bridge until 007 replaces it; `--ease-*` and `--header-h` added to `:root` ahead of 006 (exact §3.2 values); the footer's Explore list follows `navigationLinks` (Home gone, "Trips" label). Needs device check: scroll-hide header, menu sheet on iOS Safari · **Severity:** P1 · **Area:** responsive / a11y / motion
 - **Findings:** F-01, F-12, F-49 (+ A-01, A-02, A-03, A-04) · **Depends on:** none (uses token names from 006 if done; otherwise inline values) · **Scope:** 2–3 files, ~220 lines
 
 **Problem.** `src/components/layout/Navbar.tsx`
@@ -1633,7 +1633,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 
 | # | Title | Sev | Findings | Depends on | Status |
 | --- | --- | --- | --- | --- | --- |
-| 001 | Navbar: tablet fix, dialog menu, scroll states | P1 | F-01, F-12, F-49 | — | TODO |
+| 001 | Navbar: tablet fix, dialog menu, scroll states | P1 | F-01, F-12, F-49 | — | DONE |
 | 002 | Contact: single WhatsApp submit, no data loss, no dev copy | P1 | F-02, F-03, F-04, F-19 | (007) | TODO |
 | 003 | Honest labels and data-driven numbers | P1/P2 | F-07–F-11, F-45 | — | TODO |
 | 004 | App shell: h1s, skip link, errors, suspense, scroll, sticky | P1 | F-05*, F-13–F-16, F-21, F-23 | — | TODO |
