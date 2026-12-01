@@ -3,14 +3,15 @@
 Things only you (or the business owner) can do. The revamp plan, with full detail on every item, is in
 [`next-sessionplan.md`](../../next-sessionplan.md) (§11 open questions, §12 tracker).
 
-Last updated: 2026-12-01, after session 1 (branch `revamp/s1-stop-the-bleeding`).
+Last updated: 2026-12-01, after session 2 (branches `revamp/s1-stop-the-bleeding` → `revamp/s2-foundation`, stacked).
 
-## 1. Before deploying session 1
+## 1. Before deploying
 
 - [ ] **Upload the new phone hero video:** run `scripts/media.sh upload`. This sends
       `videos/hero-universal-studios-group-720.mp4` to storage. The code already points at it, so phones
       get a broken hero video until it's uploaded.
-- [ ] Merge `revamp/s1-stop-the-bleeding` into `main`, then deploy as usual.
+- [ ] Merge `revamp/s1-stop-the-bleeding` into `main`, then `revamp/s2-foundation` (it's built on top of
+      session 1), then deploy as usual. Or deploy after session 1 only; session 2 can follow later.
 
 ## 2. Questions for the owner
 
@@ -50,6 +51,8 @@ Automated checks passed, but these need a real phone:
 - [ ] Menu (☰): it slides down, tapping outside closes it, and the page behind doesn't scroll (iPhone Safari especially).
 - [ ] Home hero video starts quickly on 4G and looks sharp (it's the new 720p file).
 - [ ] Contact form: "Send brief on WhatsApp" opens WhatsApp with the brief filled in; the steppers and comfort buttons are easy to tap.
+- [ ] Sections fade up as you scroll (and just fade, no movement, with iPhone "Reduce Motion" on).
+- [ ] Tapping a card never leaves it stuck "lifted" (hover effects are now desktop-only).
 
 Tip: `npm run dev` already listens on your LAN, so open `http://<laptop-ip>:5173` on the phone.
 
@@ -59,8 +62,7 @@ Tip: `npm run dev` already listens on your LAN, so open `http://<laptop-ip>:5173
 | --- | --- |
 | Package detail price box doesn't stay in view while scrolling | 014 |
 | Package card "Get price on WhatsApp" wraps to two lines on wide screens | 012 |
-| Floating WhatsApp button still says "Plan My Trip" and lifts on hover | 007, 020 |
-| Low-contrast grey text and the gold focus ring (below WCAG minimums) | 006 |
+| Floating WhatsApp button still says "Plan My Trip" and lifts on hover | 020 |
 | Footer link list lost "Home" and shows "Trips" (it follows the header menu) | 020 |
 
 ## 6. Code TODOs (long-term, not urgent)
@@ -71,12 +73,12 @@ Tip: `npm run dev` already listens on your LAN, so open `http://<laptop-ip>:5173
 
 ## 7. Remaining revamp work
 
-Done: **session 1**, which is 5 of 25 plans (001, 002a/b, 003, 004, 023). That's about 20% of the plans, and
-somewhat less of the effort, because sessions 3 and 4 hold the biggest plans.
+Done: **sessions 1 and 2**, which is 10 of 25 plans (001, 002a/b, 003, 004, 023, 006a/b, 007, 008, 009). That's about
+40% of the plans, but less of the effort: sessions 3 and 4 hold the biggest plans and most of the visible redesign.
 
 | Session | Plans | What it delivers | Size | Waiting on |
 | --- | --- | --- | --- | --- |
-| **2 · Foundation** | 006a, 006b, 007, 008, 009 | Design tokens, readable contrast, one button system, shared building blocks, scroll-reveal motion. The site looks about the same but cleaner and consistent | Medium (006b is a mechanical sweep across many files) | Nothing |
+| ~~**2 · Foundation**~~ ✅ | 006a, 006b, 007, 008, 009 | Design tokens, readable contrast, one button system, shared building blocks, scroll-reveal motion. The site looks about the same but cleaner and consistent | Medium (006b is a mechanical sweep across many files) | Nothing |
 | **3 · The new look** | 010 ✋, 012, 011a, 011b, 020 | New cinematic hero with quick-enquiry widget (you sign off on it before the rest), ticket-style package cards, new home-page story with the route map, footer/FAB/404 | Large | Q4, Q6, Q9 (fallbacks exist) |
 | **4 · Deep pages** | 013, 014a, 014b, 015, 016, 018 | /packages filters in the URL, detail page price rail and sticky booking bar, new gallery lightbox with swipe, reviews, FAQ accordion | Large | Q2, Q5 (fallbacks exist) |
 | **5 · Finish** | 017, 019, 021, 022, 024, 025, 026 | About page, contact polish, page-transition animations, image optimisation, SEO, copy polish, final QA | Medium–large | Q1, Q3, Q7, Q8, Q12 |
