@@ -1,16 +1,33 @@
 import { CheckCircle2, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { type FormEvent, useMemo, useState } from 'react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Seo } from '@/components/common/Seo';
 import { Container } from '@/components/common/Container';
 import { Button } from '@/components/common/Button';
+import { Field, TextArea } from '@/components/forms/Field';
+import { Select } from '@/components/forms/Select';
 import { siteConfig } from '@/constants/site';
+import { travelPackages } from '@/data/packages';
 import { pageSeo } from '@/data/seo';
 import { getGeneralTripPlanningWhatsAppUrl } from '@/utils/whatsapp';
 
+const SOMETHING_ELSE = 'Something else';
+const destinationOptions = [...travelPackages.map((item) => item.title), SOMETHING_ELSE, 'Not sure yet'];
+const hotelOptions = ['Budget / 3-star', 'Standard / 4-star', 'Premium / 4-star superior', 'Luxury / 5-star'];
+
+const getMonthOptions = () => {
+  const now = new Date();
+  const months = Array.from({ length: 12 }, (_, i) =>
+    new Date(now.getFullYear(), now.getMonth() + i, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }),
+  );
+  return [...months, 'Flexible'];
+};
+
 const initialForm = {
   name: '',
+  phone: '',
   email: '',
   destination: '',
+  otherDestination: '',
   travelMonth: '',
   travelers: '',
   hotelPreference: '',
@@ -18,32 +35,75 @@ const initialForm = {
   notes: '',
 };
 
+type ContactForm = typeof initialForm;
+type FormErrors = Partial<Record<'name' | 'destination', string>>;
+
+const getDestination = (form: ContactForm) =>
+  form.destination === SOMETHING_ELSE ? form.otherDestination.trim() : form.destination;
+
+const validate = (form: ContactForm) => {
+  const errors: FormErrors = {};
+  if (!form.name.trim()) errors.name = 'Please add your name.';
+  if (!getDestination(form) && !form.notes.trim()) {
+    errors.destination = 'Pick a destination or tell us about the trip in Notes.';
+  }
+  return errors;
+};
+
+const toEnquiry = (form: ContactForm) => ({
+  name: form.name.trim(),
+  phone: form.phone.trim(),
+  email: form.email.trim(),
+  destination: getDestination(form),
+  travelMonth: form.travelMonth,
+  travelers: form.travelers.trim(),
+  hotelPreference: form.hotelPreference,
+  budget: form.budget.trim(),
+  notes: form.notes.trim(),
+});
+
 export function ContactPage() {
   const [form, setForm] = useState(initialForm);
-  const [isPrepared, setIsPrepared] = useState(false);
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [sentUrl, setSentUrl] = useState<string | null>(null);
+  const [monthOptions] = useState(getMonthOptions);
+  const formRef = useRef<HTMLFormElement>(null);
+  const successRef = useRef<HTMLHeadingElement>(null);
 
-  const whatsappUrl = useMemo(
-    () =>
-      getGeneralTripPlanningWhatsAppUrl({
-        name: form.name,
-        destination: form.destination,
-        travelMonth: form.travelMonth,
-        travelers: form.travelers,
-        hotelPreference: form.hotelPreference,
-        budget: form.budget,
-        notes: form.notes,
-      }),
-    [form],
-  );
-
-  const updateField = (field: keyof typeof initialForm, value: string) => {
+  const updateField = (field: keyof ContactForm, value: string) =>
     setForm((currentForm) => ({ ...currentForm, [field]: value }));
-    setIsPrepared(false);
-  };
+
+  useEffect(() => {
+    if (sentUrl) successRef.current?.focus();
+  }, [sentUrl]);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setIsPrepared(true);
+    const nextErrors = validate(form);
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length) {
+      // Wait for aria-invalid to render before moving focus to the first invalid field.
+      requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
+      return;
+    }
+
+    const url = getGeneralTripPlanningWhatsAppUrl(toEnquiry(form));
+    // A 'noopener' feature string makes window.open return null even when it worked, so the
+    // opener is cut by hand instead.
+    const win = window.open(url, '_blank');
+    if (win) win.opener = null;
+    setSentUrl(url);
+  };
+
+  const editBrief = () => {
+    setSentUrl(null);
+    requestAnimationFrame(() => document.getElementById('contact-name')?.focus());
+  };
+
+  const planAnotherTrip = () => {
+    setForm(initialForm);
+    setErrors({});
+    editBrief();
   };
 
   return (
@@ -78,138 +138,55 @@ export function ContactPage() {
           </div>
         </div>
 
-        <form className="rounded-premium border border-raga-ink/10 bg-raga-ivory p-7 shadow-lifted sm:p-9" onSubmit={handleSubmit}>
-          <div className="mb-7">
-            <p className="text-xs font-bold uppercase tracking-[0.26em] text-raga-rust">Travel brief</p>
-            <h2 className="mt-3 font-display text-4xl font-semibold">Tell us what you want to plan.</h2>
-            <p className="mt-2 text-sm font-semibold text-raga-ink/56">
-              Takes less than a minute. We will use this to prepare a cleaner WhatsApp enquiry.
-            </p>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2">
-            <label className="grid gap-2 text-sm font-bold text-raga-ink/82">
-              Name
-              <input
-                className="focus-ring min-h-12 rounded-lg border border-raga-ink/12 bg-white/85 px-4 font-medium text-raga-ink outline-none transition placeholder:text-raga-ink/35 focus:border-raga-gold focus:bg-white focus:shadow-card"
-                placeholder="Your name"
-                name="name"
-                autoComplete="name"
-                value={form.name}
-                onChange={(event) => updateField('name', event.target.value)}
-              />
-            </label>
-            <label className="grid gap-2 text-sm font-bold text-raga-ink/82">
-              Email
-              <input
-                className="focus-ring min-h-12 rounded-lg border border-raga-ink/12 bg-white/85 px-4 font-medium text-raga-ink outline-none transition placeholder:text-raga-ink/35 focus:border-raga-gold focus:bg-white focus:shadow-card"
-                placeholder="you@example.com"
-                type="email"
-                name="email"
-                autoComplete="email"
-                spellCheck={false}
-                value={form.email}
-                onChange={(event) => updateField('email', event.target.value)}
-              />
-            </label>
-            <label className="grid gap-2 text-sm font-bold text-raga-ink/82">
-              Preferred destination
-              <input
-                className="focus-ring min-h-12 rounded-lg border border-raga-ink/12 bg-white/85 px-4 font-medium text-raga-ink outline-none transition placeholder:text-raga-ink/35 focus:border-raga-gold focus:bg-white focus:shadow-card"
-                placeholder="Dubai, Bali, Singapore…"
-                name="destination"
-                autoComplete="off"
-                value={form.destination}
-                onChange={(event) => updateField('destination', event.target.value)}
-              />
-            </label>
-            <label className="grid gap-2 text-sm font-bold text-raga-ink/82">
-              Travel month
-              <input
-                className="focus-ring min-h-12 rounded-lg border border-raga-ink/12 bg-white/85 px-4 font-medium text-raga-ink outline-none transition placeholder:text-raga-ink/35 focus:border-raga-gold focus:bg-white focus:shadow-card"
-                placeholder="June 2026"
-                name="travel-month"
-                autoComplete="off"
-                value={form.travelMonth}
-                onChange={(event) => updateField('travelMonth', event.target.value)}
-              />
-            </label>
-            <label className="grid gap-2 text-sm font-bold text-raga-ink/82">
-              Travellers
-              <input
-                className="focus-ring min-h-12 rounded-lg border border-raga-ink/12 bg-white/85 px-4 font-medium text-raga-ink outline-none transition placeholder:text-raga-ink/35 focus:border-raga-gold focus:bg-white focus:shadow-card"
-                placeholder="2 adults, 1 child"
-                name="travelers"
-                autoComplete="off"
-                value={form.travelers}
-                onChange={(event) => updateField('travelers', event.target.value)}
-              />
-            </label>
-            <label className="grid gap-2 text-sm font-bold text-raga-ink/82">
-              Hotel preference
-              <select
-                className="focus-ring min-h-12 rounded-lg border border-raga-ink/12 bg-white/85 px-4 font-medium text-raga-ink outline-none transition focus:border-raga-gold focus:bg-white focus:shadow-card"
-                name="hotel-preference"
-                autoComplete="off"
-                value={form.hotelPreference}
-                onChange={(event) => updateField('hotelPreference', event.target.value)}
-              >
-                <option value="">Select comfort level</option>
-                <option value="Budget / 3-star">Budget / 3-star</option>
-                <option value="Standard / 4-star">Standard / 4-star</option>
-                <option value="Premium / 4-star superior">Premium / 4-star superior</option>
-                <option value="Luxury / 5-star">Luxury / 5-star</option>
-              </select>
-            </label>
-            <label className="grid gap-2 text-sm font-bold text-raga-ink/82 sm:col-span-2">
-              Budget range
-              <input
-                className="focus-ring min-h-12 rounded-lg border border-raga-ink/12 bg-white/85 px-4 font-medium text-raga-ink outline-none transition placeholder:text-raga-ink/35 focus:border-raga-gold focus:bg-white focus:shadow-card"
-                placeholder="Approx. INR 60,000 per person"
-                name="budget"
-                autoComplete="off"
-                value={form.budget}
-                onChange={(event) => updateField('budget', event.target.value)}
-              />
-            </label>
-            <label className="grid gap-2 text-sm font-bold text-raga-ink/82 sm:col-span-2">
-              Notes
-              <textarea
-                className="focus-ring min-h-36 rounded-lg border border-raga-ink/12 bg-white/85 px-4 py-3 font-medium text-raga-ink outline-none transition placeholder:text-raga-ink/35 focus:border-raga-gold focus:bg-white focus:shadow-card"
-                placeholder="Tell us if this is a honeymoon, family trip, group travel, cruise enquiry, or fixed-date holiday."
-                name="notes"
-                autoComplete="off"
-                value={form.notes}
-                onChange={(event) => updateField('notes', event.target.value)}
-              />
-            </label>
-          </div>
-
-          {isPrepared ? (
-            <div className="mt-6 rounded-premium border border-raga-pine/20 bg-raga-mist/70 p-5" aria-live="polite">
-              <p className="flex items-center gap-2 text-sm font-extrabold text-raga-pine">
-                <CheckCircle2 size={18} aria-hidden="true" />
-                Your WhatsApp enquiry is ready.
+        <div className="rounded-premium border border-raga-ink/10 bg-raga-ivory p-6 shadow-lifted sm:p-9">
+          {sentUrl ? (
+            <div className="grid justify-items-start gap-4">
+              <CheckCircle2 size={40} className="text-raga-pine" aria-hidden="true" />
+              <h2 ref={successRef} tabIndex={-1} className="font-display text-4xl font-semibold focus:outline-none">
+                Your brief is ready in WhatsApp.
+              </h2>
+              <p className="text-base leading-7 text-raga-ink/80">
+                Press send in WhatsApp and RAGA International will reply there. If WhatsApp didn&apos;t open,{' '}
+                <a className="focus-ring rounded-sm font-semibold text-raga-pine underline underline-offset-4" href={sentUrl} target="_blank" rel="noopener noreferrer">
+                  tap here
+                </a>
+                .
               </p>
-              <p className="mt-2 text-sm leading-6 text-raga-ink/68">
-                Continue to WhatsApp to send this travel brief to RAGA International. No backend submission has been added yet.
-              </p>
+              <div className="mt-2 flex flex-wrap gap-3">
+                <Button variant="secondary" onClick={editBrief}>Edit brief</Button>
+                <Button variant="ghost" onClick={planAnotherTrip}>Plan another trip</Button>
+              </div>
             </div>
-          ) : null}
+          ) : (
+            <form ref={formRef} noValidate onSubmit={handleSubmit}>
+              <div className="mb-7">
+                <h2 className="font-display text-4xl font-semibold">Your travel brief</h2>
+                <p className="mt-2 text-sm text-raga-ink/70">
+                  Takes less than a minute. Add your name and where you&apos;d like to go; the rest is optional.
+                </p>
+              </div>
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Button type="submit">Prepare My Quote</Button>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="focus-ring inline-flex min-h-12 items-center justify-center rounded-full border border-raga-pine/20 bg-white px-6 py-3 text-sm font-extrabold text-raga-pine shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-raga-gold hover:shadow-card"
-            >
-              <MessageCircle className="mr-2" size={18} aria-hidden="true" />
-              Enquire on WhatsApp
-            </a>
-          </div>
-        </form>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <Field id="contact-name" label="Name" name="name" autoComplete="name" required value={form.name} error={errors.name} onChange={(e) => updateField('name', e.target.value)} />
+                <Field id="contact-phone" label="Phone / WhatsApp" optional type="tel" inputMode="tel" name="phone" autoComplete="tel" value={form.phone} onChange={(e) => updateField('phone', e.target.value)} />
+                <Field id="contact-email" label="Email" optional type="email" name="email" autoComplete="email" spellCheck={false} placeholder="you@example.com" value={form.email} onChange={(e) => updateField('email', e.target.value)} className="sm:col-span-2" />
+                <Select id="contact-destination" label="Destination" name="destination" placeholder="Choose a destination" options={destinationOptions} value={form.destination} error={errors.destination} onChange={(e) => updateField('destination', e.target.value)} />
+                <Select id="contact-month" label="Travel month" optional name="travel-month" placeholder="Choose a month" options={monthOptions} value={form.travelMonth} onChange={(e) => updateField('travelMonth', e.target.value)} />
+                {form.destination === SOMETHING_ELSE ? (
+                  <Field id="contact-other-destination" label="Where would you like to go?" name="other-destination" autoComplete="off" value={form.otherDestination} onChange={(e) => updateField('otherDestination', e.target.value)} className="sm:col-span-2" />
+                ) : null}
+                <Field id="contact-travellers" label="Travellers" optional name="travelers" autoComplete="off" placeholder="2 adults, 1 child" value={form.travelers} onChange={(e) => updateField('travelers', e.target.value)} />
+                <Select id="contact-hotel" label="Hotel preference" optional name="hotel-preference" placeholder="Choose a comfort level" options={hotelOptions} value={form.hotelPreference} onChange={(e) => updateField('hotelPreference', e.target.value)} />
+                <Field id="contact-budget" label="Budget per person" optional name="budget" autoComplete="off" placeholder="About ₹60,000" value={form.budget} onChange={(e) => updateField('budget', e.target.value)} className="sm:col-span-2" />
+                <TextArea id="contact-notes" label="Notes" optional name="notes" autoComplete="off" placeholder="Honeymoon, family trip, group travel, cruise, fixed dates…" value={form.notes} onChange={(e) => updateField('notes', e.target.value)} className="sm:col-span-2" />
+              </div>
+
+              <Button type="submit" size="lg" fullWidth className="mt-7 sm:w-auto" leadingIcon={<MessageCircle size={20} />}>
+                Send brief on WhatsApp
+              </Button>
+            </form>
+          )}
+        </div>
       </Container>
     </section>
   );

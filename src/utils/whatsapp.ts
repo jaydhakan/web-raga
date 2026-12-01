@@ -4,24 +4,44 @@ import { getLowestPriceVariant } from '@/utils/packageUtils';
 
 type GeneralTripEnquiryInput = {
   name?: string;
+  phone?: string;
+  email?: string;
+  /** Departure city */
+  from?: string;
   destination?: string;
   travelMonth?: string;
+  /** Free-text travellers, used when adults/children aren't given */
   travelers?: string;
+  adults?: number;
+  children?: number;
   hotelPreference?: string;
   budget?: string;
   notes?: string;
+};
+
+const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+
+const formatTravellers = ({ adults, children, travelers }: GeneralTripEnquiryInput) => {
+  if (!adults && !children) return travelers || null;
+  return [adults ? plural(adults, 'adult', 'adults') : null, children ? plural(children, 'child', 'children') : null]
+    .filter(Boolean)
+    .join(', ');
 };
 
 const buildWhatsAppUrl = (message: string) =>
   `${siteConfig.whatsappUrl}?text=${encodeURIComponent(message)}`;
 
 export const getGeneralTripPlanningWhatsAppUrl = (input: GeneralTripEnquiryInput = {}) => {
+  const travellers = formatTravellers(input);
   const message = [
     'Hi RAGA International, I want help planning an international trip.',
     input.name ? `Name: ${input.name}` : null,
+    input.phone ? `Phone: ${input.phone}` : null,
+    input.email ? `Email: ${input.email}` : null,
+    input.from ? `From: ${input.from}` : null,
     input.destination ? `Destination: ${input.destination}` : 'Destination: Not finalized yet',
     input.travelMonth ? `Travel month: ${input.travelMonth}` : null,
-    input.travelers ? `Travellers: ${input.travelers}` : null,
+    travellers ? `Travellers: ${travellers}` : null,
     input.hotelPreference ? `Hotel preference: ${input.hotelPreference}` : null,
     input.budget ? `Budget: ${input.budget}` : null,
     input.notes ? `Notes: ${input.notes}` : null,

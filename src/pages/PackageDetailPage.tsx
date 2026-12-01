@@ -221,7 +221,7 @@ export function PackageDetailPage() {
               <h2 className="mt-4 font-display text-5xl font-semibold leading-none">Gallery</h2>
             </div>
             <p className="max-w-xl text-sm leading-7 text-raga-ink/64">
-              A visual preview of the destination style. Final hotel and activity images can be connected through a CMS later.
+              Moments from {item.destination}. Your final hotel and activity photos come with the quote.
             </p>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
