@@ -5,7 +5,7 @@
 #   scripts/media.sh video <raw-file> <name>          gallery clip: <=720p, with sound, + poster
 #   scripts/media.sh hero  <raw-file> <name> [start]  background loop: 1080p, muted, + poster
 #                                                     (start = seconds to skip, e.g. 1.2)
-#   scripts/media.sh upload                           upload public/media/ to s3.vectanix.com/raga
+#   scripts/media.sh upload                           upload public/media/ to storage.vectanix.com/raga
 #
 # Outputs public/media/videos/<name>.mp4 and <name>.jpg. Reference them in code with
 # mediaUrl('videos/<name>.mp4'). All metadata (incl. iPhone GPS location) is stripped.
@@ -51,7 +51,7 @@ case "${1:-}" in
     export AWS_ACCESS_KEY_ID=$RUSTFS_ACCESS_KEY AWS_SECRET_ACCESS_KEY=$RUSTFS_SECRET_KEY AWS_DEFAULT_REGION=us-east-1
     aws=(aws); command -v aws >/dev/null || aws=(uvx -q --from awscli aws) # uvx: no install needed
     # No --delete: never removes files in the bucket that aren't on this laptop.
-    "${aws[@]}" --endpoint-url "${S3_ENDPOINT:-https://s3.vectanix.com}" s3 sync public/media/ "s3://${S3_BUCKET:-raga}/" \
+    "${aws[@]}" --endpoint-url "${S3_ENDPOINT:-https://storage.vectanix.com}" s3 sync public/media/ "s3://${S3_BUCKET:-raga}/" \
       --cache-control "public, max-age=604800"
     ;;
   *)

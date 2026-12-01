@@ -60,7 +60,7 @@ metadata stripped). Then reference it in code — for the gallery, add an entry 
 Publishing — videos live in the `raga` bucket of our self-hosted S3 storage (RustFS):
 
 ```bash
-scripts/media.sh upload     # sends new/changed files to https://s3.vectanix.com/raga
+scripts/media.sh upload     # sends new/changed files to https://storage.vectanix.com/raga
 ```
 
 …or drag files into the web UI at https://storage.vectanix.com (bucket `raga`, keep the
