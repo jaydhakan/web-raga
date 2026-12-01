@@ -68,18 +68,12 @@ export function HeroSection() {
             </span>
           </div>
           <div className="mt-9 flex flex-wrap gap-4">
-            <Button href="/packages">
-              Check Package Prices <ArrowRight className="ml-2" size={18} aria-hidden="true" />
+            <Button href="/packages" variant="onDark" size="lg" trailingIcon={<ArrowRight size={20} />}>
+              See all trips
             </Button>
-            <a
-              href={getGeneralTripPlanningWhatsAppUrl()}
-              target="_blank"
-              rel="noreferrer"
-              className="focus-ring inline-flex min-h-12 items-center justify-center rounded-full border border-line-inv bg-raga-ivory/95 px-6 py-3 text-sm font-bold text-raga-pine shadow-card transition hover:-translate-y-0.5 hover:bg-white hover:shadow-lifted"
-            >
-              <MessageCircle className="mr-2" size={18} aria-hidden="true" />
-              Plan My Trip
-            </a>
+            <Button href={getGeneralTripPlanningWhatsAppUrl()} external externalLabel="(opens WhatsApp)" variant="accent" size="lg" leadingIcon={<MessageCircle size={20} />}>
+              Plan on WhatsApp
+            </Button>
           </div>
           <p className="mt-4 text-sm font-semibold text-fg-inv-3">
             Free consultation. Transparent inclusions before payment. Best time to book: before peak-season rooms fill up.

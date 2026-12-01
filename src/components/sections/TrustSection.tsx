@@ -1,4 +1,5 @@
 import { MessageCircle } from 'lucide-react';
+import { Button } from '@/components/common/Button';
 import { Container } from '@/components/common/Container';
 import { founderStats } from '@/data/founder';
 import { useSmartVideo } from '@/hooks/useSmartVideo';
@@ -51,15 +52,9 @@ export function TrustSection() {
             ))}
           </div>
 
-          <a
-            href={getGeneralTripPlanningWhatsAppUrl()}
-            target="_blank"
-            rel="noreferrer"
-            className="focus-ring mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-raga-pine px-6 py-3 text-sm font-semibold text-raga-ivory shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-raga-forest hover:shadow-glow"
-          >
-            <MessageCircle className="mr-2" size={18} aria-hidden="true" />
-            Plan My Trip
-          </a>
+          <Button href={getGeneralTripPlanningWhatsAppUrl()} external externalLabel="(opens WhatsApp)" className="mt-8" leadingIcon={<MessageCircle size={18} />}>
+            Plan on WhatsApp
+          </Button>
         </div>
       </Container>
     </section>

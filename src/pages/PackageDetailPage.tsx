@@ -1,4 +1,4 @@
-import { Check, Clock, Hotel, MessageCircle, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Check, Clock, Hotel, MessageCircle, Sparkles, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { Seo } from '@/components/common/Seo';
@@ -73,17 +73,11 @@ export function PackageDetailPage() {
             <h1 className="mt-5 font-display text-display-l font-semibold">{item.title}</h1>
             <p className="mt-6 max-w-2xl text-base leading-8 text-fg-inv-2 sm:text-lg sm:leading-9">{item.overview}</p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="focus-ring inline-flex min-h-12 items-center justify-center rounded-full bg-raga-gold px-6 py-3 text-sm font-bold text-raga-ink shadow-card transition hover:-translate-y-0.5 hover:bg-raga-sand hover:shadow-lifted"
-              >
-                <MessageCircle className="mr-2" size={18} aria-hidden="true" />
-                Get Best Price
-              </a>
-              <Button href="/packages" variant="secondary">
-                Compare Packages
+              <Button href={whatsappUrl} external externalLabel="(opens WhatsApp)" variant="accent" leadingIcon={<MessageCircle size={18} />}>
+                Get price on WhatsApp
+              </Button>
+              <Button href="/packages" variant="onDark" trailingIcon={<ArrowRight size={18} />}>
+                See all trips
               </Button>
             </div>
             <p className="mt-4 text-sm font-semibold text-fg-inv-3">
@@ -110,15 +104,9 @@ export function PackageDetailPage() {
                 <Hotel size={18} aria-hidden="true" /> {selectedVariant.hotelCategory}
               </span>
             </div>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="focus-ring mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-raga-pine px-6 py-3 text-sm font-semibold text-raga-ivory shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-raga-forest hover:shadow-glow"
-            >
-              <MessageCircle className="mr-2" size={18} aria-hidden="true" />
+            <Button href={whatsappUrl} external externalLabel="(opens WhatsApp)" fullWidth className="mt-6" leadingIcon={<MessageCircle size={18} />}>
               Get price on WhatsApp
-            </a>
+            </Button>
             <p className="mt-4 text-center text-xs font-semibold leading-5 text-fg-3">
               Includes package, variant, duration, and price. No hidden charges in the final quote.
             </p>
@@ -296,15 +284,9 @@ export function PackageDetailPage() {
                 final costing, and customization. This consultation is free.
               </p>
             </div>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="focus-ring inline-flex min-h-12 items-center justify-center rounded-full bg-raga-gold px-6 py-3 text-sm font-bold text-raga-ink shadow-card transition hover:-translate-y-0.5 hover:bg-raga-sand hover:shadow-lifted"
-            >
-              <MessageCircle className="mr-2" size={18} aria-hidden="true" />
-              Get Best Price
-            </a>
+            <Button href={whatsappUrl} external externalLabel="(opens WhatsApp)" variant="accent" size="lg" leadingIcon={<MessageCircle size={20} />}>
+              Get price on WhatsApp
+            </Button>
           </div>
         </section>
 

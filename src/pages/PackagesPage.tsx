@@ -204,8 +204,8 @@ export function PackagesPage() {
               Dubai, Bali, Singapore, Thailand, or cruise.
             </p>
             <div className="mt-7">
-              <Button type="button" onClick={clearFilters}>
-                Reset Filters
+              <Button variant="ghost" onClick={clearFilters} leadingIcon={<X size={18} />}>
+                Clear filters
               </Button>
             </div>
           </div>

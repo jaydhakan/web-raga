@@ -1,4 +1,5 @@
 import { MessageCircle } from 'lucide-react';
+import { Button } from '@/components/common/Button';
 import { Container } from '@/components/common/Container';
 import { getGeneralTripPlanningWhatsAppUrl } from '@/utils/whatsapp';
 
@@ -13,7 +14,7 @@ export function ContactCtaSection({
   eyebrow = 'Free trip consultation',
   title = 'Get the best package option for your dates.',
   description = 'Tell us your destination, travel month, group size, and budget. RAGA International will suggest the right package variant and help check availability before peak-season rooms fill up.',
-  ctaLabel = 'Enquire on WhatsApp',
+  ctaLabel = 'Plan on WhatsApp',
 }: ContactCtaSectionProps = {}) {
   return (
     <section className="section-shell bg-raga-sand/70">
@@ -24,15 +25,9 @@ export function ContactCtaSection({
             <h2 className="mt-4 font-display text-display-m font-semibold">{title}</h2>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-fg-inv-2">{description}</p>
           </div>
-          <a
-            href={getGeneralTripPlanningWhatsAppUrl()}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-raga-ivory px-6 py-3 text-sm font-semibold text-raga-pine shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-lifted"
-          >
-            <MessageCircle className="mr-2" size={18} aria-hidden="true" />
+          <Button href={getGeneralTripPlanningWhatsAppUrl()} external externalLabel="(opens WhatsApp)" variant="accent" size="lg" leadingIcon={<MessageCircle size={20} />}>
             {ctaLabel}
-          </a>
+          </Button>
         </div>
       </Container>
     </section>

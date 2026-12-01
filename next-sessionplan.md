@@ -1038,7 +1038,7 @@ export const lowestPrice = Math.min(...travelPackages.flatMap((p) => p.variants.
 ---
 
 #### 007 — Button system + CTA vocabulary + external-link labelling
-- **Status:** TODO · **Severity:** P1 · **Area:** system / a11y / copy
+- **Status:** DONE (session 2) · Notes: ESLint gets `no-unused-vars: { ignoreRestSiblings: true }` for §4.4's omit-by-destructure. Trust CTA is `primary` (it's still on ivory; switch to `accent` when 011 moves it onto pine). The package card's two buttons are stacked, WhatsApp first, because `whitespace-nowrap` labels don't fit side by side at 1440 (012 replaces the card). The detail-page CTAs and card buttons were converted to `<Button>` now (labels per §4.2), so `grep 'inline-flex min-h-12'` is 0. Left on purpose: the FAB ("Plan My Trip", hand-rolled; plan 020) and the unused `PricingCtaSection` ("Request quote"; deleted in 026). The skip link now uses `.focus-ring`. Verified: tabbing Home, 44/45 stops pine or amber (the 45th was the skip link, fixed); press → `scale(0.97)`; no button overflows its container on any route at 375/1440 · **Severity:** P1 · **Area:** system / a11y / copy
 - **Findings:** F-07, F-28 (partial), F-29, F-53, M-05 · **Depends on:** 006 · **Scope:** ~18 files, ~250 lines
 
 **Steps**
@@ -1640,7 +1640,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 004 | App shell: h1s, skip link, errors, suspense, scroll, sticky | P1 | F-05*, F-13–F-16, F-21, F-23 | — | DONE |
 | 006a | Tokens, config, focus, fonts | P1 | F-22, F-24, F-44, F-59 | — | DONE |
 | 006b | Token sweep: text, borders, type scale | P1 | F-20, F-37, F-38, F-47 | 006a | DONE |
-| 007 | Button system + CTA vocabulary | P1 | F-07, F-28, F-29, F-53 | 006 | TODO |
+| 007 | Button system + CTA vocabulary | P1 | F-07, F-28, F-29, F-53 | 006 | DONE |
 | 008 | Primitives: Section, Heading, Chip, Ticket, Stat | P2 | F-30 | 006 | TODO |
 | 009 | Motion system: Reveal, deletions, gentle RM | P1 | F-25, F-46–F-48 | 006 | TODO |
 | 010 | Cinematic hero + boarding-pass enquiry ✋ checkpoint | P2 | F-35, F-55* | 001, 002, 006–008 | TODO |

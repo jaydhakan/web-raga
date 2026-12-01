@@ -139,8 +139,9 @@ export function ContactPage() {
             <a className="focus-ring flex items-center gap-3 rounded-sm text-fg-2 transition hover:text-raga-rust" href={`tel:${siteConfig.phone.replaceAll(' ', '')}`}>
               <Phone size={18} aria-hidden="true" /> {siteConfig.phone}
             </a>
-            <a className="focus-ring flex items-center gap-3 rounded-sm text-fg-2 transition hover:text-raga-rust" href={getGeneralTripPlanningWhatsAppUrl()} target="_blank" rel="noreferrer">
-              <MessageCircle size={18} aria-hidden="true" /> Enquire on WhatsApp
+            <a className="focus-ring flex items-center gap-3 rounded-sm text-fg-2 transition hover:text-raga-rust" href={getGeneralTripPlanningWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={18} aria-hidden="true" /> Plan on WhatsApp
+              <span className="sr-only">(opens WhatsApp)</span>
             </a>
             <p className="flex items-start gap-3 text-fg-2">
               <MapPin size={18} className="mt-0.5 shrink-0" aria-hidden="true" /> {siteConfig.address}

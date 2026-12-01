@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import { Seo } from '@/components/common/Seo';
 import { Container } from '@/components/common/Container';
 import { Button } from '@/components/common/Button';
@@ -13,8 +14,11 @@ export function NotFoundPage() {
         <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-fg-2">
           The page you are looking for does not exist yet.
         </p>
-        <div className="mt-8">
-          <Button href="/">Return home</Button>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Button href="/">Back to home</Button>
+          <Button href="/packages" variant="secondary" trailingIcon={<ArrowRight size={18} />}>
+            See all trips
+          </Button>
         </div>
       </Container>
     </section>

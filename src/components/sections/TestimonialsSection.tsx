@@ -1,4 +1,4 @@
-import { ExternalLink, Star } from 'lucide-react';
+import { ArrowRight, ExternalLink, Star } from 'lucide-react';
 import { Button } from '@/components/common/Button';
 import { Container } from '@/components/common/Container';
 import { SectionHeading } from '@/components/common/SectionHeading';
@@ -45,10 +45,11 @@ export function TestimonialsSection() {
             <a
               href={siteConfig.googleReviewsUrl}
               target="_blank"
-              rel="noreferrer"
-              className="focus-ring mt-4 inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-raga-rust transition hover:text-raga-ink"
+              rel="noopener noreferrer"
+              className="focus-ring mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-raga-rust transition-colors hover:text-raga-ink"
             >
               View on Google <ExternalLink size={14} aria-hidden="true" />
+              <span className="sr-only">(opens Google)</span>
             </a>
           </div>
         </div>
@@ -74,8 +75,8 @@ export function TestimonialsSection() {
         </div>
 
         <div className="mt-10 flex justify-center">
-          <Button href="/reviews" variant="secondary">
-            Read All Reviews
+          <Button href="/reviews" variant="ghost" trailingIcon={<ArrowRight size={18} />}>
+            Read all reviews
           </Button>
         </div>
       </Container>

@@ -45,10 +45,11 @@ export function ReviewsPage() {
               <a
                 href={siteConfig.googleReviewsUrl}
                 target="_blank"
-                rel="noreferrer"
-                className="focus-ring mt-4 inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-raga-rust transition hover:text-raga-ink"
+                rel="noopener noreferrer"
+                className="focus-ring mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-raga-rust transition-colors hover:text-raga-ink"
               >
                 View on Google <ExternalLink size={14} aria-hidden="true" />
+                <span className="sr-only">(opens Google)</span>
               </a>
             </div>
           </div>
@@ -100,7 +101,6 @@ export function ReviewsPage() {
         eyebrow="Ready to be our next review?"
         title="Let's plan a trip worth writing home about."
         description="Share your destination, travel dates, and group size on WhatsApp and our team will help you plan the right package."
-        ctaLabel="Plan My Trip"
       />
     </>
   );

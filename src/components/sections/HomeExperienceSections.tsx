@@ -1,4 +1,5 @@
 import {
+  ArrowRight,
   CalendarCheck,
   Headphones,
   HeartHandshake,
@@ -76,8 +77,8 @@ export function PopularDestinationsSection() {
             title="International favourites, ready to customize."
             description="Start with a proven route, then refine the hotel tier, duration, experiences, and group requirements."
           />
-          <Button href="/packages" variant="secondary">
-            Compare Packages
+          <Button href="/packages" variant="secondary" trailingIcon={<ArrowRight size={18} />}>
+            See all trips
           </Button>
         </div>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
@@ -136,16 +137,18 @@ export function CustomTripsCtaSection() {
               );
             })}
           </div>
-          <a
+          <Button
             href={getGeneralTripPlanningWhatsAppUrl({
               notes: 'I am interested in a custom group, family, honeymoon, or private international holiday.',
             })}
-            target="_blank"
-            rel="noreferrer"
-            className="focus-ring mt-7 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-raga-gold px-6 py-3 text-sm font-semibold text-raga-ink shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-raga-sand hover:shadow-glow"
+            external externalLabel="(opens WhatsApp)"
+            variant="accent"
+            fullWidth
+            className="mt-7"
+            leadingIcon={<MessageCircle size={18} />}
           >
-            Plan My Custom Trip
-          </a>
+            Plan on WhatsApp
+          </Button>
         </div>
       </Container>
     </section>
@@ -178,10 +181,11 @@ export function SocialProofSection() {
                 <a
                   href={siteConfig.instagramUrl}
                   target="_blank"
-                  rel="noreferrer"
-                  className="focus-ring mt-4 inline-flex rounded-sm text-sm font-semibold text-raga-rust transition hover:text-raga-ink"
+                  rel="noopener noreferrer"
+                  className="focus-ring mt-2 inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-raga-rust transition-colors hover:text-raga-ink"
                 >
                   Follow on Instagram
+                  <span className="sr-only"> (opens Instagram)</span>
                 </a>
               </div>
             </div>
@@ -207,8 +211,8 @@ export function SocialProofSection() {
         </div>
 
         <div className="mt-10 flex justify-center">
-          <Button href="/gallery" variant="secondary">
-            View Full Gallery
+          <Button href="/gallery" variant="ghost" trailingIcon={<ArrowRight size={18} />}>
+            Open the gallery
           </Button>
         </div>
       </Container>
