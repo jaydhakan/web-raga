@@ -3,7 +3,7 @@ import { founderContent, founderStats } from '@/data/founder';
 
 export function FounderSection() {
   return (
-    <section className="section-shell bg-raga-pine text-raga-ivory">
+    <section className="surface-dark section-shell bg-raga-pine text-raga-ivory">
       <Container className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
         <div className="reveal-section mx-auto w-full max-w-sm lg:mx-0">
           <div className="overflow-hidden rounded-premium border border-raga-gold/25 shadow-lifted">

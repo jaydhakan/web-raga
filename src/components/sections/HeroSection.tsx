@@ -18,7 +18,7 @@ export function HeroSection() {
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (
-    <section className="relative min-h-[calc(100vh-5rem)] overflow-hidden bg-raga-ink text-white">
+    <section className="surface-dark relative min-h-[calc(100vh-5rem)] overflow-hidden bg-raga-ink text-white">
       {/* The poster is a real image (paints first, LCP); the video fades in over it once it plays (A-06). */}
       <div className="absolute inset-0 opacity-75" aria-hidden="true">
         <img src={heroPoster} alt="" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />

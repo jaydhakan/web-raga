@@ -56,7 +56,7 @@ export function PackageDetailPage() {
         path={`/packages/${item.slug}`}
         image={item.heroImage}
       />
-      <section className="relative overflow-hidden bg-raga-ink text-white">
+      <section className="surface-dark relative overflow-hidden bg-raga-ink text-white">
         <img
           src={item.heroImage}
           alt={`${item.title} package hero image showing ${item.destination}`}
@@ -91,7 +91,7 @@ export function PackageDetailPage() {
             </p>
           </div>
 
-          <aside className="rounded-premium border border-white/12 bg-raga-ivory p-6 text-raga-ink shadow-glow lg:sticky lg:top-28">
+          <aside className="rounded-premium border border-white/12 bg-raga-ivory p-6 text-raga-ink shadow-glow [--focus:var(--raga-pine)] lg:sticky lg:top-28">
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-raga-rust">
               {selectedVariant.variantName === 'Standard' ? 'Popular choice' : 'Selected comfort level'}
             </p>
@@ -192,7 +192,7 @@ export function PackageDetailPage() {
         </section>
 
         <section className="grid gap-7 py-16 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="rounded-premium bg-raga-pine p-7 text-raga-ivory shadow-lifted">
+          <div className="surface-dark rounded-premium bg-raga-pine p-7 text-raga-ivory shadow-lifted">
             <h2 className="font-display text-4xl font-semibold">Included in {selectedVariant.variantName}</h2>
             <ul className="mt-6 grid gap-3 text-sm leading-7 text-raga-ivory/84">
               {selectedVariant.inclusions.map((inclusion) => (
@@ -286,7 +286,7 @@ export function PackageDetailPage() {
           </div>
         </section>
 
-        <section className="rounded-premium bg-raga-ink p-7 text-raga-ivory shadow-glow sm:p-10">
+        <section className="surface-dark rounded-premium bg-raga-ink p-7 text-raga-ivory shadow-glow sm:p-10">
           <div className="grid gap-7 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.28em] text-raga-gold">{selectedVariant.variantName} selected</p>

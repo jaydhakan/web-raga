@@ -1,21 +1,55 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  color: #111714;
-  background: #f8f1e7;
+  /* brand (unchanged hues) */
+  --raga-ink: #111714;  --raga-pine: #14382f;  --raga-forest: #0f2a24;
+  --raga-linen: #f8f1e7; --raga-ivory: #fffaf0; --raga-pearl: #fffdf8;
+  --raga-gold: #c89a4c; --raga-amber: #e5c27a; --raga-rust: #98583a; --raga-sand: #e8d6bc;
+
+  /* semantic: text on light (contrast measured on ivory / linen) */
+  --fg-1: #111714;          /* headings, body        ~18:1 */
+  --fg-2: #3d433f;          /* secondary body        9.7 / 9.0 */
+  --fg-3: #545a55;          /* captions, meta, small 6.8 / 6.3 (FLOOR for any text) */
+  --fg-gold: #7d5a1c;       /* gold-family text      6.0 / 5.6 */
+  --fg-rust: #98583a;       /* eyebrows              5.3 / 4.9 */
+  --fg-placeholder: #6a6f69; /* placeholders          4.9 */
+
+  /* semantic: text on dark (pine / ink) */
+  --fg-inv-1: #fffaf0;      /* 12.3:1 on pine */
+  --fg-inv-2: #c9d3cc;      /* 8.4 on pine / 11.8 on ink */
+  --fg-inv-3: #a9b8af;      /* 6.2 on pine / 8.8 on ink */
+
+  /* lines */
+  --line: rgb(17 23 20 / 0.10);   --line-strong: rgb(17 23 20 / 0.18);
+  --line-inv: rgb(255 250 240 / 0.14);
+
+  /* focus: must be ≥3:1 against the adjacent colour */
+  --focus: #14382f;               /* on light: 12:1 */
+
+  /* motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);      /* enter / exit */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);  /* on-screen movement, morphs */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);   /* sheets, sticky bar, mobile menu */
+  --dur-press: 120ms; --dur-fast: 160ms; --dur-base: 220ms; --dur-slow: 320ms;
+  --dur-reveal: 560ms;  /* marketing scroll reveals only */
+  --dur-hero: 760ms;    /* hero headline only */
+  --z-sticky: 40; --z-header: 50; --z-fab: 45; --z-overlay: 90; --z-dialog: 100;
+  --header-h: 72px;
+
+  color: var(--fg-1);
+  background: var(--raga-linen);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
 
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --header-h: 72px;
+/* Dark surfaces (pine / ink): amber focus ring (10.7:1 on ink), light text */
+.surface-dark {
+  --focus: var(--raga-amber);
+  color: var(--fg-inv-1);
 }
 
 html {
@@ -31,10 +65,7 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background:
-    radial-gradient(circle at top left, rgba(200, 154, 76, 0.14), transparent 30rem),
-    radial-gradient(circle at 85% 15%, rgba(20, 56, 47, 0.08), transparent 26rem),
-    linear-gradient(180deg, #fffaf0 0%, #f8f1e7 42%, #efe0cc 100%);
+  background: var(--raga-linen);
 }
 
 a {
@@ -57,8 +88,8 @@ img {
 }
 
 ::selection {
-  color: #fffaf1;
-  background: #173c33;
+  color: var(--raga-ivory);
+  background: var(--raga-pine);
 }
 
 @layer base {
@@ -87,7 +118,7 @@ img {
   }
 
   .section-shell {
-    @apply py-20 sm:py-24;
+    padding-block: theme('spacing.section');
   }
 
   .reveal-section {
@@ -99,7 +130,7 @@ img {
   }
 
   .focus-ring {
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-raga-gold focus-visible:ring-offset-2 focus-visible:ring-offset-raga-linen;
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)];
   }
 
   /* Header: transparent over the home hero (A-01), hides on scroll down under 1024px (A-02) */
@@ -134,7 +165,7 @@ img {
 
   /* Mobile menu sheet (A-04) */
   .menu-sheet { inset: 0 0 auto 0; margin: 0; width: 100%; max-width: none; max-height: 100svh; padding: 0;
-    border: 0; background: var(--raga-ivory, #fffaf0); box-shadow: 0 24px 64px -24px rgb(17 23 20 / .4);
+    border: 0; background: var(--raga-ivory); box-shadow: 0 24px 64px -24px rgb(17 23 20 / .4);
     transform: translateY(-12px); opacity: 0;
     transition: transform 240ms var(--ease-drawer), opacity 200ms ease, overlay 240ms allow-discrete, display 240ms allow-discrete; }
   .menu-sheet[open] { transform: none; opacity: 1; }

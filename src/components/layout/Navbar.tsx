@@ -55,7 +55,7 @@ export function Navbar() {
     <header
       data-hidden={hidden && !isOpen}
       className={`site-header ${pathname === '/' ? 'fixed' : 'sticky'} inset-x-0 top-0 z-50 h-[var(--header-h)] border-b ${
-        onDark ? 'border-transparent bg-transparent text-raga-ivory' : 'border-raga-ink/10 bg-raga-ivory/95 text-raga-ink backdrop-blur-md'
+        onDark ? 'surface-dark border-transparent bg-transparent text-raga-ivory' : 'border-raga-ink/10 bg-raga-ivory/95 text-raga-ink backdrop-blur-md'
       }`}
     >
       <Container className="flex h-full items-center justify-between gap-6">

@@ -18,7 +18,7 @@ export function ContactCtaSection({
   return (
     <section className="section-shell bg-raga-sand/70">
       <Container>
-        <div className="reveal-section grid gap-7 rounded-premium bg-raga-pine p-7 text-raga-ivory shadow-glow sm:p-10 md:grid-cols-[1fr_auto] md:items-center">
+        <div className="surface-dark reveal-section grid gap-7 rounded-premium bg-raga-pine p-7 text-raga-ivory shadow-glow sm:p-10 md:grid-cols-[1fr_auto] md:items-center">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-raga-gold">{eyebrow}</p>
             <h2 className="mt-4 font-display text-5xl font-semibold leading-[1.02]">{title}</h2>

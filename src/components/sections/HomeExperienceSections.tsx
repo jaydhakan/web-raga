@@ -111,7 +111,7 @@ export function PopularDestinationsSection() {
 
 export function CustomTripsCtaSection() {
   return (
-    <section className="section-shell bg-raga-pine text-raga-ivory">
+    <section className="surface-dark section-shell bg-raga-pine text-raga-ivory">
       <Container className="grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-center">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.28em] text-raga-gold">Groups and custom holidays</p>

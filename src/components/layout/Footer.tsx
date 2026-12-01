@@ -7,7 +7,7 @@ import { Container } from '@/components/common/Container';
 
 export function Footer() {
   return (
-    <footer className="border-t border-raga-gold/20 bg-raga-ink py-16 text-raga-linen">
+    <footer className="surface-dark border-t border-raga-gold/20 bg-raga-ink py-16 text-raga-linen">
       <Container className="grid gap-12 md:grid-cols-[1.35fr_1fr_1fr]">
         <div>
           <img src={ragaLogo} alt={siteConfig.name} className="h-14 w-auto sm:h-16" />
