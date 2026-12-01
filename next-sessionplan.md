@@ -1492,7 +1492,7 @@ export const unsplashSrcSet = (url: string, widths = [480, 768, 1080, 1440, 1920
 ---
 
 #### 023 — Video: smart loading and playback
-- **Status:** TODO · **Severity:** P1 · **Area:** performance / a11y
+- **Status:** DONE (session 1) · Notes: `scripts/media.sh hero-mobile` encodes at **1280×720** (`scale=-2:720`, CRF 31, 817 KB) instead of the step's `scale=720:-2` / CRF 30: 720×406 would upscale ~6× on a portrait phone, and CRF 30 at 720p came to 917 KB, over the 900 KB budget. New file `videos/hero-universal-studios-group-720.mp4` (**owner: upload with `scripts/media.sh upload` before deploying**). The trust video is already 720×1280 / 0.87 MB, so it needs no mobile copy. Measured in Chrome 154: 375 first view = posters + 817 KB video (was 3.2 MB of video); trust video loads nothing until scrolled near; RM/Save-Data = posters only; hidden tab pauses. Playwright's bundled Chromium has no H.264, so video checks must use `channel='chrome'` · **Severity:** P1 · **Area:** performance / a11y
 - **Findings:** F-25 (video part), F-55, F-60 (+ A-06) · **Depends on:** none (script needs ffmpeg locally) · **Scope:** script + hook + 3 files
 
 **Steps**
@@ -1655,7 +1655,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 020 | Footer, FAB, 404 | P2 | F-28, F-40, F-41 | 006, 007, 022 | TODO |
 | 021 | Route transitions + card→detail morph | P3 | — | 012, 014 | TODO |
 | 022 | Images: logo, responsive, srcset, dims | P2 | F-34, F-56–F-58 | Q1 | TODO |
-| 023 | Video: smart loading/playback | P1 | F-25, F-55, F-60 | — | TODO |
+| 023 | Video: smart loading/playback | P1 | F-25, F-55, F-60 | — | DONE |
 | 024 | SEO: domain, robots, sitemap, JSON-LD, OG | P1 | F-61–F-63 | Q3, Q8 | TODO |
 | 025 | Microcopy + typographic polish | P3 | F-30, F-43 | 011–020 | TODO |
 | 026 | Cleanup, README, final QA | P3 | F-64, F-65 | all | TODO |

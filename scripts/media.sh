@@ -5,6 +5,8 @@
 #   scripts/media.sh video <raw-file> <name>          gallery clip: <=720p, with sound, + poster
 #   scripts/media.sh hero  <raw-file> <name> [start]  background loop: 1080p, muted, + poster
 #                                                     (start = seconds to skip, e.g. 1.2)
+#   scripts/media.sh hero-mobile <src> <name> [start] phone copy of a hero loop: 720p, muted, no poster
+#                                                     (720px tall; src can be the 1080p hero mp4; target <= 900 KB)
 #   scripts/media.sh upload                           upload public/media/ to storage.vectanix.com/raga
 #
 # Outputs public/media/videos/<name>.mp4 and <name>.jpg. Reference them in code with
@@ -40,6 +42,12 @@ case "${1:-}" in
     ffmpeg -v error -y -ss "$start" -i "$src" -map 0:v:0 -an \
       -vf "scale=1920:-2,fps=30" -crf 28 "${COMMON[@]}" "$OUT/$name.mp4"
     poster "$src" "$name" "$start" "scale=1920:-2"
+    ;;
+  hero-mobile)
+    src=$2 name=$3 start=${4:-0}
+    ffmpeg -v error -y -ss "$start" -i "$src" -map 0:v:0 -an \
+      -vf "scale=-2:720,fps=30" -crf 31 "${COMMON[@]}" "$OUT/$name.mp4"
+    ls -lh "$OUT/$name.mp4"; exit 0
     ;;
   upload)
     # Sends new/changed files to the "raga" bucket on https://storage.vectanix.com (RustFS).

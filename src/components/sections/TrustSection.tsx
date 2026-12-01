@@ -1,7 +1,7 @@
 import { MessageCircle } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 import { founderStats } from '@/data/founder';
-import { usePausedOnReducedMotion } from '@/hooks/usePausedOnReducedMotion';
+import { useSmartVideo } from '@/hooks/useSmartVideo';
 import { mediaUrl } from '@/utils/media';
 import { getGeneralTripPlanningWhatsAppUrl } from '@/utils/whatsapp';
 
@@ -9,7 +9,7 @@ const trustVideo = mediaUrl('videos/trust-boarding-pass.mp4');
 const trustPoster = mediaUrl('videos/trust-boarding-pass.jpg');
 
 export function TrustSection() {
-  const videoRef = usePausedOnReducedMotion();
+  const videoRef = useSmartVideo<HTMLVideoElement>();
 
   return (
     <section className="section-shell bg-raga-ivory">
@@ -20,11 +20,10 @@ export function TrustSection() {
               ref={videoRef}
               className="aspect-[9/16] w-full object-cover"
               poster={trustPoster}
-              autoPlay
               muted
               loop
               playsInline
-              preload="auto"
+              preload="metadata"
               aria-hidden="true"
             >
               <source src={trustVideo} type="video/mp4" />
