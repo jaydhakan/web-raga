@@ -36,6 +36,42 @@ VITE_ALLOWED_HOSTS=raga.vectanix.com,preview.vectanix.com
 
 Then run `npm run dev` as normal. `.env` is gitignored — do not commit real hostnames.
 
+## Media (videos)
+
+Videos are **never committed to git** (every version stays in the repo forever). Instead:
+
+| Folder          | In git? | What                                                        |
+| --------------- | ------- | ----------------------------------------------------------- |
+| `media-src/`    | no      | Raw phone files (`.MOV`, `.HEIC`) — keep a backup elsewhere  |
+| `public/media/` | no      | Web-ready videos + poster images, mirrored on the media host |
+
+Adding a video (needs `ffmpeg`):
+
+```bash
+scripts/media.sh video media-src/IMG_1234.MOV dubai-desert-safari   # gallery clip
+scripts/media.sh hero  media-src/IMG_1234.MOV hero-dubai-skyline    # homepage background loop
+```
+
+This writes `public/media/videos/<name>.mp4` + `<name>.jpg` (compressed ~5–10x, GPS/location
+metadata stripped). Then reference it in code — for the gallery, add an entry in
+`src/data/gallery.ts` with `...video('<name>')`; elsewhere use `mediaUrl('videos/<name>.mp4')`.
+`npm run dev` serves `public/media/` locally, so you can preview straight away.
+
+Publishing — videos live in the `raga` bucket of our self-hosted S3 storage (RustFS):
+
+```bash
+scripts/media.sh upload     # sends new/changed files to https://s3.vectanix.com/raga
+```
+
+…or drag files into the web UI at https://storage.vectanix.com (bucket `raga`, keep the
+`videos/` folder). Production builds read from there via `.env.production`; `npm run dev`
+uses your local `public/media/`. Upload **before** deploying code that references a new video.
+Upload credentials live in `~/.config/vps-storage/admin.env` (never in the repo).
+
+Replacing a video? Use a new `<name>` rather than overwriting, so browsers/CDN don't serve the cached old one.
+
+Photos are small and stay in git under `src/assets/images/` (convert `.HEIC` to a ~1600px JPEG first).
+
 ## Folder Structure
 
 ```text

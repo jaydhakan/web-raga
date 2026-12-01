@@ -1,10 +1,12 @@
 import { MessageCircle } from 'lucide-react';
 import { Container } from '@/components/common/Container';
-import trustPoster from '@/assets/images/gallery/trust-boarding-pass-poster.jpg';
-import trustVideo from '@/assets/videos/trust-boarding-pass.mp4';
 import { founderStats } from '@/data/founder';
 import { usePausedOnReducedMotion } from '@/hooks/usePausedOnReducedMotion';
+import { mediaUrl } from '@/utils/media';
 import { getGeneralTripPlanningWhatsAppUrl } from '@/utils/whatsapp';
+
+const trustVideo = mediaUrl('videos/trust-boarding-pass.mp4');
+const trustPoster = mediaUrl('videos/trust-boarding-pass.jpg');
 
 export function TrustSection() {
   const videoRef = usePausedOnReducedMotion();

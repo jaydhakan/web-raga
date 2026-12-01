@@ -153,7 +153,7 @@ export function CustomTripsCtaSection() {
 }
 
 export function SocialProofSection() {
-  const preview = galleryPhotos.slice(0, 6);
+  const preview = galleryPhotos.filter((item) => !item.video).slice(0, 6);
 
   return (
     <section className="section-shell bg-raga-ivory">

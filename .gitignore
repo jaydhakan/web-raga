@@ -37,3 +37,7 @@ yarn-error.log*
 next-env.d.ts
 .codex
 .idea
+
+# raw phone media + web-encoded videos (hosted outside git, see README > Media)
+/media-src
+/public/media

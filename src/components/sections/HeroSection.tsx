@@ -1,10 +1,13 @@
 import { ArrowRight, Headphones, MessageCircle, ShieldCheck, Sparkles } from 'lucide-react';
 import { Button } from '@/components/common/Button';
 import { Container } from '@/components/common/Container';
-import heroPoster from '@/assets/images/gallery/hero-anderson-bridge-poster.jpg';
-import heroVideo from '@/assets/videos/hero-anderson-bridge-loop.mp4';
 import { usePausedOnReducedMotion } from '@/hooks/usePausedOnReducedMotion';
+import { mediaUrl } from '@/utils/media';
 import { getGeneralTripPlanningWhatsAppUrl } from '@/utils/whatsapp';
+
+// Previous hero (Anderson Bridge) is still on the media host as videos/hero-anderson-bridge.*
+const heroVideo = mediaUrl('videos/hero-universal-studios-group.mp4');
+const heroPoster = mediaUrl('videos/hero-universal-studios-group.jpg');
 
 export function HeroSection() {
   const videoRef = usePausedOnReducedMotion();
@@ -25,7 +28,7 @@ export function HeroSection() {
         <source src={heroVideo} type="video/mp4" />
         <img
           src={heroPoster}
-          alt="Travel group celebrating on Anderson Bridge in Singapore"
+          alt="RAGA International travel group cheering at the Universal Studios Singapore globe"
           className="absolute inset-0 h-full w-full object-cover"
         />
       </video>
