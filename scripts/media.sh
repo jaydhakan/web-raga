@@ -42,7 +42,7 @@ case "${1:-}" in
     poster "$src" "$name" "$start" "scale=1920:-2"
     ;;
   upload)
-    # Sends new/changed files to the "raga" bucket on https://s3.vectanix.com (RustFS).
+    # Sends new/changed files to the "raga" bucket on https://storage.vectanix.com (RustFS).
     # Credentials: ~/.config/vps-storage/admin.env (RUSTFS_ACCESS_KEY / RUSTFS_SECRET_KEY),
     # or an access key you create in the storage console, in the same file.
     creds=${S3_CREDENTIALS:-$HOME/.config/vps-storage/admin.env}
