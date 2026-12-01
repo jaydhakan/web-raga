@@ -133,6 +133,17 @@ img {
     @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)];
   }
 
+  /* Boarding-pass ticket shell (Ticket.tsx). --notch-bg must equal the section background. */
+  .ticket { position: relative; background: var(--raga-ivory); border: 1px solid var(--line); border-radius: 1.25rem; }
+  /* A ticket is always a light card, even inside .surface-dark */
+  .ticket { color: var(--fg-1); --focus: var(--raga-pine); }
+  .ticket-perf { position: relative; height: 0; border-top: 2px dashed var(--line-strong); margin-inline: 14px; }
+  .ticket-perf::before, .ticket-perf::after { content: ''; position: absolute; top: -13px; width: 24px; height: 24px;
+    border-radius: 9999px; background: var(--notch-bg, var(--raga-linen)); border: 1px solid var(--line); }
+  .ticket-perf::before { left: -27px; clip-path: inset(0 0 0 50%); }
+  .ticket-perf::after  { right: -27px; clip-path: inset(0 50% 0 0); }
+  .surface-dark .ticket { --notch-bg: var(--raga-pine); }
+
   /* Header: transparent over the home hero (A-01), hides on scroll down under 1024px (A-02) */
   .site-header {
     transition: transform 200ms var(--ease-out), background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;

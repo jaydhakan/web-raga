@@ -1065,7 +1065,7 @@ export const lowestPrice = Math.min(...travelPackages.flatMap((p) => p.variants.
 ---
 
 #### 008 — Primitives: Eyebrow rule, Chip, TicketCard shell, Stat, Section
-- **Status:** TODO · **Severity:** P2 · **Area:** system / slop
+- **Status:** DONE (session 2) · Notes: `useCountUp` lives in `src/hooks/`; it renders the real value first and resets to 0 in a layout effect, so prerender/RM always show the true number with no flash. `.ticket` also sets `color: var(--fg-1)` and a pine `--focus` (it's a light card even inside `.surface-dark`). `Section tone="ivory"` sets `--notch-bg`. Dark-context colours use the `[.surface-dark_&]:` variant. `SectionHeading` is not migrated yet (callers move to `Heading` in 011–019). Dev-only preview at `/__ui` (`src/pages/UiPreview.tsx`), excluded from production builds (verified); delete in 026 · **Severity:** P2 · **Area:** system / slop
 - **Findings:** F-30 (foundation) · **Depends on:** 006 · **Scope:** 5 new files, ~200 lines
 
 **Create in `src/components/ui/`:**
@@ -1641,7 +1641,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 006a | Tokens, config, focus, fonts | P1 | F-22, F-24, F-44, F-59 | — | DONE |
 | 006b | Token sweep: text, borders, type scale | P1 | F-20, F-37, F-38, F-47 | 006a | DONE |
 | 007 | Button system + CTA vocabulary | P1 | F-07, F-28, F-29, F-53 | 006 | DONE |
-| 008 | Primitives: Section, Heading, Chip, Ticket, Stat | P2 | F-30 | 006 | TODO |
+| 008 | Primitives: Section, Heading, Chip, Ticket, Stat | P2 | F-30 | 006 | DONE |
 | 009 | Motion system: Reveal, deletions, gentle RM | P1 | F-25, F-46–F-48 | 006 | TODO |
 | 010 | Cinematic hero + boarding-pass enquiry ✋ checkpoint | P2 | F-35, F-55* | 001, 002, 006–008 | TODO |
 | 011 | Home narrative, route map, trust story (011a/011b) | P1 | F-30, F-31 | 008–010, 012 | TODO |

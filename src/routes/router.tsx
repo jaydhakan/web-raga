@@ -28,6 +28,10 @@ const PackagesPage = lazy(() =>
 const ReviewsPage = lazy(() =>
   import('@/pages/ReviewsPage').then((m) => ({ default: m.ReviewsPage })),
 );
+// Dev-only primitives preview (plan 008); the import is dropped from production builds.
+const devRoutes = import.meta.env.DEV
+  ? [{ path: '__ui', Component: lazy(() => import('@/pages/UiPreview').then((m) => ({ default: m.UiPreview }))) }]
+  : [];
 
 export const router = createBrowserRouter([
   {
@@ -47,6 +51,7 @@ export const router = createBrowserRouter([
           { path: 'about', element: <AboutPage /> },
           { path: 'faq', element: <FaqPage /> },
           { path: 'contact', element: <ContactPage /> },
+          ...devRoutes,
           { path: '404', element: <NotFoundPage /> },
           { path: '*', element: <NotFoundPage /> },
         ],
