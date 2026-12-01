@@ -12,6 +12,7 @@ import { siteConfig } from '@/constants/site';
 import { travelPackages } from '@/data/packages';
 import { pageSeo } from '@/data/seo';
 import { getGeneralTripPlanningWhatsAppUrl } from '@/utils/whatsapp';
+import { Reveal } from '@/components/motion/Reveal';
 
 const SOMETHING_ELSE = 'Something else';
 const destinationOptions = [...travelPackages.map((item) => item.title), SOMETHING_ELSE, 'Not sure yet'];
@@ -120,7 +121,7 @@ export function ContactPage() {
     <section className="section-shell">
       <Seo {...pageSeo.contact} />
       <Container className="grid gap-12 lg:grid-cols-[0.78fr_1.22fr]">
-        <div className="reveal-section">
+        <Reveal>
           <p className="text-eyebrow font-bold uppercase text-raga-rust">Contact RAGA International</p>
           <h1 className="mt-5 font-display text-display-l font-semibold">Get a clear quote path before you book.</h1>
           <p className="mt-6 text-base leading-8 text-fg-2">
@@ -133,13 +134,13 @@ export function ContactPage() {
             <span>Availability checked before final quote</span>
           </div>
           <div className="mt-9 grid gap-4 text-sm font-semibold">
-            <a className="focus-ring flex items-center gap-3 rounded-sm text-fg-2 transition hover:text-raga-rust" href={`mailto:${siteConfig.email}`}>
+            <a className="focus-ring flex items-center gap-3 rounded-sm text-fg-2 transition-colors duration-fast hover:text-raga-rust" href={`mailto:${siteConfig.email}`}>
               <Mail size={18} aria-hidden="true" /> {siteConfig.email}
             </a>
-            <a className="focus-ring flex items-center gap-3 rounded-sm text-fg-2 transition hover:text-raga-rust" href={`tel:${siteConfig.phone.replaceAll(' ', '')}`}>
+            <a className="focus-ring flex items-center gap-3 rounded-sm text-fg-2 transition-colors duration-fast hover:text-raga-rust" href={`tel:${siteConfig.phone.replaceAll(' ', '')}`}>
               <Phone size={18} aria-hidden="true" /> {siteConfig.phone}
             </a>
-            <a className="focus-ring flex items-center gap-3 rounded-sm text-fg-2 transition hover:text-raga-rust" href={getGeneralTripPlanningWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
+            <a className="focus-ring flex items-center gap-3 rounded-sm text-fg-2 transition-colors duration-fast hover:text-raga-rust" href={getGeneralTripPlanningWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
               <MessageCircle size={18} aria-hidden="true" /> Plan on WhatsApp
               <span className="sr-only">(opens WhatsApp)</span>
             </a>
@@ -147,7 +148,7 @@ export function ContactPage() {
               <MapPin size={18} className="mt-0.5 shrink-0" aria-hidden="true" /> {siteConfig.address}
             </p>
           </div>
-        </div>
+        </Reveal>
 
         <div className="rounded-premium border border-line bg-raga-ivory p-6 shadow-lifted sm:p-9">
           {sentUrl ? (

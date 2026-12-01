@@ -69,7 +69,7 @@ export function Navbar() {
               key={link.href}
               to={link.href}
               className={({ isActive }) =>
-                `focus-ring relative rounded-sm px-3 py-2 text-[15px] font-medium transition-colors duration-[160ms] ${
+                `focus-ring relative rounded-sm px-3 py-2 text-[15px] font-medium transition-colors duration-fast ${
                   onDark
                     ? isActive ? 'text-raga-ivory' : 'text-fg-inv-2 hover:text-raga-ivory'
                     : isActive ? 'text-raga-ink' : 'text-fg-2 hover:text-raga-ink'

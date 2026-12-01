@@ -56,7 +56,7 @@ export function ReviewsPage() {
 
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {testimonials.map((item) => (
-              <figure key={item.id} className="premium-card flex flex-col p-7">
+              <figure key={item.id} className="card-lift rounded-card border border-line bg-raga-ivory flex flex-col p-7">
                 <div className="mb-4 flex items-center justify-between gap-3">
                   <div className="flex gap-1 text-raga-gold" aria-label={`${item.rating} star review`}>
                     {Array.from({ length: item.rating }).map((_, index) => (

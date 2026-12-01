@@ -21,7 +21,7 @@ export function PackageCard({ item }: PackageCardProps) {
 
   return (
     // `relative` establishes the stacking context for the stretched link overlay
-    <article className="premium-card group relative flex h-full cursor-pointer flex-col overflow-hidden">
+    <article className="card-lift rounded-card border border-line bg-raga-ivory group relative flex h-full cursor-pointer flex-col overflow-hidden">
       <div className="relative aspect-[4/3] overflow-hidden bg-raga-sand">
         <img
           src={item.heroImage}

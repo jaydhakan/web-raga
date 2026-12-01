@@ -44,7 +44,7 @@ export function WhyChooseSection() {
             const Icon = iconMap[icon];
 
             return (
-            <article key={title} className="premium-card p-7">
+            <article key={title} className="card-lift rounded-card border border-line bg-raga-ivory p-7">
               <div className="mb-6 inline-flex size-12 items-center justify-center rounded-full bg-raga-pine text-raga-ivory">
                 <Icon size={22} aria-hidden="true" />
               </div>
@@ -86,7 +86,7 @@ export function PopularDestinationsSection() {
             <Link
               key={item.id}
               to={`/packages/${item.slug}`}
-              className="focus-ring group relative min-h-72 overflow-hidden rounded-premium shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-lifted"
+              className="focus-ring group relative min-h-72 overflow-hidden card-lift rounded-card"
             >
               <img
                 src={item.heroImage}
@@ -194,7 +194,7 @@ export function SocialProofSection() {
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {preview.map((photo) => (
-            <article key={photo.id} className="group overflow-hidden rounded-premium border border-line bg-raga-ivory shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-lifted">
+            <article key={photo.id} className="group overflow-hidden card-lift rounded-card border border-line bg-raga-ivory">
               <div className="relative">
                 <img src={photo.src} alt={photo.alt} className="image-zoom aspect-square w-full object-cover" loading="lazy" width="700" height="700" />
                 <div className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-raga-ivory/[0.92] px-3 py-1.5 text-xs font-bold text-raga-pine shadow-card">

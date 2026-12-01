@@ -4,7 +4,7 @@ export function RouteProgress() {
     <div
       role="progressbar"
       aria-label="Loading page"
-      className="fixed inset-x-0 top-0 z-[100] h-0.5 origin-left animate-[route-progress_800ms_var(--ease-out)_forwards] bg-raga-pine"
+      className="route-progress fixed inset-x-0 top-0 z-[100] h-0.5 origin-left animate-[route-progress_800ms_var(--ease-out)_forwards] bg-raga-pine"
     />
   );
 }

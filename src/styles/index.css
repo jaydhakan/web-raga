@@ -109,24 +109,25 @@ img {
     @apply rounded-premium border border-raga-ink/10 bg-raga-ivory shadow-card;
   }
 
-  .premium-card {
-    @apply rounded-premium border border-raga-ink/10 bg-raga-ivory shadow-card transition duration-300 ease-out hover:-translate-y-1.5 hover:border-raga-gold/40 hover:shadow-lifted;
-    transform: translateZ(0);
-    will-change: transform;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+  /* Card hover (M-03): 4px lift on real pointers only; the shadow fades in on a pseudo-element
+     so nothing repaints a box-shadow per frame. */
+  .card-lift { position: relative; transition: transform 220ms var(--ease-out), border-color 160ms ease; }
+  .card-lift::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    box-shadow: 0 1px 2px rgb(17 23 20 / .06), 0 18px 40px -18px rgb(17 23 20 / .28); opacity: 0; transition: opacity 220ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    .card-lift:hover { transform: translateY(-4px); border-color: rgb(20 56 47 / .25); }
+    .card-lift:hover::after { opacity: 1; }
   }
 
   .section-shell {
     padding-block: theme('spacing.section');
   }
 
-  .reveal-section {
-    animation: section-rise 680ms ease-out both;
-  }
-
   .image-zoom {
-    @apply transition duration-700 ease-out group-hover:scale-105;
+    transition: transform 600ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .image-zoom { transform: scale(1.04); }
   }
 
   .focus-ring {
@@ -219,6 +220,18 @@ img {
   to { transform: scaleX(0.8); }
 }
 
+/* Section reveal (A-10, <Reveal>) */
+[data-reveal] { transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
+[data-reveal='out'] { opacity: 0; transform: translateY(24px); }
+[data-reveal][data-stagger] > * { transition: inherit; transition-delay: calc(min(var(--i, 0), 5) * 60ms); }
+[data-reveal='out'][data-stagger] > * { opacity: 0; transform: translateY(16px); }
+[data-reveal='out'][data-stagger] { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], [data-reveal] > * { transform: none !important; transition-duration: 200ms !important; transition-delay: 0ms !important; }
+}
+/* no-JS / print safety */
+@media print { [data-reveal] { opacity: 1 !important; transform: none !important; } }
+
 /* Lock page scroll while the menu sheet is open */
 html:has(.menu-sheet[open]) {
   overflow: hidden;
@@ -236,12 +249,8 @@ html:has(.menu-sheet[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
+  html:focus-within { scroll-behavior: auto; }
+  .card-lift:hover { transform: none; }
+  .group:hover .image-zoom { transform: none; }
+  .route-progress { animation-duration: 200ms; }
 }

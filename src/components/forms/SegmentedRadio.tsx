@@ -21,7 +21,7 @@ export function SegmentedRadio({ name, legend, options, value, optional, onChang
         {options.map((option) => (
           <label
             key={option}
-            className="flex min-h-12 cursor-pointer items-center justify-center rounded-xl border border-line-strong bg-raga-ivory px-3 text-sm font-semibold text-raga-ink transition-colors duration-[160ms] hover:border-raga-pine/50 has-[:checked]:border-raga-pine has-[:checked]:bg-raga-pine has-[:checked]:text-raga-ivory has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-raga-pine"
+            className="flex min-h-12 cursor-pointer items-center justify-center rounded-xl border border-line-strong bg-raga-ivory px-3 text-sm font-semibold text-raga-ink transition-colors duration-fast hover:border-raga-pine/50 has-[:checked]:border-raga-pine has-[:checked]:bg-raga-pine has-[:checked]:text-raga-ivory has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-raga-pine"
           >
             <input
               type="radio"

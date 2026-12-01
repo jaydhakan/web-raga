@@ -2,6 +2,7 @@ import { MessageCircle } from 'lucide-react';
 import { Button } from '@/components/common/Button';
 import { Container } from '@/components/common/Container';
 import { getGeneralTripPlanningWhatsAppUrl } from '@/utils/whatsapp';
+import { Reveal } from '@/components/motion/Reveal';
 
 type ContactCtaSectionProps = {
   eyebrow?: string;
@@ -19,7 +20,7 @@ export function ContactCtaSection({
   return (
     <section className="section-shell bg-raga-sand/70">
       <Container>
-        <div className="surface-dark reveal-section grid gap-7 rounded-premium bg-raga-pine p-7 text-raga-ivory shadow-glow sm:p-10 md:grid-cols-[1fr_auto] md:items-center">
+        <Reveal className="surface-dark grid gap-7 rounded-premium bg-raga-pine p-7 text-raga-ivory shadow-glow sm:p-10 md:grid-cols-[1fr_auto] md:items-center">
           <div>
             <p className="text-eyebrow font-bold uppercase text-raga-gold">{eyebrow}</p>
             <h2 className="mt-4 font-display text-display-m font-semibold">{title}</h2>
@@ -28,7 +29,7 @@ export function ContactCtaSection({
           <Button href={getGeneralTripPlanningWhatsAppUrl()} external externalLabel="(opens WhatsApp)" variant="accent" size="lg" leadingIcon={<MessageCircle size={20} />}>
             {ctaLabel}
           </Button>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

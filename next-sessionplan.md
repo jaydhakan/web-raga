@@ -1093,7 +1093,7 @@ export const lowestPrice = Math.min(...travelPackages.flatMap((p) => p.variants.
 ### Phase C — Motion foundation
 
 #### 009 — Motion system: `<Reveal>`, delete the bad motion, gentle reduced-motion
-- **Status:** TODO · **Severity:** P1 · **Area:** motion / performance
+- **Status:** DONE (session 2) · Notes: **`<Reveal>` deviates from the step's code**: with `threshold: 0.15` alone, the featured-packages section (6,297 px tall at 375) can never be 15% visible, so it would stay hidden. It now reveals at 15% of the element *or* 15% of the viewport, with thresholds every 5%. Ad-hoc card lifts (gallery thumbs, social-proof tiles, destination tiles, detail gallery) also use `.card-lift`; the detail variant buttons lose their lift (colour feedback only, like M-05). The FAQ `+` keeps its rotate (200 ms ease-out, `motion-safe:` only) until 018. Generic `transition`/`duration-300` → explicit `transition-colors duration-fast` (F-47). Left for later plans: FAB lift (020) and the unused `PricingCtaSection` (026). Step 6 was already superseded by 023. Verified at 375/1440, RM on/off, all 8 routes: below-fold sections start hidden and none stay hidden after scrolling; RM = 0.2 s fade, no transform; card hover = −4 px + shadow layer · **Severity:** P1 · **Area:** motion / performance
 - **Findings:** F-25, F-46, F-47, F-48, M-01–M-07, M-10 · **Depends on:** 006 · **Scope:** ~16 files, ~180 lines
 
 **Steps**
@@ -1642,7 +1642,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 006b | Token sweep: text, borders, type scale | P1 | F-20, F-37, F-38, F-47 | 006a | DONE |
 | 007 | Button system + CTA vocabulary | P1 | F-07, F-28, F-29, F-53 | 006 | DONE |
 | 008 | Primitives: Section, Heading, Chip, Ticket, Stat | P2 | F-30 | 006 | DONE |
-| 009 | Motion system: Reveal, deletions, gentle RM | P1 | F-25, F-46–F-48 | 006 | TODO |
+| 009 | Motion system: Reveal, deletions, gentle RM | P1 | F-25, F-46–F-48 | 006 | DONE |
 | 010 | Cinematic hero + boarding-pass enquiry ✋ checkpoint | P2 | F-35, F-55* | 001, 002, 006–008 | TODO |
 | 011 | Home narrative, route map, trust story (011a/011b) | P1 | F-30, F-31 | 008–010, 012 | TODO |
 | 012 | Ticket card + featured bento | P1 | F-06, F-32, F-33, F-43 | 006–008 | TODO |

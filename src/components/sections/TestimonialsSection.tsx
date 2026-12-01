@@ -56,7 +56,7 @@ export function TestimonialsSection() {
 
         <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {featured.map((item) => (
-            <figure key={item.id} className="premium-card flex flex-col p-6">
+            <figure key={item.id} className="card-lift rounded-card border border-line bg-raga-ivory flex flex-col p-6">
               <div className="mb-4 flex gap-1 text-raga-gold" aria-label={`${item.rating} star review`}>
                 {Array.from({ length: item.rating }).map((_, index) => (
                   <Star key={index} size={15} fill="currentColor" aria-hidden="true" />

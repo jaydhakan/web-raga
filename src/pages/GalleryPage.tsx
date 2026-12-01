@@ -69,13 +69,13 @@ export function GalleryPage() {
                 key={photo.id}
                 type="button"
                 onClick={() => setActiveIndex(index)}
-                className="focus-ring group mb-5 block w-full overflow-hidden rounded-premium border border-line bg-raga-ivory shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lifted"
+                className="focus-ring card-lift group mb-5 block w-full overflow-hidden rounded-card border border-line bg-raga-ivory"
               >
                 <span className="relative block">
                   <img src={photo.src} alt={photo.alt} className="image-zoom w-full object-cover" loading="lazy" />
                   {photo.video ? (
                     <span className="absolute inset-0 flex items-center justify-center bg-raga-ink/15">
-                      <span className="inline-flex size-14 items-center justify-center rounded-full bg-raga-ivory/[0.92] text-raga-pine shadow-card transition duration-300 group-hover:scale-105">
+                      <span className="inline-flex size-14 items-center justify-center rounded-full bg-raga-ivory/[0.92] text-raga-pine shadow-card transition-transform duration-base ease-out group-hover:scale-105">
                         <Play size={22} className="ml-0.5 fill-current" aria-hidden="true" />
                       </span>
                     </span>
@@ -104,7 +104,7 @@ export function GalleryPage() {
             type="button"
             onClick={close}
             aria-label="Close"
-            className="focus-ring absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full bg-white/[0.12] text-white transition hover:bg-white/[0.22]"
+            className="focus-ring absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full bg-white/[0.12] text-white transition-colors duration-fast hover:bg-white/[0.22]"
           >
             <X size={20} aria-hidden="true" />
           </button>
@@ -116,7 +116,7 @@ export function GalleryPage() {
               showPrev();
             }}
             aria-label="Previous"
-            className="focus-ring absolute left-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/[0.12] text-white transition hover:bg-white/[0.22] sm:left-6"
+            className="focus-ring absolute left-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/[0.12] text-white transition-colors duration-fast hover:bg-white/[0.22] sm:left-6"
           >
             <ChevronLeft size={22} aria-hidden="true" />
           </button>
@@ -148,7 +148,7 @@ export function GalleryPage() {
               showNext();
             }}
             aria-label="Next"
-            className="focus-ring absolute right-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/[0.12] text-white transition hover:bg-white/[0.22] sm:right-6"
+            className="focus-ring absolute right-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/[0.12] text-white transition-colors duration-fast hover:bg-white/[0.22] sm:right-6"
           >
             <ChevronRight size={22} aria-hidden="true" />
           </button>

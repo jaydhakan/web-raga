@@ -2,12 +2,13 @@ import { Container } from '@/components/common/Container';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { PackageCard } from '@/components/packages/PackageCard';
 import { getFeaturedPackages } from '@/utils/packageUtils';
+import { Reveal } from '@/components/motion/Reveal';
 
 export function FeaturedPackages() {
   const featuredPackages = getFeaturedPackages();
 
   return (
-    <section className="section-shell reveal-section">
+    <Reveal as="section" className="section-shell">
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
@@ -22,6 +23,6 @@ export function FeaturedPackages() {
           ))}
         </div>
       </Container>
-    </section>
+    </Reveal>
   );
 }

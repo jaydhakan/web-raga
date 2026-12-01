@@ -8,6 +8,7 @@ import { travelPackages } from '@/data/packages';
 import { pageSeo } from '@/data/seo';
 import { getPackageCategories, getTravelKinds } from '@/utils/packageUtils';
 import { destinationCount, pricePlanCount, tripCount } from '@/utils/stats';
+import { Reveal } from '@/components/motion/Reveal';
 
 // Only offer chips that return at least one trip (no Domestic packages today).
 const travelTypeFilters = (['Domestic', 'International', 'Group', 'Honeymoon'] as const).filter((type) =>
@@ -59,7 +60,7 @@ export function PackagesPage() {
     <section className="section-shell">
       <Seo {...pageSeo.packages} />
       <Container>
-        <div className="reveal-section grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
+        <Reveal className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
           <div>
             <p className="text-eyebrow font-bold uppercase text-raga-rust">RAGA International</p>
             <h1 className="mt-5 font-display text-display-l font-semibold text-raga-ink">
@@ -96,7 +97,7 @@ export function PackagesPage() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         <div className="mt-12 rounded-premium border border-line bg-raga-ivory p-5 shadow-lifted">
           <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
@@ -109,7 +110,7 @@ export function PackagesPage() {
               <input
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
-                className="focus-ring min-h-14 w-full rounded-full border border-line bg-white px-12 text-sm font-semibold text-raga-ink outline-none transition placeholder:text-fg-placeholder focus:border-raga-gold focus:shadow-card"
+                className="focus-ring min-h-14 w-full rounded-full border border-line bg-white px-12 text-sm font-semibold text-raga-ink transition-colors duration-fast placeholder:text-fg-placeholder focus:border-raga-gold focus:shadow-card"
                 placeholder="Search Dubai, Bali, cruise, honeymoon…"
                 type="search"
                 name="package-search"
@@ -129,7 +130,7 @@ export function PackagesPage() {
               {categories.map((category) => (
                 <button
                   key={category}
-                  className={`focus-ring min-h-11 cursor-pointer rounded-full border px-5 py-2.5 text-sm font-bold transition ${
+                  className={`focus-ring min-h-11 cursor-pointer rounded-full border px-5 py-2.5 text-sm font-bold transition-colors duration-fast ${
                     activeCategory === category
                       ? 'border-raga-pine bg-raga-pine text-raga-ivory shadow-card'
                       : 'border-line bg-white/75 text-fg-2 hover:border-raga-gold hover:text-raga-pine'
@@ -148,7 +149,7 @@ export function PackagesPage() {
             <p className="text-eyebrow mb-3 font-bold uppercase text-fg-3">Trip style</p>
             <div className="flex flex-wrap gap-3">
               <button
-                className={`focus-ring min-h-11 cursor-pointer rounded-full border px-5 py-2.5 text-sm font-bold transition ${
+                className={`focus-ring min-h-11 cursor-pointer rounded-full border px-5 py-2.5 text-sm font-bold transition-colors duration-fast ${
                   activeTravelType === 'All'
                     ? 'border-raga-pine bg-raga-pine text-raga-ivory shadow-card'
                     : 'border-line bg-white/75 text-fg-2 hover:border-raga-gold hover:text-raga-pine'
@@ -162,7 +163,7 @@ export function PackagesPage() {
               {travelTypeFilters.map((filter) => (
                 <button
                   key={filter}
-                  className={`focus-ring min-h-11 cursor-pointer rounded-full border px-5 py-2.5 text-sm font-bold transition ${
+                  className={`focus-ring min-h-11 cursor-pointer rounded-full border px-5 py-2.5 text-sm font-bold transition-colors duration-fast ${
                     activeTravelType === filter
                       ? 'border-raga-pine bg-raga-pine text-raga-ivory shadow-card'
                       : 'border-line bg-white/75 text-fg-2 hover:border-raga-gold hover:text-raga-pine'
@@ -179,7 +180,7 @@ export function PackagesPage() {
 
           {hasActiveFilters ? (
             <button
-              className="focus-ring mt-5 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-2 text-sm font-bold text-raga-rust transition hover:text-raga-ink"
+              className="focus-ring mt-5 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-2 text-sm font-bold text-raga-rust transition-colors duration-fast hover:text-raga-ink"
               type="button"
               onClick={clearFilters}
             >

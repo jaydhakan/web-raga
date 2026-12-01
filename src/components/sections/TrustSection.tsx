@@ -5,6 +5,7 @@ import { founderStats } from '@/data/founder';
 import { useSmartVideo } from '@/hooks/useSmartVideo';
 import { mediaUrl } from '@/utils/media';
 import { getGeneralTripPlanningWhatsAppUrl } from '@/utils/whatsapp';
+import { Reveal } from '@/components/motion/Reveal';
 
 const trustVideo = mediaUrl('videos/trust-boarding-pass.mp4');
 const trustPoster = mediaUrl('videos/trust-boarding-pass.jpg');
@@ -15,7 +16,7 @@ export function TrustSection() {
   return (
     <section className="section-shell bg-raga-ivory">
       <Container className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-center">
-        <div className="reveal-section mx-auto w-full max-w-[280px]">
+        <Reveal className="mx-auto w-full max-w-[280px]">
           <div className="overflow-hidden rounded-premium border border-line shadow-lifted">
             <video
               ref={videoRef}
@@ -30,9 +31,9 @@ export function TrustSection() {
               <source src={trustVideo} type="video/mp4" />
             </video>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="reveal-section">
+        <Reveal>
           <p className="text-eyebrow font-bold uppercase text-raga-rust">Built on trust</p>
           <h2 className="mt-4 font-display text-display-m font-semibold text-raga-ink">
             10,000+ Guests. Thousands of Memories.
@@ -55,7 +56,7 @@ export function TrustSection() {
           <Button href={getGeneralTripPlanningWhatsAppUrl()} external externalLabel="(opens WhatsApp)" className="mt-8" leadingIcon={<MessageCircle size={18} />}>
             Plan on WhatsApp
           </Button>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

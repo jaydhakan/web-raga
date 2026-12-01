@@ -1,11 +1,12 @@
 import { Container } from '@/components/common/Container';
 import { founderContent, founderStats } from '@/data/founder';
+import { Reveal } from '@/components/motion/Reveal';
 
 export function FounderSection() {
   return (
     <section className="surface-dark section-shell bg-raga-pine text-raga-ivory">
       <Container className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-        <div className="reveal-section mx-auto w-full max-w-sm lg:mx-0">
+        <Reveal className="mx-auto w-full max-w-sm lg:mx-0">
           <div className="overflow-hidden rounded-premium border border-raga-gold/25 shadow-lifted">
             <img
               src={founderContent.portrait}
@@ -16,9 +17,9 @@ export function FounderSection() {
               loading="lazy"
             />
           </div>
-        </div>
+        </Reveal>
 
-        <div className="reveal-section">
+        <Reveal>
           <p className="text-eyebrow font-bold uppercase text-raga-gold">{founderContent.eyebrow}</p>
           <blockquote className="mt-6 font-display text-3xl font-medium leading-[1.25] sm:text-4xl">
             &ldquo;{founderContent.quote}&rdquo;
@@ -41,7 +42,7 @@ export function FounderSection() {
           </div>
 
           <p className="mt-8 text-sm font-semibold text-fg-inv-3">— {founderContent.signature}</p>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

@@ -44,7 +44,7 @@ export function HeroSection() {
       {/* Navbar watches this: the header stays transparent until it scrolls past (A-01). */}
       <div id="hero-end" aria-hidden="true" className="absolute top-[calc(100svh-80px)] h-px w-px" />
       <Container className="relative flex min-h-[calc(100vh-5rem)] items-center py-24">
-        <div className="reveal-section max-w-4xl">
+        <div className="max-w-4xl">
           <p className="text-eyebrow font-bold uppercase text-raga-gold">
             International holidays for couples, families, and groups
           </p>

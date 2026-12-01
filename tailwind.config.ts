@@ -93,15 +93,6 @@ export default {
         brand: '0.875rem',
         premium: '1.25rem',
       },
-      keyframes: {
-        'section-rise': {
-          '0%': { opacity: '0', transform: 'translateY(18px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-      },
-      animation: {
-        'section-rise': 'section-rise 680ms ease-out both',
-      },
     },
   },
   plugins: [],

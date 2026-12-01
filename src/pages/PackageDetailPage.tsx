@@ -11,6 +11,7 @@ import { travelPackages } from '@/data/packages';
 import type { PackageVariant } from '@/types/package';
 import { getPackageBySlug, getStartingVariant } from '@/utils/packageUtils';
 import { getVariantWhatsAppUrl } from '@/utils/whatsapp';
+import { Reveal } from '@/components/motion/Reveal';
 
 const getDisplayPrice = (variant: PackageVariant) =>
   variant.discountedPrice
@@ -68,7 +69,7 @@ export function PackageDetailPage() {
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(17,23,20,0.97)_0%,rgba(17,23,20,0.78)_48%,rgba(17,23,20,0.38)_100%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(200,154,76,0.20),transparent_24rem)]" />
         <Container className="relative grid gap-12 py-16 lg:grid-cols-[1fr_0.86fr] lg:items-end">
-          <div className="reveal-section">
+          <Reveal>
             <p className="text-eyebrow font-bold uppercase text-raga-gold">{item.packageType}</p>
             <h1 className="mt-5 font-display text-display-l font-semibold">{item.title}</h1>
             <p className="mt-6 max-w-2xl text-base leading-8 text-fg-inv-2 sm:text-lg sm:leading-9">{item.overview}</p>
@@ -83,7 +84,7 @@ export function PackageDetailPage() {
             <p className="mt-4 text-sm font-semibold text-fg-inv-3">
               Free consultation. Availability and final pricing confirmed before booking.
             </p>
-          </div>
+          </Reveal>
 
           <aside className="rounded-premium border border-line-inv bg-raga-ivory p-6 text-raga-ink shadow-glow [--focus:var(--raga-pine)] lg:sticky lg:top-28">
             <p className="text-eyebrow font-bold uppercase text-raga-rust">
@@ -144,10 +145,10 @@ export function PackageDetailPage() {
               return (
                 <button
                   key={variant.variantName}
-                  className={`focus-ring cursor-pointer rounded-brand border p-5 text-left shadow-card transition hover:-translate-y-1 ${
+                  className={`focus-ring cursor-pointer rounded-brand border p-5 text-left transition-[background-color,border-color,color] duration-fast ${
                     isSelected
                       ? 'border-raga-gold bg-raga-pine text-raga-ivory shadow-glow'
-                      : 'border-line bg-raga-ivory text-raga-ink hover:border-raga-gold hover:shadow-lifted'
+                      : 'border-line bg-raga-ivory text-raga-ink hover:border-raga-gold'
                   }`}
                   type="button"
                   aria-pressed={isSelected}
@@ -218,7 +219,7 @@ export function PackageDetailPage() {
             {item.gallery.map((image, index) => (
               <div
                 key={image}
-                className={`group overflow-hidden rounded-premium shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lifted ${index === 0 ? 'md:col-span-2 md:row-span-2' : ''}`}
+                className={`group overflow-hidden card-lift rounded-card ${index === 0 ? 'md:col-span-2 md:row-span-2' : ''}`}
               >
                 <img
                   src={image}
@@ -239,7 +240,7 @@ export function PackageDetailPage() {
             {item.highlights.map((highlight) => (
               <div
                 key={highlight}
-                className="premium-card p-6 text-sm font-bold leading-6"
+                className="card-lift rounded-card border border-line bg-raga-ivory p-6 text-sm font-bold leading-6"
               >
                 <Sparkles className="mb-4 text-raga-gold" size={20} aria-hidden="true" />
                 {highlight}
