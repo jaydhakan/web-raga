@@ -96,7 +96,7 @@ export function HeroSection() {
               size="lg"
               className="lg:hidden"
               aria-haspopup="dialog"
-              aria-controls="trip-brief-sheet"
+              aria-controls="trip-bottom-sheet"
               leadingIcon={<TicketIcon size={20} />}
               onClick={() => sheetRef.current?.showModal()}
             >
@@ -113,9 +113,9 @@ export function HeroSection() {
 
       <dialog
         ref={sheetRef}
-        id="trip-brief-sheet"
+        id="trip-bottom-sheet"
         aria-label="Trip brief"
-        className="brief-sheet"
+        className="bottom-sheet"
         onClick={(event) => {
           // Clicks on the ::backdrop land on the dialog element itself.
           if (event.target === event.currentTarget) closeSheet();

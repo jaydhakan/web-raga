@@ -241,24 +241,24 @@ img {
 }
 @media (prefers-reduced-motion: reduce) { .hero-content { animation: none; } }
 
-/* Trip brief bottom sheet on phones (the .menu-sheet pattern, anchored to the bottom) */
-/* The sheet sits inside the dark hero but is a light surface */
-.brief-sheet { --focus: var(--raga-pine); color: var(--fg-1); }
-.brief-sheet .ticket { --notch-bg: var(--raga-ivory); }
-.brief-sheet { inset: auto 0 0 0; margin: 0; width: 100%; max-width: none; max-height: 90svh; padding: 0;
+/* Bottom sheets on phones (trip brief, variant picker): the .menu-sheet pattern, anchored to the bottom */
+/* Sheets can sit inside dark sections but are light surfaces */
+.bottom-sheet { --focus: var(--raga-pine); color: var(--fg-1); }
+.bottom-sheet .ticket { --notch-bg: var(--raga-ivory); }
+.bottom-sheet { inset: auto 0 0 0; margin: 0; width: 100%; max-width: none; max-height: 90svh; padding: 0;
   border: 0; border-radius: 1.25rem 1.25rem 0 0; background: var(--raga-ivory); box-shadow: 0 24px 64px -24px rgb(17 23 20 / .4);
   transform: translateY(100%);
   transition: transform 200ms var(--ease-drawer), overlay 280ms allow-discrete, display 280ms allow-discrete; }
-.brief-sheet[open] { transform: none; transition-duration: 280ms; }
-@starting-style { .brief-sheet[open] { transform: translateY(100%); } }
-.brief-sheet::backdrop { background: rgb(17 23 20 / 0); transition: background 200ms ease, overlay 200ms allow-discrete, display 200ms allow-discrete; }
-.brief-sheet[open]::backdrop { background: rgb(17 23 20 / .45); }
-@starting-style { .brief-sheet[open]::backdrop { background: rgb(17 23 20 / 0); } }
-html:has(.brief-sheet[open]) { overflow: hidden; }
+.bottom-sheet[open] { transform: none; transition-duration: 280ms; }
+@starting-style { .bottom-sheet[open] { transform: translateY(100%); } }
+.bottom-sheet::backdrop { background: rgb(17 23 20 / 0); transition: background 200ms ease, overlay 200ms allow-discrete, display 200ms allow-discrete; }
+.bottom-sheet[open]::backdrop { background: rgb(17 23 20 / .45); }
+@starting-style { .bottom-sheet[open]::backdrop { background: rgb(17 23 20 / 0); } }
+html:has(.bottom-sheet[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
-  .brief-sheet { transform: none; opacity: 0; transition: opacity 150ms ease, overlay 150ms allow-discrete, display 150ms allow-discrete; }
-  .brief-sheet[open] { opacity: 1; }
-  @starting-style { .brief-sheet[open] { transform: none; opacity: 0; } }
+  .bottom-sheet { transform: none; opacity: 0; transition: opacity 150ms ease, overlay 150ms allow-discrete, display 150ms allow-discrete; }
+  .bottom-sheet[open] { opacity: 1; }
+  @starting-style { .bottom-sheet[open] { transform: none; opacity: 0; } }
 }
 
 /* FAQ accordion (A-23): the panel eases open where ::details-content is supported */
@@ -320,6 +320,31 @@ body:has(dialog[open]) .fab { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .variant-pill { transition: none; }
   .price-swap { animation: price-fade 120ms ease both; }
+}
+
+/* Inclusions re-list on variant change (A-20) */
+.incl-in { animation: vt-in 200ms var(--ease-out) both; animation-delay: calc(min(var(--i), 5) * 30ms); }
+@media (prefers-reduced-motion: reduce) { .incl-in { animation: price-fade 120ms ease both; } }
+
+/* Itinerary timeline (A-22) */
+.itinerary { position: relative; }
+.itinerary::before { content: ''; position: absolute; left: 11px; top: 12px; bottom: 12px; width: 2px; background: var(--line); }
+.itinerary-progress { position: absolute; left: 11px; top: 12px; bottom: 12px; width: 2px; background: var(--raga-gold); transform-origin: top; transform: scaleY(1); }
+@supports (animation-timeline: view()) {
+  .itinerary-progress { animation: grow linear both; animation-timeline: view(); animation-range: entry 40% exit 60%; }
+  @keyframes grow { from { transform: scaleY(0); } }
+}
+.day-dot { transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease; }
+.day-dot[data-passed] { background: var(--raga-gold); border-color: var(--raga-gold); color: var(--raga-ink); }
+@media (prefers-reduced-motion: reduce) { .itinerary-progress { animation: none; transform: scaleY(1); } }
+
+/* Phone booking bar on trip detail (A-21) */
+.booking-bar { transform: translateY(100%); transition: transform 200ms var(--ease-out); }
+.booking-bar[data-visible='true'] { transform: none; transition: transform 280ms var(--ease-drawer); }
+html:has(.booking-bar[data-visible='true']) { scroll-padding-bottom: 88px; }
+@media (prefers-reduced-motion: reduce) {
+  .booking-bar { transform: none; opacity: 0; transition: opacity 150ms ease; }
+  .booking-bar[data-visible='true'] { opacity: 1; }
 }
 
 /* Section reveal (A-10, <Reveal>) */

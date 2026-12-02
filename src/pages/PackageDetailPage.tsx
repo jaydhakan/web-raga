@@ -1,9 +1,11 @@
-import { Check, ChevronRight, X } from 'lucide-react';
+import { Check, ChevronRight } from 'lucide-react';
 import { useMemo } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { Seo } from '@/components/common/Seo';
 import { Container } from '@/components/common/Container';
-import { ItinerarySection } from '@/components/packages/ItinerarySection';
+import { BookingBar } from '@/components/packages/BookingBar';
+import { InclusionsCompare } from '@/components/packages/InclusionsCompare';
+import { ItineraryTimeline } from '@/components/packages/ItineraryTimeline';
 import { PackageCard } from '@/components/packages/PackageCard';
 import { PriceRail } from '@/components/packages/PriceRail';
 import { ContactCtaSection } from '@/components/sections/ContactCtaSection';
@@ -39,6 +41,8 @@ export function PackageDetailPage() {
     setParams(next, { replace: true, preventScrollReset: true });
   };
 
+  // The hero already shows the cover photo, so the gallery skips it (F-34).
+  const gallery = item.gallery.filter((src) => src !== item.heroImage).slice(0, 3);
   const lowest = getLowestPriceVariant(item);
   const lowestPrice = lowest.discountedPrice ?? lowest.actualPrice;
   const facts = [
@@ -106,34 +110,29 @@ export function PackageDetailPage() {
             </ul>
           </section>
 
-          <section aria-labelledby="included-title" className="mt-16">
-            <h2 id="included-title" className="font-display text-display-m font-semibold">
-              What&apos;s included in {variant.variantName}
-            </h2>
-            <div className="mt-6 grid gap-8 sm:grid-cols-2">
-              <ul className="grid content-start gap-3">
-                {variant.inclusions.map((text) => (
-                  <li key={text} className="flex gap-3 text-base text-fg-1">
-                    <Check size={20} className="mt-0.5 shrink-0 text-fg-gold" aria-hidden="true" />
-                    {text}
-                  </li>
-                ))}
-              </ul>
-              <ul className="grid content-start gap-3">
-                {variant.exclusions.map((text) => (
-                  <li key={text} className="flex gap-3 text-base text-fg-3">
-                    <X size={20} className="mt-0.5 shrink-0" aria-hidden="true" />
-                    <span>
-                      <span className="sr-only">Not included: </span>
-                      {text}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
+          <InclusionsCompare item={item} variant={variant} />
 
-          <ItinerarySection itinerary={item.itinerary} />
+          <ItineraryTimeline itinerary={item.itinerary} />
+
+          {gallery.length ? (
+            <section aria-labelledby="gallery-title" className="mt-16">
+              <h2 id="gallery-title" className="font-display text-display-m font-semibold">Trip moments</h2>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                {gallery.map((src, i) => (
+                  <div key={src} className={`overflow-hidden rounded-card bg-raga-sand ${i === 0 && gallery.length > 2 ? 'sm:row-span-2' : ''}`}>
+                    <img
+                      src={src}
+                      alt={`${item.destination}, photo ${i + 1}`}
+                      className="h-full min-h-56 w-full object-cover"
+                      loading="lazy"
+                      width="900"
+                      height="700"
+                    />
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
 
           <section aria-labelledby="good-to-know-title" className="mt-16 rounded-card border border-line bg-raga-ivory p-6 sm:p-8">
             <h2 id="good-to-know-title" className="font-display text-display-s font-semibold">Good to know</h2>
@@ -165,6 +164,7 @@ export function PackageDetailPage() {
         </section>
       ) : null}
       <ContactCtaSection />
+      <BookingBar item={item} variant={variant} onSelect={selectVariant} />
     </>
   );
 }
