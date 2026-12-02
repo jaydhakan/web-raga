@@ -11,6 +11,7 @@ import { pageSeo } from '@/data/seo';
 import { getPackageCategories, getTravelKinds } from '@/utils/packageUtils';
 import { pricePlanCount, tripCount } from '@/utils/stats';
 import { getGeneralTripPlanningWhatsAppUrl } from '@/utils/whatsapp';
+import { filterChipClass } from '@/components/ui/filterChip';
 
 const ALL = 'All';
 // Only offer chips that return at least one trip (no Domestic packages today).
@@ -35,10 +36,7 @@ const searchText = (item: (typeof travelPackages)[number]) =>
 
 const countLabel = (n: number) => (n === 0 ? 'No trips' : n === 1 ? '1 trip' : `${n} trips`);
 
-const chipClass = (active: boolean) =>
-  `focus-ring inline-flex h-10 shrink-0 snap-start items-center rounded-full border px-4 text-sm font-medium transition-[background-color,border-color,color] duration-[150ms] ease-[ease] ${
-    active ? 'border-raga-pine bg-raga-pine text-raga-ivory' : 'border-line-strong text-fg-2 hover:border-raga-pine/50 hover:text-fg-1'
-  }`;
+const chipClass = filterChipClass;
 
 export function PackagesPage() {
   const [params, setParams] = useSearchParams();

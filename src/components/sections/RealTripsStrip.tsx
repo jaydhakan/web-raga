@@ -1,5 +1,7 @@
 import { ArrowUpRight, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { Lightbox } from '@/components/gallery/Lightbox';
+import { useLightbox } from '@/components/gallery/useLightbox';
 import { Heading } from '@/components/ui/Heading';
 import { Section } from '@/components/ui/Section';
 import { siteConfig } from '@/constants/site';
@@ -7,8 +9,10 @@ import { galleryPhotos } from '@/data/gallery';
 
 const items = galleryPhotos.slice(0, 8);
 
-/** A rail of real RAGA trip photos and clips (§6.11). Opens the gallery (lightbox arrives in 015). */
+/** A rail of real RAGA trip photos and clips (§6.11). Each one opens in the shared lightbox. */
 export function RealTripsStrip() {
+  const lightbox = useLightbox();
+
   return (
     <Section>
       <Heading
@@ -26,9 +30,9 @@ export function RealTripsStrip() {
         }
       />
       <ul className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scroll-padding-inline:20px] sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10 xl:-mx-12 xl:px-12">
-        {items.map((photo) => (
+        {items.map((photo, i) => (
           <li key={photo.id} className="w-[280px] shrink-0 snap-start sm:w-[340px]">
-            <Link to={`/gallery#${photo.id}`} className="focus-ring card-lift group block overflow-hidden rounded-card">
+            <button type="button" {...lightbox.thumbProps(i)} className="focus-ring card-lift group block w-full overflow-hidden rounded-card text-left">
               <span className="relative block aspect-[4/5] overflow-hidden bg-raga-sand">
                 <img src={photo.src} alt={photo.alt} className="image-zoom h-full w-full object-cover" loading="lazy" width="340" height="425" />
                 {photo.video ? (
@@ -38,10 +42,14 @@ export function RealTripsStrip() {
                 ) : null}
               </span>
               <span className="block pt-3 text-sm font-semibold text-fg-1">{photo.location}</span>
-            </Link>
+            </button>
           </li>
         ))}
       </ul>
+      <Link to="/gallery" className="focus-ring mt-6 inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-raga-pine underline-offset-4 hover:underline">
+        See the full gallery
+      </Link>
+      <Lightbox items={items} label="Moments from real RAGA trips" {...lightbox} />
     </Section>
   );
 }

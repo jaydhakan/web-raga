@@ -261,6 +261,30 @@ html:has(.bottom-sheet[open]) { overflow: hidden; }
   @starting-style { .bottom-sheet[open] { transform: none; opacity: 0; } }
 }
 
+/* Lightbox v2 (§6.16, A-24): full-screen <dialog>; 200 ms fade when the morph isn't available */
+.lightbox { width: 100vw; height: 100svh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: transparent; color: var(--fg-inv-1); opacity: 0;
+  transition: opacity 200ms var(--ease-out), overlay 200ms allow-discrete, display 200ms allow-discrete; }
+.lightbox[open] { opacity: 1; }
+@starting-style { .lightbox[open] { opacity: 0; } }
+.lightbox::backdrop { background: rgb(15 20 18 / 0); transition: background 200ms var(--ease-out), overlay 200ms allow-discrete, display 200ms allow-discrete; }
+.lightbox[open]::backdrop { background: rgb(15 20 18 / .94); }
+@starting-style { .lightbox[open]::backdrop { background: rgb(15 20 18 / 0); } }
+html:has(.lightbox[open]) { overflow: hidden; background: rgb(15 20 18); } /* the stable scrollbar gutter shows the root background */
+::view-transition-group(media-active) { animation-duration: 320ms; animation-timing-function: var(--ease-in-out); }
+/* The thumbnail is cropped and the full image isn't: cover keeps both snapshots undistorted mid-morph */
+::view-transition-old(media-active), ::view-transition-new(media-active) { height: 100%; object-fit: cover; animation-duration: 320ms; }
+
+/* Gallery tiles: caption overlaid on hover-capable devices, below the image on touch */
+.gallery-tile-caption { padding-top: .75rem; }
+@media (hover: hover) and (pointer: fine) {
+  .gallery-tile-caption { position: absolute; inset: auto 0 0 0; padding: 2.5rem 1rem 1rem; color: var(--fg-inv-1);
+    background: linear-gradient(to top, rgb(15 20 18 / .82), rgb(15 20 18 / 0)); opacity: 0; transition: opacity 200ms var(--ease-out); }
+  .gallery-tile:hover .gallery-tile-caption, .gallery-tile:focus-visible .gallery-tile-caption { opacity: 1; }
+  .gallery-tile-caption span { color: inherit; }
+  .gallery-tile-caption .gallery-tile-place { color: var(--raga-amber); }
+}
+
 /* FAQ accordion (A-23): the panel eases open where ::details-content is supported */
 :root { interpolate-size: allow-keywords; }
 .faq-item::details-content { block-size: 0; overflow-y: clip; transition: block-size 260ms var(--ease-out), content-visibility 260ms allow-discrete; }

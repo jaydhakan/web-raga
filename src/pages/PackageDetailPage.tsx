@@ -3,6 +3,8 @@ import { useMemo } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { Seo } from '@/components/common/Seo';
 import { Container } from '@/components/common/Container';
+import { Lightbox } from '@/components/gallery/Lightbox';
+import { useLightbox } from '@/components/gallery/useLightbox';
 import { BookingBar } from '@/components/packages/BookingBar';
 import { InclusionsCompare } from '@/components/packages/InclusionsCompare';
 import { ItineraryTimeline } from '@/components/packages/ItineraryTimeline';
@@ -27,6 +29,7 @@ export function PackageDetailPage() {
   const { slug } = useParams();
   const item = getPackageBySlug(slug);
   const [params, setParams] = useSearchParams();
+  const lightbox = useLightbox();
   const related = useMemo(() => (item ? getRelated(item) : []), [item]);
 
   if (!item) {
@@ -43,6 +46,7 @@ export function PackageDetailPage() {
 
   // The hero already shows the cover photo, so the gallery skips it (F-34).
   const gallery = item.gallery.filter((src) => src !== item.heroImage).slice(0, 3);
+  const galleryItems = gallery.map((src, i) => ({ id: src, src, alt: `${item.destination}, photo ${i + 1}` }));
   const lowest = getLowestPriceVariant(item);
   const lowestPrice = lowest.discountedPrice ?? lowest.actualPrice;
   const facts = [
@@ -119,18 +123,24 @@ export function PackageDetailPage() {
               <h2 id="gallery-title" className="font-display text-display-m font-semibold">Trip moments</h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 {gallery.map((src, i) => (
-                  <div key={src} className={`overflow-hidden rounded-card bg-raga-sand ${i === 0 && gallery.length > 2 ? 'sm:row-span-2' : ''}`}>
+                  <button
+                    key={src}
+                    type="button"
+                    {...lightbox.thumbProps(i)}
+                    className={`focus-ring group overflow-hidden rounded-card bg-raga-sand ${i === 0 && gallery.length > 2 ? 'sm:row-span-2' : ''}`}
+                  >
                     <img
                       src={src}
                       alt={`${item.destination}, photo ${i + 1}`}
-                      className="h-full min-h-56 w-full object-cover"
+                      className="image-zoom h-full min-h-56 w-full object-cover"
                       loading="lazy"
                       width="900"
                       height="700"
                     />
-                  </div>
+                  </button>
                 ))}
               </div>
+              <Lightbox items={galleryItems} label={`${item.destination} photos`} {...lightbox} />
             </section>
           ) : null}
 

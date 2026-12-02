@@ -1,161 +1,118 @@
-import { ChevronLeft, ChevronRight, Play, X } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Play } from 'lucide-react';
+import { forwardRef, useEffect, useRef, useState, type PointerEvent } from 'react';
 import { Seo } from '@/components/common/Seo';
-import { Container } from '@/components/common/Container';
-import { SectionHeading } from '@/components/common/SectionHeading';
+import { Lightbox } from '@/components/gallery/Lightbox';
+import { useLightbox } from '@/components/gallery/useLightbox';
 import { ContactCtaSection } from '@/components/sections/ContactCtaSection';
-import { galleryPhotos } from '@/data/gallery';
+import { filterChipClass } from '@/components/ui/filterChip';
+import { Heading } from '@/components/ui/Heading';
+import { Section } from '@/components/ui/Section';
+import { galleryPhotos, galleryPlaces, type GalleryPhoto } from '@/data/gallery';
 import { pageSeo } from '@/data/seo';
 
+const filters = ['All', 'Photos', 'Videos', ...galleryPlaces] as const;
+type Filter = (typeof filters)[number];
+
+const matches = (photo: GalleryPhoto, filter: Filter) =>
+  filter === 'All' || (filter === 'Photos' ? !photo.video : filter === 'Videos' ? Boolean(photo.video) : photo.place === filter);
+
 export function GalleryPage() {
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const openerRef = useRef<HTMLElement | null>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const isOpen = activeIndex !== null;
-
-  // Interim fix until the <dialog> lightbox (plan 015): focus moves in on open, back on close.
-  useEffect(() => {
-    if (!isOpen) return undefined;
-    openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    closeButtonRef.current?.focus();
-    return () => openerRef.current?.focus();
-  }, [isOpen]);
-
-  const close = useCallback(() => setActiveIndex(null), []);
-  const showPrev = useCallback(
-    () => setActiveIndex((index) => (index === null ? null : (index - 1 + galleryPhotos.length) % galleryPhotos.length)),
-    [],
-  );
-  const showNext = useCallback(
-    () => setActiveIndex((index) => (index === null ? null : (index + 1) % galleryPhotos.length)),
-    [],
-  );
-
-  useEffect(() => {
-    if (activeIndex === null) return undefined;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') close();
-      if (event.key === 'ArrowLeft') showPrev();
-      if (event.key === 'ArrowRight') showNext();
-    };
-
-    document.addEventListener('keydown', onKeyDown);
-    document.body.style.overflow = 'hidden';
-
-    return () => {
-      document.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = '';
-    };
-  }, [activeIndex, close, showPrev, showNext]);
-
-  const activePhoto = activeIndex === null ? null : galleryPhotos[activeIndex];
+  const [filter, setFilter] = useState<Filter>('All');
+  const items = galleryPhotos.filter((photo) => matches(photo, filter));
+  const lightbox = useLightbox();
 
   return (
     <>
       <Seo {...pageSeo.gallery} />
-      <section className="section-shell">
-        <Container>
-          <SectionHeading
-            as="h1"
-            eyebrow="Traveller photos & videos"
-            title="Real trips, real travellers."
-            description="Every photo and video here is from an actual RAGA International trip, not stock photography. Tap any one for a closer look."
-          />
+      <Section>
+        <Heading
+          as="h1"
+          title="Real trips, real travellers"
+          lede="Every photo and clip here is from a RAGA International trip, not stock photography. Tap one for a closer look."
+        />
 
-          <div className="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-3">
-            {galleryPhotos.map((photo, index) => (
-              <button
-                key={photo.id}
-                type="button"
-                onClick={() => setActiveIndex(index)}
-                className="focus-ring card-lift group mb-5 block w-full overflow-hidden rounded-card border border-line bg-raga-ivory"
-              >
-                <span className="relative block">
-                  <img src={photo.src} alt={photo.alt} className="image-zoom w-full object-cover" loading="lazy" />
-                  {photo.video ? (
-                    <span className="absolute inset-0 flex items-center justify-center bg-raga-ink/15">
-                      <span className="inline-flex size-14 items-center justify-center rounded-full bg-raga-ivory/[0.92] text-raga-pine shadow-card transition-transform duration-base ease-out group-hover:scale-105">
-                        <Play size={22} className="ml-0.5 fill-current" aria-hidden="true" />
-                      </span>
-                    </span>
-                  ) : null}
-                </span>
-                <span className="block p-4 text-left">
-                  <span className="block text-sm font-bold text-raga-pine">{photo.location}</span>
-                  <span className="mt-1 block text-sm leading-6 text-fg-3">{photo.caption}</span>
-                </span>
-              </button>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {activePhoto ? (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-raga-ink/[0.92] p-4 sm:p-8"
-          role="dialog"
-          aria-modal="true"
-          aria-label={activePhoto.alt}
-          onClick={close}
-        >
-          <button
-            ref={closeButtonRef}
-            type="button"
-            onClick={close}
-            aria-label="Close"
-            className="focus-ring absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full bg-white/[0.12] text-white transition-colors duration-fast hover:bg-white/[0.22]"
-          >
-            <X size={20} aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            onClick={(event) => {
-              event.stopPropagation();
-              showPrev();
-            }}
-            aria-label="Previous"
-            className="focus-ring absolute left-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/[0.12] text-white transition-colors duration-fast hover:bg-white/[0.22] sm:left-6"
-          >
-            <ChevronLeft size={22} aria-hidden="true" />
-          </button>
-
-          <figure className="max-h-[85vh] max-w-4xl" onClick={(event) => event.stopPropagation()}>
-            {activePhoto.video ? (
-              <video
-                key={activePhoto.id}
-                src={activePhoto.video}
-                poster={activePhoto.src}
-                aria-label={activePhoto.alt}
-                className="max-h-[75vh] w-full rounded-premium object-contain"
-                controls
-                autoPlay
-                playsInline
-              />
-            ) : (
-              <img src={activePhoto.src} alt={activePhoto.alt} className="max-h-[75vh] w-full rounded-premium object-contain" />
-            )}
-            <figcaption className="mt-4 text-center text-sm text-fg-inv-2">
-              <span className="font-bold text-raga-gold">{activePhoto.location}</span> — {activePhoto.caption}
-            </figcaption>
-          </figure>
-
-          <button
-            type="button"
-            onClick={(event) => {
-              event.stopPropagation();
-              showNext();
-            }}
-            aria-label="Next"
-            className="focus-ring absolute right-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/[0.12] text-white transition-colors duration-fast hover:bg-white/[0.22] sm:right-6"
-          >
-            <ChevronRight size={22} aria-hidden="true" />
-          </button>
+        <div role="group" aria-label="Filter photos and videos" className="mt-8 flex flex-wrap gap-2">
+          {filters.map((value) => (
+            <button key={value} type="button" aria-pressed={filter === value} className={filterChipClass(filter === value)} onClick={() => setFilter(value)}>
+              {value}
+            </button>
+          ))}
         </div>
-      ) : null}
+        <p className="sr-only" aria-live="polite">
+          {items.length} {items.length === 1 ? 'item' : 'items'}
+        </p>
 
+        <ul className="mt-8 columns-1 gap-4 sm:columns-2 lg:columns-3 [&>li]:mb-6 [&>li]:break-inside-avoid">
+          {items.map((photo, i) => (
+            <li key={photo.id} id={photo.id}>
+              <GalleryTile photo={photo} {...lightbox.thumbProps(i)} />
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Lightbox items={items} label="Trip photos and videos" {...lightbox} />
       <ContactCtaSection />
     </>
   );
+}
+
+type TileProps = { photo: GalleryPhoto; onClick: () => void };
+
+const GalleryTile = forwardRef<HTMLButtonElement, TileProps>(function GalleryTile({ photo, onClick }, ref) {
+  const preview = useHoverPreview(Boolean(photo.video));
+
+  return (
+    <button
+      ref={ref}
+      type="button"
+      onClick={onClick}
+      onPointerEnter={preview.onPointerEnter}
+      onPointerLeave={preview.onPointerLeave}
+      className="gallery-tile focus-ring group relative block w-full overflow-hidden rounded-card text-left"
+    >
+      <span className="relative block overflow-hidden rounded-card bg-raga-sand">
+        <img
+          src={photo.src}
+          alt={photo.alt}
+          width={photo.width}
+          height={photo.height}
+          loading="lazy"
+          decoding="async"
+          className="image-zoom block h-auto w-full"
+        />
+        {preview.playing && photo.video ? (
+          <video src={photo.video} muted playsInline loop autoPlay preload="none" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+        ) : null}
+        {photo.video ? (
+          <span className="absolute left-3 top-3 inline-flex h-7 items-center gap-1.5 rounded-full bg-raga-ivory/90 px-3 text-chip font-semibold uppercase text-fg-1">
+            <Play size={12} className="fill-current" aria-hidden="true" /> Video
+          </span>
+        ) : null}
+      </span>
+      <span className="gallery-tile-caption block">
+        <span className="gallery-tile-place block text-sm font-semibold text-fg-1">{photo.location}</span>
+        <span className="mt-0.5 block text-sm leading-6 text-fg-3">{photo.caption}</span>
+      </span>
+    </button>
+  );
+});
+
+/** A-26: a mouse resting on a video tile for 250 ms plays the clip muted in place. */
+function useHoverPreview(enabled: boolean) {
+  const [playing, setPlaying] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  return {
+    playing,
+    onPointerEnter: (e: PointerEvent) => {
+      if (!enabled || e.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      timer.current = window.setTimeout(() => setPlaying(true), 250);
+    },
+    onPointerLeave: () => {
+      window.clearTimeout(timer.current);
+      setPlaying(false);
+    },
+  };
 }

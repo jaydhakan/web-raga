@@ -1344,7 +1344,7 @@ useLayoutEffect(() => { const el = refs.current[index]; if (el) setRect({ x: el.
 ---
 
 #### 015 — Gallery page + shared Lightbox v2 on `<dialog>`
-- **Status:** TODO · **Severity:** P1 · **Area:** a11y / motion / performance
+- **Status:** DONE · Notes: Shared `Lightbox` (`src/components/gallery/Lightbox.tsx` + `useLightbox.ts`) on a modal `<dialog>`, used by /gallery, the home Real-trips strip and the detail gallery. **Deviations:** navigation wraps (counter + wrap reads better than disabled buttons that drop focus), so the rubber-band only applies with a single item; the morph also runs on close when the thumbnail is on screen; `content-visibility` skipped on tiles (12 tiles, and placeholder heights would re-balance the CSS columns while scrolling); `kind` is derived from `video` rather than stored; places are 'Around Singapore', 'Universal Studios', 'Cruise' (every photo is in Singapore, so 'Singapore' alone would overlap). Unmute sits in the top bar. Route Suspense fallback now reserves 100svh: the footer was on screen during first load and then pushed away (CLS 0.32 → 0.0003 on /gallery, /packages, /about). Verified (Chrome): Enter opens with focus on Close, Tab stays inside, ←/→ step with a 120 ms fade, Esc closes and focus returns to the current tile; touch swipe left/right changes item, swipe down closes; arrows never overlap the media at 375; RM: no view transition, no hover preview; video opens muted, Unmute works; filters Videos=4, Cruise=1. · **Severity:** P1 · **Area:** a11y / motion / performance
 - **Findings:** F-05, F-26, F-54, F-57 (dims) (+ A-24–A-26) · **Depends on:** 004, 022 (image dims) · **Scope:** 3 files, ~300 lines
 
 **Steps**
@@ -1650,7 +1650,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 013 | /packages: sticky filters, URL, FLIP | P2 | F-17, F-36, F-52 | 004, 012 | DONE |
 | 014a | Detail: layout, price rail, variant control, URL | P2 | F-08, F-39 (A-18, A-19) | 004, 007, 008, 012 | DONE |
 | 014b | Detail: inclusions compare, timeline, gallery, sticky bar | P2 | F-34, F-51 (A-20–A-22) | 014a | DONE |
-| 015 | Gallery + Lightbox v2 | P1 | F-05, F-26, F-54, F-57 | 004, 022 | TODO |
+| 015 | Gallery + Lightbox v2 | P1 | F-05, F-26, F-54, F-57 | 004, 022 | DONE |
 | 016 | Reviews summary, rail, masonry | P2 | F-11, F-27 | 003, 008 | TODO |
 | 017 | About page | P2 | F-42 | 008, 011 | TODO |
 | 018 | FAQ accordion | P2 | F-18, F-50 | 006 | TODO |
