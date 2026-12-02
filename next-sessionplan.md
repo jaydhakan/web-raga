@@ -1290,7 +1290,7 @@ const applyFilter = (next: URLSearchParams) => {
 ---
 
 #### 014 — Package detail: price rail, variant control, sticky bar, timeline
-- **Status:** TODO · **Severity:** P2 · **Area:** layout / motion / copy
+- **Status:** 014a DONE · 014b TODO · 014a notes: **hero gradient strengthened** from §6.15's `0 → .85` to `.1 / .68 @35% / .88 @60% / .92`, breadcrumb ivory, labels `fg-inv-2`. With the plan's values the breadcrumb measured 1.58–3.78:1 and phone labels 2.37:1 over the 6 trip photos; now the worst is 6.13 / 7.29 / 11.17. Standard keeps the existing "Popular choice" wording (gold dot + one caption line under the control), not "Most booked". The price card comes first on phones (aside before content in DOM, placed in column 2 on desktop). Related trips fill with featured ones when fewer than 3 share the country/category. Verified: mouse slides the pill and crossfades the price; arrows/Home move selection + focus instantly (pill transition 0 s); `?variant=` round-trips; the WhatsApp brief carries the selected variant; the rail sticks at 96 px · **Severity:** P2 · **Area:** layout / motion / copy
 - **Findings:** F-08 (final), F-34 (dedupe), F-39, F-51 (+ A-18–A-22) · **Depends on:** 004, 007, 008, 012 · **Scope:** split **014a** (layout + rail + variant control + URL) and **014b** (inclusions compare, timeline, gallery, sticky bar), ~280 lines each
 
 **014a**
@@ -1648,7 +1648,8 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 011b | Route map | P1 | F-31 (A-12, A-13) | 011a | DONE |
 | 012 | Ticket card + featured bento | P1 | F-06, F-32, F-33, F-43 | 006–008 | DONE |
 | 013 | /packages: sticky filters, URL, FLIP | P2 | F-17, F-36, F-52 | 004, 012 | DONE |
-| 014 | Detail: rail, variants, sticky bar, timeline (014a/014b) | P2 | F-08, F-34, F-39, F-51 | 004, 007, 008, 012 | TODO |
+| 014a | Detail: layout, price rail, variant control, URL | P2 | F-08, F-39 (A-18, A-19) | 004, 007, 008, 012 | DONE |
+| 014b | Detail: inclusions compare, timeline, gallery, sticky bar | P2 | F-34, F-51 (A-20–A-22) | 014a | TODO |
 | 015 | Gallery + Lightbox v2 | P1 | F-05, F-26, F-54, F-57 | 004, 022 | TODO |
 | 016 | Reviews summary, rail, masonry | P2 | F-11, F-27 | 003, 008 | TODO |
 | 017 | About page | P2 | F-42 | 008, 011 | TODO |

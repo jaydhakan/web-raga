@@ -310,6 +310,18 @@ body:has(dialog[open]) .fab { opacity: 0; pointer-events: none; }
 @keyframes vt-in { from { opacity: 0; transform: scale(.96); } }
 @keyframes vt-out { to { opacity: 0; } }
 
+/* Variant segmented control (A-18) and price swap (A-19) */
+.variant-pill { position: absolute; inset-block: 4px; left: 4px; border-radius: 9999px; background: var(--raga-pine);
+  transition: transform 260ms var(--ease-in-out), width 260ms var(--ease-in-out); }
+.variant-control:has(:focus-visible) .variant-pill { transition: none; } /* keyboard: no animation */
+.price-swap { animation: price-in 180ms var(--ease-out) both; }
+@keyframes price-in { from { opacity: 0; transform: translateY(6px); filter: blur(2px); } }
+@keyframes price-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .variant-pill { transition: none; }
+  .price-swap { animation: price-fade 120ms ease both; }
+}
+
 /* Section reveal (A-10, <Reveal>) */
 [data-reveal] { transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
 [data-reveal='out'] { opacity: 0; transform: translateY(24px); }

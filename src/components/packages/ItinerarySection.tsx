@@ -7,7 +7,7 @@ type ItinerarySectionProps = {
 
 export function ItinerarySection({ itinerary }: ItinerarySectionProps) {
   return (
-    <section className="section-shell">
+    <section className="mt-16">
       <SectionHeading eyebrow="Journey rhythm" title="Itinerary" />
       <div className="mt-12 grid gap-5">
         {itinerary.map((day) => (
