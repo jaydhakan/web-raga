@@ -21,9 +21,9 @@ export const faqs: FAQ[] = [
   },
   {
     id: 'faq-04',
-    question: 'Can I customize my holiday?',
+    question: 'Can I customise my holiday?',
     answer:
-      'Absolutely. You can customize your hotels, flights, sightseeing, activities, transfers, meals, and itinerary according to your preferences and budget. Whether you are travelling as a couple, family, group, or for a corporate trip, we will help create a plan that suits you.',
+      'Absolutely. You can customise your hotels, flights, sightseeing, activities, transfers, meals, and itinerary according to your preferences and budget. Whether you are travelling as a couple, family, group, or for a corporate trip, we will help create a plan that suits you.',
   },
   {
     id: 'faq-05',

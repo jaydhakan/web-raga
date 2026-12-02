@@ -65,7 +65,7 @@ export function InclusionsCompare({ item, variant }: InclusionsCompareProps) {
                 ))}
               </tr>
             </thead>
-            <tbody className="align-top text-fg-2">
+            <tbody className="align-top tabular-nums text-fg-2">
               {(
                 [
                   ['Price', (v: PackageVariant) => {

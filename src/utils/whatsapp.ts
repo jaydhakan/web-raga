@@ -11,7 +11,7 @@ type GeneralTripEnquiryInput = {
   destination?: string;
   travelMonth?: string;
   /** Free-text travellers, used when adults/children aren't given */
-  travelers?: string;
+  travellers?: string;
   adults?: number;
   children?: number;
   hotelPreference?: string;
@@ -21,8 +21,8 @@ type GeneralTripEnquiryInput = {
 
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
-const formatTravellers = ({ adults, children, travelers }: GeneralTripEnquiryInput) => {
-  if (!adults && !children) return travelers || null;
+const formatTravellers = ({ adults, children, travellers }: GeneralTripEnquiryInput) => {
+  if (!adults && !children) return travellers || null;
   return [adults ? plural(adults, 'adult', 'adults') : null, children ? plural(children, 'child', 'children') : null]
     .filter(Boolean)
     .join(', ');

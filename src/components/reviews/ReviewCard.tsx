@@ -63,7 +63,7 @@ export function ReviewCard({ item, compact = false, className = '' }: ReviewCard
         <Stars rating={item.rating} />
       </div>
 
-      <blockquote ref={quoteRef} className={`mt-3 text-base leading-7 text-fg-2 ${compact ? 'line-clamp-6' : ''}`}>
+      <blockquote ref={quoteRef} className={`quote-hang mt-3 text-base leading-7 text-fg-2 ${compact ? 'line-clamp-6' : ''}`}>
         &ldquo;{item.quote}&rdquo;
       </blockquote>
       {item.translatedFrom ? <p className="mt-2 text-sm italic text-fg-3">Translated from {item.translatedFrom} by Google</p> : null}

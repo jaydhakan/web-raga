@@ -36,7 +36,7 @@ export function TripBrief({ idPrefix, className = '', onSent }: TripBriefProps) 
       destination,
       travelMonth,
       // "20+" can't be a number, so it goes in as text
-      ...(adults === '20+' ? { travelers: `20+ adults${children !== '0' ? `, ${children} children` : ''}` } : {}),
+      ...(adults === '20+' ? { travellers: `20+ adults${children !== '0' ? `, ${children} children` : ''}` } : {}),
       adults: adults === '20+' ? undefined : Number(adults),
       children: adults === '20+' ? undefined : Number(children),
     });

@@ -1546,7 +1546,7 @@ export function useSmartVideo<T extends HTMLVideoElement>({ threshold = 0.35 } =
 ### Phase F — Polish & cleanup
 
 #### 025 — Microcopy and typographic polish
-- **Status:** TODO · **Severity:** P3 · **Area:** copy / visual
+- **Status:** DONE · Notes: Step 1: every headline in the table was already applied by 010–020 (hero approved with Q9). The one intentional difference: /gallery's h1 stays 'Real trips, real travellers' because the home strip uses 'Moments from real RAGA trips' (015). Step 2: `tabular-nums` was already on prices, stats, counters, day numbers and the booking bar; added to the comparison table. Step 3: `.quote-hang` (text-indent −0.45em) on the review and trust-story quotes; the centred About pull-quote is left alone, since hanging punctuation doesn't apply to centred text. Step 4: `priceLabel` only renders as a fallback when a variant has no numeric price (none today); the WhatsApp messages keep it. Step 5: travelers → travellers and customize → customise in site copy (packages, FAQs, SEO, the brief builder field). **Reviewer quotes are left exactly as written.** Step 6: no Title Case buttons or labels found. · **Severity:** P3 · **Area:** copy / visual
 - **Findings:** F-43, plus the slogan headings in F-30 · **Depends on:** 011–020 · **Scope:** data + ~10 files
 - **Steps:**
   1. Headline rewrites. These are **proposals for owner approval** and use only existing claims:
@@ -1660,7 +1660,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 022 | Images: logo, responsive, srcset, dims | P2 | F-34, F-56–F-58 | Q1 | DONE |
 | 023 | Video: smart loading/playback | P1 | F-25, F-55, F-60 | — | DONE |
 | 024 | SEO: domain, robots, sitemap, JSON-LD, OG | P1 | F-61–F-63 | Q3, Q8 | DONE |
-| 025 | Microcopy + typographic polish | P3 | F-30, F-43 | 011–020 | TODO |
+| 025 | Microcopy + typographic polish | P3 | F-30, F-43 | 011–020 | DONE |
 | 026 | Cleanup, README, final QA | P3 | F-64, F-65 | all | TODO |
 
 *(Plan 005 was folded into 003 and 004 during writing; numbers aren't reused.)*

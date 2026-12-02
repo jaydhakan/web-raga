@@ -135,6 +135,8 @@ img {
   }
 
   /* Boarding-pass ticket shell (Ticket.tsx). --notch-bg must equal the section background. */
+  /* Opening quote mark hangs into the margin so the text edge stays straight (025) */
+  .quote-hang { text-indent: -0.45em; }
   .ticket { position: relative; background: var(--raga-ivory); border: 1px solid var(--line); border-radius: 1.25rem; }
   /* A ticket is always a light card, even inside .surface-dark */
   .ticket { color: var(--fg-1); --focus: var(--raga-pine); }

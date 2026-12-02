@@ -36,7 +36,7 @@ export function TrustStory() {
         <p className="text-eyebrow font-semibold uppercase text-raga-amber">Since {foundedYear} · Rajkot</p>
         <h2 className="mt-4 font-display text-display-m font-semibold">Your family&apos;s time and money, handled like our own.</h2>
         <figure className="mt-8">
-          <blockquote className="font-display text-display-s font-medium italic text-fg-inv-2">
+          <blockquote className="quote-hang font-display text-display-s font-medium italic text-fg-inv-2">
             &ldquo;{founderContent.quote}&rdquo;
           </blockquote>
           <figcaption className="mt-6 flex items-center gap-4">

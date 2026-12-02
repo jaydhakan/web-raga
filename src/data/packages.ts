@@ -29,7 +29,7 @@ export const travelPackages: TravelPackage[] = [
     shortDescription:
       'A polished Thailand beach holiday with island tours, scenic transfers, resort time, and flexible comfort tiers.',
     overview:
-      'A well-balanced Phuket and Krabi plan for travelers who want Thailand beyond a rushed checklist. Expect coordinated transfers, credible island tours, beach time, and enough breathing room to enjoy the resort.',
+      'A well-balanced Phuket and Krabi plan for travellers who want Thailand beyond a rushed checklist. Expect coordinated transfers, credible island tours, beach time, and enough breathing room to enjoy the resort.',
     highlights: [
       'Curated Phi Phi or James Bond Island excursion with transfer support',
       'Krabi Four Islands tour with time for beaches and viewpoints',
@@ -108,7 +108,7 @@ export const travelPackages: TravelPackage[] = [
     shortDescription:
       'A smart twin-country holiday covering Singapore icons, Kuala Lumpur landmarks, and Genting Highlands.',
     overview:
-      'A dependable itinerary for families, first-time international travelers, and groups who want two countries in one efficient holiday. RAGA International keeps the route practical with balanced sightseeing and planned transfers.',
+      'A dependable itinerary for families, first-time international travellers, and groups who want two countries in one efficient holiday. RAGA International keeps the route practical with balanced sightseeing and planned transfers.',
     highlights: [
       'Singapore city orientation with Marina Bay and Merlion photo stops',
       'Sentosa Island evening with upgrade options for major attractions',
@@ -124,7 +124,7 @@ export const travelPackages: TravelPackage[] = [
       { day: 6, title: 'Departure', description: 'Complete checkout and transfer to Kuala Lumpur airport with comfortable buffer time.' },
     ],
     bestTimeToVisit: 'February to October',
-    suitableFor: ['Families', 'First-time international travelers', 'Groups', 'Couples'],
+    suitableFor: ['Families', 'First-time international travellers', 'Groups', 'Couples'],
     featured: true,
     variants: [
       createVariant({
@@ -187,7 +187,7 @@ export const travelPackages: TravelPackage[] = [
     shortDescription:
       'A smooth Singapore holiday paired with a cruise experience, onboard dining, and entertainment at sea.',
     overview:
-      'Ideal for families, couples, and first-time cruise travelers, this holiday combines Singapore city time with a short cruise. RAGA International helps compare cabins, inclusions, and boarding logistics before you book.',
+      'Ideal for families, couples, and first-time cruise travellers, this holiday combines Singapore city time with a short cruise. RAGA International helps compare cabins, inclusions, and boarding logistics before you book.',
     highlights: [
       'Singapore city orientation before cruise boarding',
       '2-night cruise experience with cabin category choices',
@@ -280,7 +280,7 @@ export const travelPackages: TravelPackage[] = [
       { day: 5, title: 'Departure', description: 'Breakfast, checkout, and airport transfer with time planned around traffic and flight schedule.' },
     ],
     bestTimeToVisit: 'November to March',
-    suitableFor: ['Families', 'Couples', 'Luxury travelers', 'Shopping trips'],
+    suitableFor: ['Families', 'Couples', 'Luxury travellers', 'Shopping trips'],
     featured: true,
     variants: [
       createVariant({
@@ -343,7 +343,7 @@ export const travelPackages: TravelPackage[] = [
     shortDescription:
       'A value-rich Thailand favorite with Pattaya beach time, Coral Island, Bangkok temples, shopping, and nightlife.',
     overview:
-      'A reliable entry-level international holiday with enough activity to feel complete and enough flexibility for friends, families, and first-time Thailand travelers. RAGA keeps transfers and sightseeing simple.',
+      'A reliable entry-level international holiday with enough activity to feel complete and enough flexibility for friends, families, and first-time Thailand travellers. RAGA keeps transfers and sightseeing simple.',
     highlights: [
       'Coral Island speedboat tour with optional water sports',
       'Bangkok temple and city tour with market time',
@@ -358,7 +358,7 @@ export const travelPackages: TravelPackage[] = [
       { day: 5, title: 'Departure', description: 'Breakfast, checkout, and airport transfer with suitable time buffer.' },
     ],
     bestTimeToVisit: 'November to February',
-    suitableFor: ['Friends', 'Families', 'Budget travelers', 'First-time Thailand visitors'],
+    suitableFor: ['Friends', 'Families', 'Budget travellers', 'First-time Thailand visitors'],
     featured: false,
     variants: [
       createVariant({
@@ -421,7 +421,7 @@ export const travelPackages: TravelPackage[] = [
     shortDescription:
       'A romantic Bali holiday with temples, rice terraces, waterfalls, Nusa Penida, beach clubs, and villa upgrades.',
     overview:
-      'A warm, scenic Bali plan for honeymooners, couples, friends, and wellness-led travelers. The route can stay relaxed or become more premium with private pool villas, spa time, and romantic setups.',
+      'A warm, scenic Bali plan for honeymooners, couples, friends, and wellness-led travellers. The route can stay relaxed or become more premium with private pool villas, spa time, and romantic setups.',
     highlights: [
       'Ubud rice terraces, waterfall stops, and temple experiences',
       'Uluwatu Temple with sunset and optional Kecak dance',
@@ -437,7 +437,7 @@ export const travelPackages: TravelPackage[] = [
       { day: 6, title: 'Departure', description: 'Breakfast, checkout, and airport transfer with timing planned around traffic.' },
     ],
     bestTimeToVisit: 'April to October',
-    suitableFor: ['Honeymooners', 'Couples', 'Friends', 'Wellness travelers'],
+    suitableFor: ['Honeymooners', 'Couples', 'Friends', 'Wellness travellers'],
     featured: true,
     variants: [
       createVariant({

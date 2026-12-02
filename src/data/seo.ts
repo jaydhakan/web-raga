@@ -34,7 +34,7 @@ export const pageSeo = {
   faq: {
     title: 'Frequently Asked Questions',
     description:
-      'Answers on customization, pricing, hidden charges, visa assistance, and trip support from Raga International.',
+      'Answers on customisation, pricing, hidden charges, visa assistance, and trip support from Raga International.',
     path: '/faq',
   },
   contact: {
