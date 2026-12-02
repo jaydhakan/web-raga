@@ -294,8 +294,7 @@ html:has(.lightbox[open]) { overflow: hidden; background: rgb(15 20 18); } /* th
 .faq-item[open] .faq-plus { transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) {
   .faq-item::details-content { transition: none; }
-  .faq-plus { transition: none; }
-  .faq-item[open] .faq-plus { transform: none; }
+  .faq-plus { transition: none; } /* still turns into a ×, instantly: the state must stay visible */
 }
 /* Route map (A-12 draw, A-13 pins) */
 .route-line { fill: none; stroke: var(--raga-gold); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
