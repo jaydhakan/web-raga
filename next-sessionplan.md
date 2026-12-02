@@ -1387,7 +1387,7 @@ useLayoutEffect(() => { const el = refs.current[index]; if (el) setRect({ x: el.
 ---
 
 #### 017 — About page
-- **Status:** TODO · **Severity:** P2 · **Area:** visual / copy
+- **Status:** DONE · Notes: Shipped **without the timeline** (Q7 unanswered; `TODO(owner)` left in `AboutPage.tsx`). h1 'Planning holidays from Rajkot since 2012' (year from `foundedYear`, matching the FAQ), lede = founder bio, editorial split (4:5 portrait with caption + the existing story copy), founder quote as a dark pull-quote section (`display-m` italic), HowItWorks, 4-photo mosaic (4:5 / square alternating) that opens the shared lightbox, ContactCta. `FounderSection.tsx` deleted with the duplicate signature, `founderStats`, `eyebrow` and `signature` (no other users; home stats come from ProofBar/TrustStory). Verified: one h1 at 375 and 1440, mosaic ratios 0.8/1/0.8/1, no overflow. · **Severity:** P2 · **Area:** visual / copy
 - **Findings:** F-21 (h1 done in 004), F-42 · **Depends on:** 008, 011 (HowItWorks) · **Scope:** 2 files, ~150 lines
 - **Blocked on content:** milestone years and facts from the owner (§11 Q7). Ship without the timeline if not provided. **Never invent milestones.**
 
@@ -1652,7 +1652,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 014b | Detail: inclusions compare, timeline, gallery, sticky bar | P2 | F-34, F-51 (A-20–A-22) | 014a | DONE |
 | 015 | Gallery + Lightbox v2 | P1 | F-05, F-26, F-54, F-57 | 004, 022 | DONE |
 | 016 | Reviews summary, rail, masonry | P2 | F-11, F-27 | 003, 008 | DONE |
-| 017 | About page | P2 | F-42 | 008, 011 | TODO |
+| 017 | About page | P2 | F-42 | 008, 011 | DONE |
 | 018 | FAQ accordion | P2 | F-18, F-50 | 006 | DONE |
 | 019 | Contact visual pass | P2 | — | 002, 006, 008 | TODO |
 | 020 | Footer, FAB, 404 | P2 | F-28, F-40, F-41 | 006, 007, 022 | DONE |
