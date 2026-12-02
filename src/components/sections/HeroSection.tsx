@@ -1,10 +1,10 @@
-import { ArrowRight, Headphones, MessageCircle, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, MessageCircle, Ticket as TicketIcon, X } from 'lucide-react';
+import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/common/Button';
 import { Container } from '@/components/common/Container';
-import { useState } from 'react';
+import { TripBrief } from '@/components/sections/TripBrief';
 import { useSmartVideo } from '@/hooks/useSmartVideo';
 import { mediaUrl } from '@/utils/media';
-import { pricePlanCount, tripCount } from '@/utils/stats';
 import { getGeneralTripPlanningWhatsAppUrl } from '@/utils/whatsapp';
 
 // Previous hero (Anderson Bridge) is still on the media host as videos/hero-anderson-bridge.*
@@ -13,14 +13,35 @@ const heroVideo = mediaUrl('videos/hero-universal-studios-group.mp4');
 const heroVideoMobile = mediaUrl('videos/hero-universal-studios-group-720.mp4');
 const heroPoster = mediaUrl('videos/hero-universal-studios-group.jpg');
 
+const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
+
+// TODO(owner): §11 Q9. Proposed headline from plan 025, pending approval.
+const headline = [
+  'Holidays planned',
+  <>
+    <em className="font-medium">before</em> you pack.
+  </>,
+];
+
 export function HeroSection() {
   const videoRef = useSmartVideo<HTMLVideoElement>();
   const [isPlaying, setIsPlaying] = useState(false);
+  const sheetRef = useRef<HTMLDialogElement>(null);
+
+  const closeSheet = () => sheetRef.current?.close();
+
+  // The sheet is the phone/tablet version of the desktop widget: close it at desktop widths.
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => desktop.matches && sheetRef.current?.close();
+    desktop.addEventListener('change', onChange);
+    return () => desktop.removeEventListener('change', onChange);
+  }, []);
 
   return (
-    <section className="surface-dark relative min-h-[calc(100vh-5rem)] overflow-hidden bg-raga-ink text-white">
+    <section className="surface-dark relative isolate min-h-[100svh] overflow-clip bg-raga-forest">
       {/* The poster is a real image (paints first, LCP); the video fades in over it once it plays (A-06). */}
-      <div className="absolute inset-0 opacity-75" aria-hidden="true">
+      <div className="absolute inset-0 -z-10" aria-hidden="true">
         <img src={heroPoster} alt="" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
         <video
           ref={videoRef}
@@ -37,54 +58,84 @@ export function HeroSection() {
           <source media="(max-width: 767px)" src={heroVideoMobile} type="video/mp4" />
           <source src={heroVideo} type="video/mp4" />
         </video>
+        <div className="hero-overlay absolute inset-0" />
       </div>
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(17,23,20,0.94)_0%,rgba(17,23,20,0.72)_45%,rgba(17,23,20,0.30)_100%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(200,154,76,0.20),transparent_24rem)]" />
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-raga-linen to-transparent" />
       {/* Navbar watches this: the header stays transparent until it scrolls past (A-01). */}
       <div id="hero-end" aria-hidden="true" className="absolute top-[calc(100svh-80px)] h-px w-px" />
-      <Container className="relative flex min-h-[calc(100vh-5rem)] items-center py-24">
-        <div className="max-w-4xl">
-          <p className="text-eyebrow font-bold uppercase text-raga-gold">
-            International holidays for couples, families, and groups
-          </p>
-          <h1 className="mt-6 font-display text-display-xl font-semibold">
-            Get a clear travel plan before you book.
+
+      <Container className="hero-content grid min-h-[100svh] items-end gap-12 pb-12 pt-[calc(var(--header-h)+48px)] lg:grid-cols-[1fr_420px] lg:items-center">
+        <div className="max-w-3xl">
+          <h1 className="font-display text-display-xl font-semibold text-fg-inv-1">
+            {headline.map((line, i) => (
+              <span key={i} className="block overflow-clip pb-[0.08em]">
+                <span className="hero-line block" style={{ '--i': i } as CSSProperties}>
+                  {line}
+                </span>
+              </span>
+            ))}
           </h1>
-          <p className="mt-7 max-w-2xl text-base leading-8 text-fg-inv-2 sm:text-xl sm:leading-9">
-            RAGA International curates Dubai, Bali, Thailand, Singapore, Malaysia, and cruise holidays with
-            package variants, transparent inclusions, and WhatsApp-first planning support.
+          <p className="hero-fade mt-5 max-w-xl text-base leading-7 text-fg-inv-1 sm:text-body-l" style={delay(280)}>
+            Dubai, Bali, Thailand, Singapore and cruises: compare four comfort levels, then confirm on WhatsApp.
           </p>
-          <div className="text-chip mt-6 flex flex-wrap gap-2 font-semibold uppercase text-fg-inv-2">
-            {/* TODO(owner): §11 Q4. Name the verifier (IATA, TAAI, ...) or replace with "Since 2012". */}
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/[0.14] px-3 py-2">
-              <ShieldCheck size={14} aria-hidden="true" /> Verified travel partner
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/[0.14] px-3 py-2">
-              <Headphones size={14} aria-hidden="true" /> 24/7 support
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/[0.14] px-3 py-2">
-              <Sparkles size={14} aria-hidden="true" /> Custom itineraries
-            </span>
-          </div>
-          <div className="mt-9 flex flex-wrap gap-4">
+          <div className="hero-fade mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={delay(360)}>
+            <Button
+              href={getGeneralTripPlanningWhatsAppUrl()}
+              external
+              externalLabel="(opens WhatsApp)"
+              variant="accent"
+              size="lg"
+              leadingIcon={<MessageCircle size={20} />}
+            >
+              Plan on WhatsApp
+            </Button>
             <Button href="/packages" variant="onDark" size="lg" trailingIcon={<ArrowRight size={20} />}>
               See all trips
             </Button>
-            <Button href={getGeneralTripPlanningWhatsAppUrl()} external externalLabel="(opens WhatsApp)" variant="accent" size="lg" leadingIcon={<MessageCircle size={20} />}>
-              Plan on WhatsApp
+            <Button
+              variant="onDark"
+              size="lg"
+              className="lg:hidden"
+              aria-haspopup="dialog"
+              aria-controls="trip-brief-sheet"
+              leadingIcon={<TicketIcon size={20} />}
+              onClick={() => sheetRef.current?.showModal()}
+            >
+              Start your trip brief
             </Button>
           </div>
-          <p className="mt-4 text-sm font-semibold text-fg-inv-3">
-            Free consultation. Transparent inclusions before payment. Best time to book: before peak-season rooms fill up.
-          </p>
-          <div className="mt-10 grid max-w-2xl grid-cols-3 gap-3 border-t border-line-inv pt-6 text-sm font-bold text-fg-inv-2 sm:gap-4">
-            <span className="rounded-brand bg-white/10 p-3"><strong className="block font-display text-3xl text-white">{tripCount}</strong> curated routes</span>
-            <span className="rounded-brand bg-white/10 p-3"><strong className="block font-display text-3xl text-white">{pricePlanCount}</strong> price variants</span>
-            <span className="rounded-brand bg-white/10 p-3"><strong className="block font-display text-3xl text-white">24/7</strong> trip support</span>
-          </div>
+        </div>
+
+        <div className="hero-fade hidden lg:block" style={delay(420)}>
+          {/* Over moving video: the one place a translucent card is justified (§2). */}
+          <TripBrief idPrefix="hero-brief" className="bg-raga-ivory/95 shadow-floating backdrop-blur-md [--notch-bg:transparent]" />
         </div>
       </Container>
+
+      <dialog
+        ref={sheetRef}
+        id="trip-brief-sheet"
+        aria-label="Trip brief"
+        className="brief-sheet"
+        onClick={(event) => {
+          // Clicks on the ::backdrop land on the dialog element itself.
+          if (event.target === event.currentTarget) closeSheet();
+        }}
+      >
+        <div className="max-h-[90svh] overflow-y-auto px-4 pb-[calc(16px+env(safe-area-inset-bottom))] pt-2">
+          <div className="flex items-center justify-between pl-2">
+            <p className="font-display text-display-s font-semibold">Start your trip brief</p>
+            <button
+              type="button"
+              onClick={closeSheet}
+              aria-label="Close trip brief"
+              className="focus-ring inline-flex size-11 items-center justify-center rounded-full text-fg-2 transition-colors duration-fast hover:bg-raga-ink/5"
+            >
+              <X size={20} aria-hidden="true" />
+            </button>
+          </div>
+          <TripBrief idPrefix="sheet-brief" className="mt-2" onSent={closeSheet} />
+        </div>
+      </dialog>
     </section>
   );
 }

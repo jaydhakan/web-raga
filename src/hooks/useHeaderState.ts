@@ -11,7 +11,9 @@ const DIRECTION_THRESHOLD = 8;
  */
 export function useHeaderState() {
   const { pathname } = useLocation();
-  const [overHero, setOverHero] = useState(false);
+  // Start transparent on a fresh load at the top of home, so the header doesn't fade solid → clear.
+  // (Reading scrollY doesn't force layout; measuring the sentinel here would start the transition.)
+  const [overHero, setOverHero] = useState(() => pathname === '/' && window.scrollY < window.innerHeight - 152);
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {

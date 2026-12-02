@@ -3,6 +3,7 @@ import { ContactCtaSection } from '@/components/sections/ContactCtaSection';
 import { FaqSection } from '@/components/sections/FaqSection';
 import { FeaturedPackages } from '@/components/sections/FeaturedPackages';
 import { HeroSection } from '@/components/sections/HeroSection';
+import { ProofBar } from '@/components/sections/ProofBar';
 import {
   CustomTripsCtaSection,
   PopularDestinationsSection,
@@ -18,6 +19,7 @@ export function HomePage() {
     <>
       <Seo {...pageSeo.home} />
       <HeroSection />
+      <ProofBar />
       <TrustSection />
       <FeaturedPackages />
       <WhyChooseSection />

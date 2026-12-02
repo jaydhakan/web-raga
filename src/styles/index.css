@@ -143,7 +143,8 @@ img {
     border-radius: 9999px; background: var(--notch-bg, var(--raga-linen)); border: 1px solid var(--line); }
   .ticket-perf::before { left: -27px; clip-path: inset(0 0 0 50%); }
   .ticket-perf::after  { right: -27px; clip-path: inset(0 50% 0 0); }
-  .surface-dark .ticket { --notch-bg: var(--raga-pine); }
+  /* :where() keeps this overridable with a utility (e.g. a ticket floating over video) */
+  :where(.surface-dark) .ticket { --notch-bg: var(--raga-pine); }
 
   /* Header: transparent over the home hero (A-01), hides on scroll down under 1024px (A-02) */
   .site-header {
@@ -218,6 +219,46 @@ img {
 @keyframes route-progress {
   from { transform: scaleX(0); }
   to { transform: scaleX(0.8); }
+}
+
+/* Hero (plan 010). Keyframes are fine here: they run once on load and aren't interruptible UI. */
+/* Stops adjusted from §6.2 so the lede holds ≥4.5:1 over the brightest video frames
+   (plan values measured 1.84:1 on phones, 3.56:1 at 1440; these measure ≥6.0:1). */
+.hero-overlay { background: linear-gradient(180deg, rgb(15 42 36 / .35) 0%, rgb(15 42 36 / .2) 25%, rgb(15 42 36 / .65) 50%, rgb(15 42 36 / .85) 100%); }
+@media (min-width: 1024px) {
+  .hero-overlay { background: linear-gradient(90deg, rgb(15 42 36 / .88) 0%, rgb(15 42 36 / .65) 45%, rgb(15 42 36 / .1) 100%); }
+}
+.hero-line { animation: hero-line var(--dur-hero) var(--ease-out) both; animation-delay: calc(var(--i) * 90ms + 120ms); }
+@keyframes hero-line { from { transform: translateY(105%); } to { transform: none; } }
+.hero-fade { animation: hero-fade 520ms var(--ease-out) both; animation-delay: var(--d, 280ms); }
+@keyframes hero-fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-line, .hero-fade { animation: none; } }
+
+/* A-07: hero content drifts up and fades as it scrolls away (where scroll timelines exist) */
+@supports (animation-timeline: view()) {
+  .hero-content { animation: hero-out linear both; animation-timeline: view(); animation-range: exit 0% exit 60%; }
+  @keyframes hero-out { to { opacity: 0; transform: translateY(-40px); } }
+}
+@media (prefers-reduced-motion: reduce) { .hero-content { animation: none; } }
+
+/* Trip brief bottom sheet on phones (the .menu-sheet pattern, anchored to the bottom) */
+/* The sheet sits inside the dark hero but is a light surface */
+.brief-sheet { --focus: var(--raga-pine); color: var(--fg-1); }
+.brief-sheet .ticket { --notch-bg: var(--raga-ivory); }
+.brief-sheet { inset: auto 0 0 0; margin: 0; width: 100%; max-width: none; max-height: 90svh; padding: 0;
+  border: 0; border-radius: 1.25rem 1.25rem 0 0; background: var(--raga-ivory); box-shadow: 0 24px 64px -24px rgb(17 23 20 / .4);
+  transform: translateY(100%);
+  transition: transform 200ms var(--ease-drawer), overlay 280ms allow-discrete, display 280ms allow-discrete; }
+.brief-sheet[open] { transform: none; transition-duration: 280ms; }
+@starting-style { .brief-sheet[open] { transform: translateY(100%); } }
+.brief-sheet::backdrop { background: rgb(17 23 20 / 0); transition: background 200ms ease, overlay 200ms allow-discrete, display 200ms allow-discrete; }
+.brief-sheet[open]::backdrop { background: rgb(17 23 20 / .45); }
+@starting-style { .brief-sheet[open]::backdrop { background: rgb(17 23 20 / 0); } }
+html:has(.brief-sheet[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .brief-sheet { transform: none; opacity: 0; transition: opacity 150ms ease, overlay 150ms allow-discrete, display 150ms allow-discrete; }
+  .brief-sheet[open] { opacity: 1; }
+  @starting-style { .brief-sheet[open] { transform: none; opacity: 0; } }
 }
 
 /* Section reveal (A-10, <Reveal>) */

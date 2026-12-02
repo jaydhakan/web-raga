@@ -5,6 +5,10 @@ export type FounderStat = {
   label: string;
 };
 
+// Numeric forms of facts already stated on the site (founderStats, faqs.ts: "since 2012 … 10,000+ guests").
+export const guestCount = 10000;
+export const foundedYear = 2012;
+
 export const founderStats: FounderStat[] = [
   { value: '10,000+', label: 'Guests Travelled' },
   { value: '14+ Years', label: 'of Experience' },

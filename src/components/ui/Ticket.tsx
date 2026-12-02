@@ -1,6 +1,6 @@
-import type { ElementType, ReactNode } from 'react';
+import type { ElementType, HTMLAttributes, ReactNode } from 'react';
 
-type TicketProps = {
+type TicketProps = HTMLAttributes<HTMLElement> & {
   as?: ElementType;
   className?: string;
   children: ReactNode;
@@ -11,8 +11,12 @@ type TicketProps = {
  * <TicketPerf />. The notches take the colour of `--notch-bg`, which must match the section
  * behind the ticket (linen by default; <Section tone="ivory"> and .surface-dark set it).
  */
-export function Ticket({ as: Tag = 'div', className = '', children }: TicketProps) {
-  return <Tag className={`ticket ${className}`}>{children}</Tag>;
+export function Ticket({ as: Tag = 'div', className = '', children, ...rest }: TicketProps) {
+  return (
+    <Tag className={`ticket ${className}`} {...rest}>
+      {children}
+    </Tag>
+  );
 }
 
 /** The dashed perforation with half-circle notches on both edges. */

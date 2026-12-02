@@ -1149,7 +1149,7 @@ export function Reveal({ as: Tag = 'div', children, className = '', stagger = fa
 ### Phase D — Revamp by surface
 
 #### 010 — Cinematic hero + boarding-pass quick enquiry
-- **Status:** TODO · **Severity:** P2 · **Area:** visual / motion / conversion
+- **Status:** DONE, ✋ awaiting owner sign-off (session 3) · Notes: **overlay stops changed from §6.2 for contrast.** Measured against the brightest 10% of five video frames, the plan's overlay left the lede at 1.84:1 (375) and 3.56:1 (1440). Now: mobile `.35 0% / .2 25% / .65 50% / .85 100%`, desktop `.88 0% / .65 45% / .1 100%`, lede `fg-inv-1` → lede ≥6.04:1, h1 ≥7.61:1. Headline is plan 025's proposal (`TODO(owner)` Q9); widget footnote uses the Q6 fallback. Hero eyebrow dropped (§6.2's content list has none). Widget uses Select for travellers (1–19, 20+; 0–10) and the builder's `from/adults/children`. Phone sheet has its own title row and a light context (`--focus` pine, ivory notches). `:where(.surface-dark) .ticket` so utilities can override `--notch-bg`. `Ticket` now passes props through. `useHeaderState` starts transparent on a fresh home load (no solid→clear fade). Proof bar: `guestCount`/`foundedYear` added to `founder.ts` (numeric forms of existing claims). Verified: 375×667 h1 = 2 lines, CTAs end at 483/551/619 px; RM runs no hero animations; sheet focus/Esc/backdrop/scroll-lock; both briefs decode correctly · **Severity:** P2 · **Area:** visual / motion / conversion
 - **Findings:** F-35 (+ A-05–A-08), part of F-55 · **Depends on:** 001, 002 (form primitives), 006, 007, 008 · **Scope:** 3–4 files, ~300 lines
 - **Checkpoint:** after this plan, take 375 and 1440 screenshots and **get owner sign-off on the direction** before 011–020.
 
@@ -1643,7 +1643,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 007 | Button system + CTA vocabulary | P1 | F-07, F-28, F-29, F-53 | 006 | DONE |
 | 008 | Primitives: Section, Heading, Chip, Ticket, Stat | P2 | F-30 | 006 | DONE |
 | 009 | Motion system: Reveal, deletions, gentle RM | P1 | F-25, F-46–F-48 | 006 | DONE |
-| 010 | Cinematic hero + boarding-pass enquiry ✋ checkpoint | P2 | F-35, F-55* | 001, 002, 006–008 | TODO |
+| 010 | Cinematic hero + boarding-pass enquiry ✋ checkpoint | P2 | F-35, F-55* | 001, 002, 006–008 | DONE ✋ sign-off |
 | 011 | Home narrative, route map, trust story (011a/011b) | P1 | F-30, F-31 | 008–010, 012 | TODO |
 | 012 | Ticket card + featured bento | P1 | F-06, F-32, F-33, F-43 | 006–008 | TODO |
 | 013 | /packages: sticky filters, URL, FLIP | P2 | F-17, F-36, F-52 | 004, 012 | TODO |

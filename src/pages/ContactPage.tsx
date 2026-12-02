@@ -11,6 +11,7 @@ import { Toast } from '@/components/forms/Toast';
 import { siteConfig } from '@/constants/site';
 import { travelPackages } from '@/data/packages';
 import { pageSeo } from '@/data/seo';
+import { getMonthOptions } from '@/utils/months';
 import { getGeneralTripPlanningWhatsAppUrl } from '@/utils/whatsapp';
 import { Reveal } from '@/components/motion/Reveal';
 
@@ -19,14 +20,6 @@ const destinationOptions = [...travelPackages.map((item) => item.title), SOMETHI
 const comfortLevels = ['Budget', 'Standard', 'Premium', 'Luxury'] as const;
 const budgetOptions = ['Under ₹50k', '₹50k–1L', '₹1–1.5L', '₹1.5L+', 'Not sure'] as const;
 const NOTES_MAX = 500;
-
-const getMonthOptions = () => {
-  const now = new Date();
-  const months = Array.from({ length: 12 }, (_, i) =>
-    new Date(now.getFullYear(), now.getMonth() + i, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }),
-  );
-  return [...months, 'Flexible'];
-};
 
 const initialForm = {
   name: '',
@@ -75,7 +68,7 @@ export function ContactPage() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [sentUrl, setSentUrl] = useState<string | null>(null);
   const [toastUrl, setToastUrl] = useState<string | null>(null);
-  const [monthOptions] = useState(getMonthOptions);
+  const [monthOptions] = useState(() => getMonthOptions());
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
 
