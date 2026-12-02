@@ -17,7 +17,7 @@ export function Stat({ value, suffix = '', label, countUp = false, className = '
 
   return (
     <div className={className}>
-      <p ref={ref} className="font-display text-display-s font-semibold tabular-nums text-raga-pine [.surface-dark_&]:text-raga-amber">
+      <p ref={ref} className="font-display text-display-s font-semibold lining-nums tabular-nums text-raga-pine [.surface-dark_&]:text-raga-amber">
         <span aria-hidden="true">
           {format(display)}
           {suffix}

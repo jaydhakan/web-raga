@@ -5,7 +5,7 @@ import { foundedYear, guestCount } from '@/data/founder';
 import { reviewCount } from '@/utils/stats';
 
 const itemClass = 'px-4 py-3 sm:px-6';
-const valueClass = 'font-display text-display-s font-semibold tabular-nums text-raga-pine';
+const valueClass = 'font-display text-display-s font-semibold lining-nums tabular-nums text-raga-pine';
 const labelClass = 'mt-1 text-chip font-semibold uppercase text-fg-3';
 
 /** One canonical row of numbers under the hero (§2.5 #2). Every value comes from src/data. */

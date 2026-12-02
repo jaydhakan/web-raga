@@ -98,7 +98,6 @@ export function ReviewsPage() {
       </section>
 
       <ContactCtaSection
-        eyebrow="Ready to be our next review?"
         title="Let's plan a trip worth writing home about."
         description="Share your destination, travel dates, and group size on WhatsApp and our team will help you plan the right package."
       />

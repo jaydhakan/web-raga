@@ -261,6 +261,18 @@ html:has(.brief-sheet[open]) { overflow: hidden; }
   @starting-style { .brief-sheet[open] { transform: none; opacity: 0; } }
 }
 
+/* FAQ accordion (A-23): the panel eases open where ::details-content is supported */
+:root { interpolate-size: allow-keywords; }
+.faq-item::details-content { block-size: 0; overflow-y: clip; transition: block-size 260ms var(--ease-out), content-visibility 260ms allow-discrete; }
+.faq-item[open]::details-content { block-size: auto; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-plus { transition: transform 200ms var(--ease-out); }
+.faq-item[open] .faq-plus { transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) {
+  .faq-item::details-content { transition: none; }
+  .faq-plus { transition: none; }
+  .faq-item[open] .faq-plus { transform: none; }
+}
 /* Section reveal (A-10, <Reveal>) */
 [data-reveal] { transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
 [data-reveal='out'] { opacity: 0; transform: translateY(24px); }

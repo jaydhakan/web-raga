@@ -1,34 +1,27 @@
 import { Seo } from '@/components/common/Seo';
-import { ContactCtaSection } from '@/components/sections/ContactCtaSection';
-import { FaqSection } from '@/components/sections/FaqSection';
 import { FeaturedTrips } from '@/components/sections/FeaturedTrips';
+import { FinalCta } from '@/components/sections/FinalCta';
 import { HeroSection } from '@/components/sections/HeroSection';
+import { HowItWorks } from '@/components/sections/HowItWorks';
 import { ProofBar } from '@/components/sections/ProofBar';
-import {
-  CustomTripsCtaSection,
-  PopularDestinationsSection,
-  SocialProofSection,
-  WhyChooseSection,
-} from '@/components/sections/HomeExperienceSections';
+import { RealTripsStrip } from '@/components/sections/RealTripsStrip';
 import { TestimonialsSection } from '@/components/sections/TestimonialsSection';
-import { TrustSection } from '@/components/sections/TrustSection';
+import { TrustStory } from '@/components/sections/TrustStory';
 import { pageSeo } from '@/data/seo';
 
+// §2.5 narrative: hook → proof → browse → (route map, 011b) → how → trust → reviews → real trips → ask.
 export function HomePage() {
   return (
     <>
       <Seo {...pageSeo.home} />
       <HeroSection />
       <ProofBar />
-      <TrustSection />
       <FeaturedTrips />
-      <WhyChooseSection />
-      <PopularDestinationsSection />
-      <CustomTripsCtaSection />
+      <HowItWorks />
+      <TrustStory />
       <TestimonialsSection />
-      <FaqSection preview />
-      <SocialProofSection />
-      <ContactCtaSection />
+      <RealTripsStrip />
+      <FinalCta />
     </>
   );
 }

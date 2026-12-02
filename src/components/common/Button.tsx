@@ -40,7 +40,7 @@ const variants: Record<Variant, string> = {
   accent: 'bg-raga-gold text-raga-ink hover:bg-raga-amber',
   secondary: 'border border-line-strong bg-transparent text-fg-1 hover:border-raga-pine/50 hover:bg-raga-ink/[0.03]',
   onDark: 'border border-line-inv bg-transparent text-fg-inv-1 hover:bg-white/10',
-  ghost: 'h-auto px-0 text-raga-pine underline-offset-4 hover:underline',
+  ghost: 'h-auto px-0 text-raga-pine underline-offset-4 hover:underline [.surface-dark_&]:text-raga-amber',
 };
 
 export function Button(props: AsButton | AsLink) {
