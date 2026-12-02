@@ -1425,7 +1425,7 @@ useLayoutEffect(() => { const el = refs.current[index]; if (el) setRect({ x: el.
 ---
 
 #### 020 — Footer, floating WhatsApp, 404
-- **Status:** TODO · **Severity:** P2 · **Area:** visual / a11y / motion
+- **Status:** DONE (session 3) · Notes: the footer top band is a compact "Ready when you are · Plan on WhatsApp" row over the faded wordmark rather than a full pine ticket, because every page already ends with a pine `CtaTicket` directly above (two identical asks back to back). The wordmark is the on-dark PNG (no SVG, Q12). `useFabVisibility`: pages without a `[data-primary-cta]` show the FAB after 75% of a viewport of scrolling; `[data-hide-fab]` on FinalCta, ContactCtaSection and the footer; open dialogs hide it via `body:has(dialog[open])`. The current lightbox isn't a `<dialog>` yet, so it only covers the FAB until 015. `Section` passes extra attributes through. Verified at 375: FAB hidden on load on all 6 pages, shown mid-page on long ones, hidden at the bottom, absent on detail/contact; footer targets all ≥44 px; 404 plane ends at 100% · **Severity:** P2 · **Area:** visual / a11y / motion
 - **Findings:** F-28, F-40, F-41 (+ A-29, A-34) · **Depends on:** 006, 007, 022 (logo) · **Scope:** 3 files, ~220 lines
 
 **Steps**
@@ -1654,7 +1654,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 017 | About page | P2 | F-42 | 008, 011 | TODO |
 | 018 | FAQ accordion | P2 | F-18, F-50 | 006 | TODO |
 | 019 | Contact visual pass | P2 | — | 002, 006, 008 | TODO |
-| 020 | Footer, FAB, 404 | P2 | F-28, F-40, F-41 | 006, 007, 022 | TODO |
+| 020 | Footer, FAB, 404 | P2 | F-28, F-40, F-41 | 006, 007, 022 | DONE |
 | 021 | Route transitions + card→detail morph | P3 | — | 012, 014 | TODO |
 | 022 | Images: logo, responsive, srcset, dims | P2 | F-34, F-56–F-58 | Q1 | TODO |
 | 023 | Video: smart loading/playback | P1 | F-25, F-55, F-60 | — | DONE |

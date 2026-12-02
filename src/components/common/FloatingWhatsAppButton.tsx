@@ -1,20 +1,29 @@
 import { MessageCircle } from 'lucide-react';
+import { matchPath, useLocation } from 'react-router-dom';
+import { useFabVisibility } from '@/hooks/useFabVisibility';
 import { getGeneralTripPlanningWhatsAppUrl } from '@/utils/whatsapp';
 
+// Pages with their own always-visible WhatsApp action don't need the floating one.
+const HIDDEN_ON = ['/packages/:slug', '/contact'];
+
 export function FloatingWhatsAppButton() {
+  const { pathname } = useLocation();
+  const visible = useFabVisibility();
+  if (HIDDEN_ON.some((pattern) => matchPath(pattern, pathname))) return null;
+
   return (
     <a
       href={getGeneralTripPlanningWhatsAppUrl()}
       target="_blank"
-      rel="noreferrer"
-      style={{ willChange: 'transform' }}
-      className="fixed bottom-5 right-5 z-50 inline-flex min-h-14 items-center gap-3 rounded-full bg-raga-pine px-5 py-3 text-sm font-semibold text-raga-ivory shadow-card transition duration-300 hover:-translate-y-1 hover:bg-raga-forest hover:shadow-glow focus:outline-none focus-visible:ring-2 focus-visible:ring-raga-gold focus-visible:ring-offset-2 focus-visible:ring-offset-raga-linen"
-      aria-label="Plan a trip with RAGA International on WhatsApp"
+      rel="noopener noreferrer"
+      data-visible={visible}
+      aria-hidden={!visible || undefined}
+      tabIndex={visible ? undefined : -1}
+      className="fab focus-ring inline-flex size-14 items-center justify-center gap-2 rounded-full bg-raga-pine text-sm font-semibold text-raga-ivory shadow-floating transition-colors hover:bg-raga-forest sm:h-14 sm:w-auto sm:px-5"
     >
-      <span className="inline-flex size-9 items-center justify-center rounded-full bg-raga-gold text-raga-ink">
-        <MessageCircle size={19} aria-hidden="true" />
-      </span>
-      <span className="hidden sm:inline">Plan My Trip</span>
+      <MessageCircle size={22} aria-hidden="true" />
+      <span className="sr-only sm:not-sr-only">Plan on WhatsApp</span>
+      <span className="sr-only"> (opens WhatsApp)</span>
     </a>
   );
 }

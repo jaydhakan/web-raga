@@ -77,7 +77,7 @@ export function HeroSection() {
           <p className="hero-fade mt-5 max-w-xl text-base leading-7 text-fg-inv-1 sm:text-body-l" style={delay(280)}>
             Dubai, Bali, Thailand, Singapore and cruises: compare four comfort levels, then confirm on WhatsApp.
           </p>
-          <div className="hero-fade mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={delay(360)}>
+          <div data-primary-cta className="hero-fade mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={delay(360)}>
             <Button
               href={getGeneralTripPlanningWhatsAppUrl()}
               external

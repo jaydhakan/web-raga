@@ -15,7 +15,7 @@ export function ContactCtaSection({
   ctaLabel,
 }: ContactCtaSectionProps = {}) {
   return (
-    <Section>
+    <Section data-hide-fab>
       <Reveal>
         <CtaTicket title={title} description={description} ctaLabel={ctaLabel} />
       </Reveal>

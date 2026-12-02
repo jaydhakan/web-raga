@@ -9,7 +9,7 @@ import { customTripPoints } from '@/data/homeContent';
 /** Home's single closing ask: three quick answers beside the WhatsApp ticket (§6.8). */
 export function FinalCta() {
   return (
-    <Section containerClassName="grid gap-12 lg:grid-cols-12 lg:items-start">
+    <Section data-hide-fab containerClassName="grid gap-12 lg:grid-cols-12 lg:items-start">
       <div className="lg:col-span-5">
         <h2 className="font-display text-display-m font-semibold">Quick answers</h2>
         <FaqList items={faqs.slice(0, 3)} className="mt-6" />
