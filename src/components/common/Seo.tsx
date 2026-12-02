@@ -7,6 +7,8 @@ type SeoProps = {
   path?: string;
   image?: string;
   type?: 'website' | 'article';
+  /** Route-specific structured data (e.g. FAQPage); removed again when the route unmounts. */
+  jsonLd?: object;
 };
 
 const upsertMeta = (selector: string, attributes: Record<string, string>) => {
@@ -32,7 +34,18 @@ const upsertCanonical = (href: string) => {
   element.setAttribute('href', href);
 };
 
-export function Seo({ title, description, path = '/', image = siteConfig.defaultOgImage, type = 'website' }: SeoProps) {
+export function Seo({ title, description, path = '/', image = siteConfig.defaultOgImage, type = 'website', jsonLd }: SeoProps) {
+  const ld = jsonLd ? JSON.stringify(jsonLd) : '';
+  useEffect(() => {
+    if (!ld) return undefined;
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.dataset.route = '';
+    script.textContent = ld;
+    document.head.appendChild(script);
+    return () => script.remove();
+  }, [ld]);
+
   useEffect(() => {
     const fullTitle = title.includes(siteConfig.name) ? title : `${title} | ${siteConfig.name}`;
     const canonicalUrl = new URL(path, siteConfig.siteUrl).toString();

@@ -1524,7 +1524,7 @@ export function useSmartVideo<T extends HTMLVideoElement>({ threshold = 0.35 } =
 ---
 
 #### 024 — SEO: domain, robots, sitemap, JSON-LD, OG, prerender decision
-- **Status:** TODO · **Severity:** P1 (F-61) / P2 · **Area:** SEO
+- **Status:** DONE · Notes: Q3 fallback: **apex `https://ragainternational.com`** in `siteConfig.siteUrl`, index.html canonical/og:url and the sitemap script. `public/robots.txt`; `scripts/sitemap.mjs` (no deps) runs first in `npm run build` and writes 13 URLs to `public/sitemap.xml` (gitignored, since lastmod changes each build). TravelAgency JSON-LD in index.html (no aggregateRating). `Seo` takes `jsonLd` and removes it on unmount; /faq ships FAQPage. OG: `public/og/default.jpg` 1200×630 (Marina Bay group + logo, 156 KB) with og:image:width/height; trip pages use the Unsplash hero at 1200×630. **Q8 fallback: no prerender.** Crawlers that don't run JS (WhatsApp/Facebook unfurls) still see the index.html defaults on every route, which are now the right domain and the real group photo. Verified: build outputs robots.txt, sitemap.xml and og/default.jpg; canonical/og:image correct on /, /about, /faq and /packages/dubai; FAQPage only on /faq. Rich Results Test and a real WhatsApp unfurl need the deployed site. · **Severity:** P1 (F-61) / P2 · **Area:** SEO
 - **Findings:** F-61, F-62, F-63 · **Depends on:** §11 Q3 (domain) and Q8 (prerender) · **Scope:** 5 files
 
 **Steps**
@@ -1659,7 +1659,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 021 | Route transitions + card→detail morph | P3 | — | 012, 014 | DONE |
 | 022 | Images: logo, responsive, srcset, dims | P2 | F-34, F-56–F-58 | Q1 | DONE |
 | 023 | Video: smart loading/playback | P1 | F-25, F-55, F-60 | — | DONE |
-| 024 | SEO: domain, robots, sitemap, JSON-LD, OG | P1 | F-61–F-63 | Q3, Q8 | TODO |
+| 024 | SEO: domain, robots, sitemap, JSON-LD, OG | P1 | F-61–F-63 | Q3, Q8 | DONE |
 | 025 | Microcopy + typographic polish | P3 | F-30, F-43 | 011–020 | TODO |
 | 026 | Cleanup, README, final QA | P3 | F-64, F-65 | all | TODO |
 

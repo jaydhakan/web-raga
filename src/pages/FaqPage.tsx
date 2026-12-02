@@ -11,7 +11,14 @@ import { getGeneralTripPlanningWhatsAppUrl } from '@/utils/whatsapp';
 export function FaqPage() {
   return (
     <>
-      <Seo {...pageSeo.faq} />
+      <Seo
+        {...pageSeo.faq}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })),
+        }}
+      />
       <Section containerClassName="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <div className="lg:sticky lg:top-[calc(var(--header-h)+32px)] lg:self-start">
           <h1 className="font-display text-display-l font-semibold">Frequently asked questions</h1>

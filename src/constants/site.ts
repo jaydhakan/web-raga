@@ -1,9 +1,10 @@
 export const siteConfig = {
   name: 'Raga International',
   tagline: 'International holidays curated with clarity, care, and on-ground travel expertise.',
-  siteUrl: 'https://raga.vectanix.com',
-  defaultOgImage:
-    'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80',
+  // §11 Q3 fallback: the apex domain the live site answers on. Change here and in index.html if www becomes canonical.
+  siteUrl: 'https://ragainternational.com',
+  /** 1200×630 share image: a real RAGA group at Marina Bay with the logo (public/og/default.jpg). */
+  defaultOgImage: '/og/default.jpg',
   phone: '+91 94097 22614',
   email: 'info@ragainternational.com',
   whatsappUrl: 'https://wa.me/919409722614',

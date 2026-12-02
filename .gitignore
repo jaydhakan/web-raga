@@ -41,3 +41,4 @@ next-env.d.ts
 # raw phone media + web-encoded videos (hosted outside git, see README > Media)
 /media-src
 /public/media
+public/sitemap.xml

@@ -16,7 +16,7 @@ import { travelPackages } from '@/data/packages';
 import type { PackageVariant, TravelPackage } from '@/types/package';
 import { formatINR } from '@/utils/format';
 import { getFeaturedPackages, getLowestPriceVariant, getNightsRange, getPackageBySlug, getStartingVariant } from '@/utils/packageUtils';
-import { packageImage } from '@/utils/img';
+import { packageImage, shareImage } from '@/utils/img';
 
 const toParam = (name: string) => name.toLowerCase();
 
@@ -63,7 +63,7 @@ export function PackageDetailPage() {
         title={`${item.title} Package`}
         description={`${item.shortDescription} Compare ${item.variants.map((v) => v.variantName).join(', ')} variants with RAGA International.`}
         path={`/packages/${item.slug}`}
-        image={item.heroImage}
+        image={item.heroImage.startsWith('https://images.unsplash.com/') ? shareImage(item.heroImage) : item.heroImage}
       />
 
       <section className="surface-dark relative isolate flex min-h-[60svh] items-end overflow-clip bg-raga-forest">
