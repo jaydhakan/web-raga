@@ -1418,7 +1418,7 @@ useLayoutEffect(() => { const el = refs.current[index]; if (el) setRect({ x: el.
 ---
 
 #### 019 — Contact page visual pass
-- **Status:** TODO · **Severity:** P2 · **Area:** visual / forms
+- **Status:** DONE · Notes: Left column sticky on lg: h1 'Tell us about your trip' (§6.18), the three reassurance lines as a checked list (existing copy), three 68 px contact rows (40 px pine icon circle, label fg-3, value semibold, chevron), address with 'Open in Google Maps ↗' (uses the existing maps search link). The form is a `.ticket` with the perforation above the submit. Success is a boarding-pass stub: Traveller / Destination / Month from the user's own input ('Not sure yet' / 'Flexible' when blank). Reveal removed from the column (no entrance motion on a form page). Verified at 375 and 1440: one h1, rows 68 px, empty submit focuses Name, valid submit opens WhatsApp and shows the stub with focus on its heading, no overflow. · **Severity:** P2 · **Area:** visual / forms
 - **Findings:** (visual remainder of §6.18) · **Depends on:** 002, 006, 008 · **Scope:** 1–2 files, ~120 lines
 - **Steps:** the left column as 3 contact rows (`<a>` 64 px, icon in a 40 px pine circle, label `text-sm fg-3`, value `text-base font-semibold`, chevron), the form inside a `Ticket` with the perforation above the submit, inputs per §6.18, and the success panel styled as a "boarding pass issued" stub (traveller name, destination, month as ticket fields). This uses only the user's own input, so nothing is invented.
 
@@ -1654,7 +1654,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 016 | Reviews summary, rail, masonry | P2 | F-11, F-27 | 003, 008 | DONE |
 | 017 | About page | P2 | F-42 | 008, 011 | DONE |
 | 018 | FAQ accordion | P2 | F-18, F-50 | 006 | DONE |
-| 019 | Contact visual pass | P2 | — | 002, 006, 008 | TODO |
+| 019 | Contact visual pass | P2 | — | 002, 006, 008 | DONE |
 | 020 | Footer, FAB, 404 | P2 | F-28, F-40, F-41 | 006, 007, 022 | DONE |
 | 021 | Route transitions + card→detail morph | P3 | — | 012, 014 | TODO |
 | 022 | Images: logo, responsive, srcset, dims | P2 | F-34, F-56–F-58 | Q1 | TODO |
