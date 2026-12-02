@@ -1258,7 +1258,7 @@ const arc = (x2: number, y2: number) => {
 ---
 
 #### 013 — /packages: compact header, sticky filter bar, URL state, FLIP results
-- **Status:** TODO · **Severity:** P2 · **Area:** layout / states / motion
+- **Status:** DONE (session 4) · Notes: the style chip "Honeymoon" is dropped because the same label is already a category chip (showed twice). Chips snap with matching `scroll-padding` so the first chip isn't under the edge fade. Style chips toggle off on a second tap. A ref guards the URL→field sync so the debounce can't overwrite a keystroke. The empty-state WhatsApp link pre-fills the searched term as the destination. Verified at 375: first card 0.52 screens down (was ~1.9); chips scroll without page overflow; a chip runs 1 view transition, typing runs 0; reload keeps `?category=Beach&q=bali`; Back undoes the chip; removing a filter chip in the empty state works; at 1440 the bar sticks at 72 px with its border · **Severity:** P2 · **Area:** layout / states / motion
 - **Findings:** F-17, F-36, F-52 (+ A-16, A-17) · **Depends on:** 004 (overflow-x-clip), 012 · **Scope:** 2 files, ~250 lines
 
 **Steps**
@@ -1647,7 +1647,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 011a | Home narrative: order, how-it-works, trust story, final CTA, real trips | P1 | F-30, F-31 | 008–010, 012 | DONE |
 | 011b | Route map | P1 | F-31 (A-12, A-13) | 011a | DONE |
 | 012 | Ticket card + featured bento | P1 | F-06, F-32, F-33, F-43 | 006–008 | DONE |
-| 013 | /packages: sticky filters, URL, FLIP | P2 | F-17, F-36, F-52 | 004, 012 | TODO |
+| 013 | /packages: sticky filters, URL, FLIP | P2 | F-17, F-36, F-52 | 004, 012 | DONE |
 | 014 | Detail: rail, variants, sticky bar, timeline (014a/014b) | P2 | F-08, F-34, F-39, F-51 | 004, 007, 008, 012 | TODO |
 | 015 | Gallery + Lightbox v2 | P1 | F-05, F-26, F-54, F-57 | 004, 022 | TODO |
 | 016 | Reviews summary, rail, masonry | P2 | F-11, F-27 | 003, 008 | TODO |

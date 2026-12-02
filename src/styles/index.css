@@ -303,6 +303,13 @@ body:has(dialog[open]) .fab { opacity: 0; pointer-events: none; }
 @keyframes fly { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 @media (prefers-reduced-motion: reduce) { .not-found-plane { animation: none; } }
 
+/* Filter results FLIP (A-16, view transitions on /packages chip changes) */
+::view-transition-group(*) { animation-duration: 300ms; animation-timing-function: var(--ease-in-out); }
+::view-transition-new(*):only-child { animation: vt-in 220ms var(--ease-out) both; }
+::view-transition-old(*):only-child { animation: vt-out 150ms ease both; }
+@keyframes vt-in { from { opacity: 0; transform: scale(.96); } }
+@keyframes vt-out { to { opacity: 0; } }
+
 /* Section reveal (A-10, <Reveal>) */
 [data-reveal] { transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
 [data-reveal='out'] { opacity: 0; transform: translateY(24px); }
