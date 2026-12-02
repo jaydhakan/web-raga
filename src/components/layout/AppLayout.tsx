@@ -8,7 +8,7 @@ import { RouteProgress } from '@/components/layout/RouteProgress';
 
 export function AppLayout() {
   return (
-    <div className="min-h-screen bg-raga-linen text-raga-ink">
+    <div className="min-h-svh bg-raga-linen text-raga-ink">
       <a
         href="#main"
         className="focus-ring sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-raga-pine focus:px-5 focus:py-3 focus:text-raga-ivory"

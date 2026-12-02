@@ -1,86 +1,72 @@
 # RAGA website: open to-dos
 
-Things only you (or the business owner) can do. The revamp plan, with full detail on every item, is in
-[`next-sessionplan.md`](../../next-sessionplan.md) (§11 open questions, §12 tracker).
+Things only you (or the business owner) can do. Full detail on every item is in
+[`next-sessionplan.md`](../../next-sessionplan.md) (§11 open questions, §12 tracker, a DONE note per plan).
 
-Last updated: 2026-12-01, after session 2 (branches `revamp/s1-stop-the-bleeding` → `revamp/s2-foundation`, stacked).
+Last updated: 2026-12-02. **The revamp plan is finished: all 25 plans are done.** The work sits on five stacked
+branches: `revamp/s1-stop-the-bleeding` → `s2-foundation` → `s3-new-look` → `s4-deep-pages` → `s5-finish`.
+Nothing is pushed, merged or deployed.
 
 ## 1. Before deploying
 
-- [ ] **Upload the new phone hero video:** run `scripts/media.sh upload`. This sends
-      `videos/hero-universal-studios-group-720.mp4` to storage. The code already points at it, so phones
-      get a broken hero video until it's uploaded.
-- [ ] Merge `revamp/s1-stop-the-bleeding` into `main`, then `revamp/s2-foundation` (it's built on top of
-      session 1), then deploy as usual. Or deploy after session 1 only; session 2 can follow later.
+- [ ] **Upload media:** run `scripts/media.sh upload`. It sends `videos/hero-universal-studios-group-720.mp4`
+      (the phone hero video) to storage. The code already points at it, so phones get a broken hero video until
+      it's uploaded.
+- [ ] **Merge and deploy:** each branch is built on the one before, so merging `revamp/s5-finish` into `main`
+      brings in all five sessions. Then deploy as usual (`npm run build`, publish `dist/`).
+- [ ] **Server:** make sure `/robots.txt`, `/sitemap.xml` and `/og/default.jpg` are served as files (not
+      rewritten to `index.html`).
+- [ ] **After deploy:** test a link in WhatsApp (the preview should show the RAGA group at Marina Bay) and run
+      the home page and `/faq` through Google's Rich Results Test (TravelAgency, FAQPage).
 
 ## 2. Questions for the owner
 
-When you get an answer, write it into §7 of `prompt.md` (or tell Claude at the start of a session).
-Plans that need an answer stop at that step until they have one.
+Each one has a fallback that's already live, so nothing is blocked. An answer only improves things.
 
-| # | Question | Where it shows up | Blocks |
+| # | Question | Live fallback | Where to change it |
 | --- | --- | --- | --- |
-| Q1 | OK to add **dev-only** tools (`vite-imagetools` for responsive images, Playwright for prerendering)? | Build only, not shipped to visitors | 022, 024 |
-| Q2 | Do we have **real photos for each package** (hotels, activities, our groups in Dubai/Bali/Thailand)? | Package cards and detail pages still use Unsplash stock | 012, 014, 022 |
-| Q3 | Main domain: `ragainternational.com` or `www.ragainternational.com`? Is `raga.vectanix.com` only for testing? | SEO, share links. `siteConfig.siteUrl` still says `raga.vectanix.com` | 024 |
-| Q4 | **"Verified travel partner"**: verified by whom (IATA, TAAI, Ministry of Tourism, Google)? If nobody, we switch it to "Since 2012" | Hero badge, `TODO(owner)` in `HeroSection.tsx` and `homeContent.ts` | 010 |
-| Q5 | Real **Google rating and review count** | Fill `googleRating` in `src/constants/site.ts`, e.g. `{ value: 4.9, count: 120 }`; the reviews box then shows it | 016 |
-| Q6 | Any WhatsApp **reply-time promise** we actually keep (e.g. "replies within 2 hours, 9am–9pm")? | Hero quick-enquiry widget | 010 |
-| Q7 | About-page **milestones**: 4–6 real facts (founding year, first international group, cruise partnerships…) | About page timeline | 017 |
-| Q8 | Add a **prerender step** so Google and WhatsApp link previews see real page content? | Build | 024 |
-| Q9 | Approve the **new headlines** in plan 025's table | Hero and section headings | 010, 011, 025 |
-| Q11 | Any **domestic (India) packages** planned? If not, the Domestic filter stays hidden | /packages filters | 013 |
-| Q12 | Do we have the **logo as an SVG**? (The PNGs are ~180 KB each) | Header, footer | 020, 022 |
+| Q1 | OK to add dev-only build tools (image pipeline, prerender)? | No new tools; images are resized with `scripts/media.sh photo` | — |
+| Q2 | Real photos for each package (hotels, activities, our groups)? | Unsplash stock on package cards and detail pages | `heroImage`/`gallery` in `src/data/packages.ts` |
+| Q3 | Main domain: `ragainternational.com` or `www.`? | `https://ragainternational.com` (apex) | `src/constants/site.ts`, `index.html`, `scripts/sitemap.mjs` |
+| Q5 | Real Google rating and review count | "7 reviews · all 5★" + link to Google | `googleRating` in `src/constants/site.ts` |
+| Q6 | A WhatsApp reply-time promise we actually keep? | Hero form says "Free consultation · no payment to enquire" | `TODO(owner)` in `TripBrief.tsx` |
+| Q7 | About-page milestones (4–6 real years and facts) | No timeline on /about | `TODO(owner)` in `AboutPage.tsx` |
+| Q8 | Add a prerender step so link previews show each page's own title and image? | Every link preview shows the site defaults (right domain, real photo) | Plan 024 step 6 |
+| Q11 | Any domestic (India) packages planned? | No Domestic filter | /packages filters |
+| Q12 | The logo as an SVG? | PNG resized to an 11 KB WebP | `src/assets/images/logo/` |
 
-Q10 (phone field on the contact form) is answered: yes, optional. It's live.
+Answered: Q4 (unverifiable badge removed), Q9 (headlines approved), Q10 (optional phone field, live).
 
 ## 3. Wording to confirm
 
-- [ ] **Package detail, gallery line:** now says *"Moments from {destination}. Your final hotel and activity photos
-      come with the quote."* Keep it, or delete the line? (`src/pages/PackageDetailPage.tsx`)
-- [ ] **Package detail, price box label:** says *"Popular choice"* on Standard (the badge the site already used).
-      The plan suggested *"Most booked"*. Only use that if it's true.
-- [ ] **"Free consultation", "Transparent inclusions before payment", "Availability checked before final quote"**
-      on the contact page: still accurate?
+- [ ] **Contact page:** "Free consultation", "Transparent inclusions before payment", "Availability checked before
+      the final quote". Still accurate?
+- [ ] **Trip pages:** the "Standard is our popular choice" badge. Keep it only if true.
+- [ ] **Gallery filters:** "Around Singapore", "Universal Studios", "Cruise". Rename if you prefer.
 
-## 4. Check on a real phone
+## 4. Check on a real phone (and in Safari)
 
-Automated checks passed, but these need a real phone:
+Automated checks pass in Chrome. These need a real device:
 
-- [ ] Home: the header hides when you scroll down and comes back when you scroll up.
-- [ ] Menu (☰): it slides down, tapping outside closes it, and the page behind doesn't scroll (iPhone Safari especially).
-- [ ] Home hero video starts quickly on 4G and looks sharp (it's the new 720p file).
-- [ ] Contact form: "Send brief on WhatsApp" opens WhatsApp with the brief filled in; the steppers and comfort buttons are easy to tap.
-- [ ] Sections fade up as you scroll (and just fade, no movement, with iPhone "Reduce Motion" on).
-- [ ] Tapping a card never leaves it stuck "lifted" (hover effects are now desktop-only).
+- [ ] Home: hero video starts quickly on 4G; header hides on scroll down, returns on scroll up.
+- [ ] Menu (☰) and the bottom sheets: slide in, tap outside closes, page behind doesn't scroll (iPhone Safari).
+- [ ] Gallery: tap a photo, swipe left/right between photos, swipe down to close; video plays muted with Unmute.
+- [ ] /packages → tap a trip: the photo grows into the trip page (Chrome/Safari 18+); Back shrinks it again.
+- [ ] Trip page: the price bar appears at the bottom once the price box scrolls away; comfort level sheet works.
+- [ ] Contact form: "Send brief on WhatsApp" opens WhatsApp with the brief filled in.
+- [ ] iPhone "Reduce Motion" on: things fade instead of moving.
 
 Tip: `npm run dev` already listens on your LAN, so open `http://<laptop-ip>:5173` on the phone.
 
-## 5. Known issues, already planned (no action needed)
+## 5. Not measured yet
 
-| Issue | Fixed by |
-| --- | --- |
-| Package detail price box doesn't stay in view while scrolling | 014 |
-| Package card "Get price on WhatsApp" wraps to two lines on wide screens | 012 |
-| Floating WhatsApp button still says "Plan My Trip" and lifts on hover | 020 |
-| Footer link list lost "Home" and shows "Trips" (it follows the header menu) | 020 |
+- **Lighthouse** wasn't run (not allowed in this environment). Run it on `/`, `/packages`, `/packages/dubai` and
+  `/gallery` (mobile) after deploy; targets: performance ≥ 85, CLS < 0.05. Measured layout shift on dev is 0.0003.
+- **Home image weight** on a phone is ~434 KB before scrolling (target 400 KB). Most of it is the 1920 px hero
+  poster (161 KB). A 720 px phone poster would close the gap but needs a new media file to upload, so it's
+  your call.
 
-## 6. Code TODOs (long-term, not urgent)
+## 6. Long-term code notes (not urgent)
 
 - `src/data/packages.ts`: move packages to a CMS/API one day (keep the `TravelPackage` type).
-- `src/data/navigation.ts`: CMS-managed menus, only if the site grows destination hubs.
-- `src/components/packages/PackageFilters.tsx`: this component is unused; plan 026 deletes it.
-
-## 7. Remaining revamp work
-
-Done: **sessions 1 and 2**, which is 10 of 25 plans (001, 002a/b, 003, 004, 023, 006a/b, 007, 008, 009). That's about
-40% of the plans, but less of the effort: sessions 3 and 4 hold the biggest plans and most of the visible redesign.
-
-| Session | Plans | What it delivers | Size | Waiting on |
-| --- | --- | --- | --- | --- |
-| ~~**2 · Foundation**~~ ✅ | 006a, 006b, 007, 008, 009 | Design tokens, readable contrast, one button system, shared building blocks, scroll-reveal motion. The site looks about the same but cleaner and consistent | Medium (006b is a mechanical sweep across many files) | Nothing |
-| **3 · The new look** | 010 ✋, 012, 011a, 011b, 020 | New cinematic hero with quick-enquiry widget (you sign off on it before the rest), ticket-style package cards, new home-page story with the route map, footer/FAB/404 | Large | Q4, Q6, Q9 (fallbacks exist) |
-| **4 · Deep pages** | 013, 014a, 014b, 015, 016, 018 | /packages filters in the URL, detail page price rail and sticky booking bar, new gallery lightbox with swipe, reviews, FAQ accordion | Large | Q2, Q5 (fallbacks exist) |
-| **5 · Finish** | 017, 019, 021, 022, 024, 025, 026 | About page, contact polish, page-transition animations, image optimisation, SEO, copy polish, final QA | Medium–large | Q1, Q3, Q7, Q8, Q12 |
-
-The answers that save the most rework later: **Q4, Q6 and Q9** before session 3, and **Q1, Q3 and Q12** before session 5.
+- `src/assets/images/logo/*.png`: the original logos, kept as sources for the WebP files. Not shipped.

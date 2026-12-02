@@ -14,7 +14,7 @@ const heroVideoMobile = mediaUrl('videos/hero-universal-studios-group-720.mp4');
 const heroPoster = mediaUrl('videos/hero-universal-studios-group.jpg');
 
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
-
+// Headline from plan 025, approved by the owner (§11 Q9, 2026-12-02).
 // TODO(owner): §11 Q9. Proposed headline from plan 025, pending approval.
 const headline = [
   'Holidays planned',

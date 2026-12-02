@@ -13,7 +13,7 @@ export function RouteError() {
     <section className="section-shell">
       <Container className="text-center">
         <h1 className="font-display text-display-l font-semibold">
-          {notFound ? 'Page not found' : 'Something went wrong loading this page'}
+          {notFound ? 'Route not found' : 'This page didn’t load'}
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-fg-2">
           {notFound

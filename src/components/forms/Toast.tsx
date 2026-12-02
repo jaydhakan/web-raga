@@ -25,7 +25,7 @@ export function Toast({ children, onDismiss }: ToastProps) {
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[100] flex justify-center px-4 pb-[calc(16px+env(safe-area-inset-bottom))]">
-      <p role="status" className="toast pointer-events-auto max-w-md rounded-2xl border border-line-inv bg-raga-ink px-5 py-3 text-sm text-raga-ivory shadow-lifted" data-leaving={leaving}>
+      <p role="status" className="toast pointer-events-auto max-w-md rounded-2xl border border-line-inv bg-raga-ink px-5 py-3 text-sm text-raga-ivory shadow-floating" data-leaving={leaving}>
         {children}
       </p>
     </div>

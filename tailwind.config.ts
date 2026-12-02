@@ -80,18 +80,10 @@ export default {
       boxShadow: {
         raised,
         floating: '0 24px 64px -24px rgb(17 23 20 / 0.40)',
-        // Legacy names, aliased until the sweep replaces them.
-        soft: raised,
-        card: raised,
-        lifted: raised,
-        glow: raised,
       },
       borderRadius: {
         card: '1.25rem',
         control: '0.75rem',
-        // Legacy names, kept until the migration finishes.
-        brand: '0.875rem',
-        premium: '1.25rem',
       },
     },
   },

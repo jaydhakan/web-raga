@@ -1570,7 +1570,7 @@ export function useSmartVideo<T extends HTMLVideoElement>({ threshold = 0.35 } =
   6. Sentence case on every button and label.
 
 #### 026 — Cleanup, README, final QA sweep
-- **Status:** TODO · **Severity:** P3 · **Area:** housekeeping
+- **Status:** DONE · Notes: Deleted orphans: `SectionHeading`, `InclusionsSection`, `PackageFilters`, `PricingCtaSection` (plus `FounderSection`, `FaqSection` and `TestimonialsSection` in 017/018/016), `destinationCount`, the legacy shadow/radius aliases and `.premium-panel`. README rewritten (routes, folders, content rules, tokens, buttons, motion rules, media incl. `hero-mobile`/`photo`, SEO, deploy). `RouteError` copy is concrete ('Route not found' / 'This page didn’t load'); layout uses `min-h-svh`. **QA:** the full §13 harness (9 routes × 5 viewports × RM on/off = 90 runs) shows no horizontal overflow and exactly one h1 everywhere; the only sub-44 px hits are the hidden skip link and the stretched card-title link (harness artifacts). `scan.py`: 0 `outline-none` without replacement, 0 `transition: all`, 0 `ease-in`, 0 `scale(0)`; hover motion is gated by `hoverOnlyWhenSupported` and the CSS hover media query; raw hex only in `:root` tokens; long durations only in the documented reveals and morphs (image zoom, check draw, hero, route map, lightbox and trip morphs, hero video crossfade). Known and accepted: the variant pill animates `width` (one small absolutely positioned element, 260 ms; A-18) and the emoji in the owner's real Google reply. **Lighthouse not run:** blocked by the environment's permission check, so it's left as an owner to-do in `docs/codebase/todo.md`. · **Severity:** P3 · **Area:** housekeeping
 - **Findings:** F-64, F-65 · **Depends on:** all
 - **Steps:**
   1. Delete `PricingCtaSection.tsx`, `InclusionsSection.tsx`, `PackageFilters.tsx` and any components/hooks orphaned by the plans.
@@ -1661,7 +1661,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 023 | Video: smart loading/playback | P1 | F-25, F-55, F-60 | — | DONE |
 | 024 | SEO: domain, robots, sitemap, JSON-LD, OG | P1 | F-61–F-63 | Q3, Q8 | DONE |
 | 025 | Microcopy + typographic polish | P3 | F-30, F-43 | 011–020 | DONE |
-| 026 | Cleanup, README, final QA | P3 | F-64, F-65 | all | TODO |
+| 026 | Cleanup, README, final QA | P3 | F-64, F-65 | all | DONE |
 
 *(Plan 005 was folded into 003 and 004 during writing; numbers aren't reused.)*
 

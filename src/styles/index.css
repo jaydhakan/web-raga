@@ -105,10 +105,6 @@ img {
 }
 
 @layer components {
-  .premium-panel {
-    @apply rounded-premium border border-raga-ink/10 bg-raga-ivory shadow-card;
-  }
-
   /* Card hover (M-03): 4px lift on real pointers only; the shadow fades in on a pseudo-element
      so nothing repaints a box-shadow per frame. */
   .card-lift { position: relative; transition: transform 220ms var(--ease-out), border-color 160ms ease; }

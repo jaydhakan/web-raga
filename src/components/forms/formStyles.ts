@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 // Shared by the contact form (002) and the hero quick enquiry (010).
-// Placeholder #6a6f69 is 4.9:1 on ivory (§3.1); plan 006 swaps the raw values for tokens.
+// Placeholder colour is the --fg-placeholder token (4.9:1 on ivory, §3.1).
 export const controlBaseClasses =
   'min-h-12 rounded-xl border border-line-strong bg-raga-ivory px-4 text-base font-medium text-raga-ink ' +
   'placeholder:text-fg-placeholder transition-colors duration-fast focus:border-raga-pine focus:outline focus:outline-2 ' +
