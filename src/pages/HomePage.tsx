@@ -6,7 +6,7 @@ import { HowItWorks } from '@/components/sections/HowItWorks';
 import { ProofBar } from '@/components/sections/ProofBar';
 import { RealTripsStrip } from '@/components/sections/RealTripsStrip';
 import { RouteMap } from '@/components/sections/RouteMap';
-import { TestimonialsSection } from '@/components/sections/TestimonialsSection';
+import { ReviewsRail } from '@/components/sections/ReviewsRail';
 import { TrustStory } from '@/components/sections/TrustStory';
 import { pageSeo } from '@/data/seo';
 
@@ -21,7 +21,7 @@ export function HomePage() {
       <RouteMap />
       <HowItWorks />
       <TrustStory />
-      <TestimonialsSection />
+      <ReviewsRail />
       <RealTripsStrip />
       <FinalCta />
     </>

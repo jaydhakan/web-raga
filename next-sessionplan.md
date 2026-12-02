@@ -1374,7 +1374,7 @@ useLayoutEffect(() => { const el = refs.current[index]; if (el) setRect({ x: el.
 ---
 
 #### 016 — Reviews: honest summary, home rail, reviews masonry
-- **Status:** TODO · **Severity:** P2 · **Area:** visual / a11y
+- **Status:** DONE · Notes: `ReviewCard` + `Stars` + `ReviewSummary` in `src/components/reviews/`; `ReviewsRail` replaces `TestimonialsSection` on home; /reviews rebuilt. Summary shows '7 reviews · all 5★' (the 'all 5★' part is computed, so it disappears if a lower rating is ever added) until `siteConfig.googleRating` is set (Q5). Home heading 'Travellers in their own words' (keeps /reviews' h1 distinct). **Deviations:** the rail's ends are read from scroll position instead of an IO (same result, no extra observers); prev/next use `aria-disabled` so focus isn't dropped at the ends; 'Read more' appears only when the quote is actually clamped (ResizeObserver); the reply label uses the data's author ('Reply from Rohan Pujara, Raga International'); owner replies show on /reviews only. Fixed an `sr-only` span inside the rail escaping the clip (document was 2054 px wide at 375). Verified: stars read '5 out of 5 stars', no average shown, prev disabled at start and next at the end (4 steps at 1440), cards not focusable, buttons hidden <768, /reviews#id lands 88 px from the top (under the header), destination chips derived (Bali, Dubai, Thailand, Singapore & Malaysia, Cruise), no overflow at 375. · **Severity:** P2 · **Area:** visual / a11y
 - **Findings:** F-11 (final), F-27 (+ A-32) · **Depends on:** 003, 008 · **Scope:** 3 files, ~200 lines
 
 **Steps**
@@ -1651,7 +1651,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 014a | Detail: layout, price rail, variant control, URL | P2 | F-08, F-39 (A-18, A-19) | 004, 007, 008, 012 | DONE |
 | 014b | Detail: inclusions compare, timeline, gallery, sticky bar | P2 | F-34, F-51 (A-20–A-22) | 014a | DONE |
 | 015 | Gallery + Lightbox v2 | P1 | F-05, F-26, F-54, F-57 | 004, 022 | DONE |
-| 016 | Reviews summary, rail, masonry | P2 | F-11, F-27 | 003, 008 | TODO |
+| 016 | Reviews summary, rail, masonry | P2 | F-11, F-27 | 003, 008 | DONE |
 | 017 | About page | P2 | F-42 | 008, 011 | TODO |
 | 018 | FAQ accordion | P2 | F-18, F-50 | 006 | TODO |
 | 019 | Contact visual pass | P2 | — | 002, 006, 008 | TODO |
