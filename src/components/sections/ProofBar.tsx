@@ -26,8 +26,8 @@ export function ProofBar() {
           <p className={labelClass}>On-trip support</p>
         </div>
         <div className={itemClass}>
-          <p className={valueClass}>{rating ? `★ ${rating.value}` : `${reviewCount} reviews`}</p>
-          <p className={labelClass}>{rating ? `${rating.count} on Google` : 'Five-star, on Google'}</p>
+          <p className={valueClass}>{rating ? `★ ${rating.value.toFixed(1)}` : `${reviewCount} reviews`}</p>
+          <p className={labelClass}>{rating ? `${rating.count} Google reviews` : 'Five-star, on Google'}</p>
         </div>
       </div>
     </Section>

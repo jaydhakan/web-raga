@@ -63,7 +63,7 @@ export function ReviewCard({ item, compact = false, className = '' }: ReviewCard
         <Stars rating={item.rating} />
       </div>
 
-      <blockquote ref={quoteRef} className={`quote-hang mt-3 text-base leading-7 text-fg-2 ${compact ? 'line-clamp-6' : ''}`}>
+      <blockquote ref={quoteRef} className={`quote-hang mt-3 whitespace-pre-line text-base leading-7 text-fg-2 ${compact ? 'line-clamp-6' : ''}`}>
         &ldquo;{item.quote}&rdquo;
       </blockquote>
       {item.translatedFrom ? <p className="mt-2 text-sm italic text-fg-3">Translated from {item.translatedFrom} by Google</p> : null}
@@ -76,8 +76,8 @@ export function ReviewCard({ item, compact = false, className = '' }: ReviewCard
 
       {!compact && item.ownerReply ? (
         <div className="mt-5 border-l-2 border-raga-gold pl-4">
-          <p className="text-sm font-semibold text-fg-1">Reply from {item.ownerReply.author}</p>
-          <p className="mt-1 text-sm leading-6 text-fg-2">{item.ownerReply.text}</p>
+          <p className="text-sm font-semibold text-fg-1">Response from the owner</p>
+          <p className="mt-1 whitespace-pre-line text-sm leading-6 text-fg-2">{item.ownerReply.text}</p>
         </div>
       ) : null}
     </figure>

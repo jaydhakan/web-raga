@@ -14,7 +14,7 @@ export function ReviewSummary({ className = '' }: { className?: string }) {
   return (
     <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-fg-2 ${className}`}>
       <span className="font-semibold text-fg-1">
-        {rating ? `${rating.value} on Google · ${rating.count} reviews` : `${reviewCount} reviews${allFive ? ' · all 5★' : ''}`}
+        {rating ? `★ ${rating.value.toFixed(1)} on Google · ${rating.count} reviews` : `${reviewCount} reviews${allFive ? ' · all 5★' : ''}`}
       </span>
       <a
         href={siteConfig.googleReviewsUrl}

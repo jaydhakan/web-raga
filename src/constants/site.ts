@@ -12,9 +12,9 @@ export const siteConfig = {
   instagramHandle: '@raga_international_',
   address: '20-25, 102, New Jagnath Rd, Jagnath Plot, Rajkot, Gujarat 360001, India',
   // Search-by-name-and-address link — swap for the direct Google Business Profile URL if you have it.
-  // TODO(owner): §11 Q5. Fill in the real Google Business Profile rating, e.g. { value: 4.9, count: 120 },
-  // and the reviews box shows it instead of the count of reviews quoted on this site.
-  googleRating: undefined as { value: number; count: number } | undefined,
+  // Real Google Business Profile rating (§11 Q5), as shown on the listing in December 2026.
+  // Update it when the listing changes; set it to undefined to fall back to the reviews quoted on the site.
+  googleRating: { value: 5.0, count: 22 } as { value: number; count: number } | undefined,
   googleReviewsUrl:
     'https://www.google.com/maps/search/?api=1&query=RAGA+INTERNATIONAL+20-25+102+New+Jagnath+Rd+Jagnath+Plot+Rajkot+Gujarat+360001',
 };

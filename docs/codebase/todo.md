@@ -28,14 +28,15 @@ Each one has a fallback that's already live, so nothing is blocked. An answer on
 | Q1 | OK to add dev-only build tools (image pipeline, prerender)? | No new tools; images are resized with `scripts/media.sh photo` | — |
 | Q2 | Real photos for each package (hotels, activities, our groups)? | Unsplash stock on package cards and detail pages | `heroImage`/`gallery` in `src/data/packages.ts` |
 | Q3 | Main domain: `ragainternational.com` or `www.`? | `https://ragainternational.com` (apex) | `src/constants/site.ts`, `index.html`, `scripts/sitemap.mjs` |
-| Q5 | Real Google rating and review count | "7 reviews · all 5★" + link to Google | `googleRating` in `src/constants/site.ts` |
 | Q6 | A WhatsApp reply-time promise we actually keep? | Hero form says "Free consultation · no payment to enquire" | `TODO(owner)` in `TripBrief.tsx` |
 | Q7 | About-page milestones (4–6 real years and facts) | No timeline on /about | `TODO(owner)` in `AboutPage.tsx` |
 | Q8 | Add a prerender step so link previews show each page's own title and image? | Every link preview shows the site defaults (right domain, real photo) | Plan 024 step 6 |
 | Q11 | Any domestic (India) packages planned? | No Domestic filter | /packages filters |
 | Q12 | The logo as an SVG? | PNG resized to an 11 KB WebP | `src/assets/images/logo/` |
 
-Answered: Q4 (unverifiable badge removed), Q9 (headlines approved), Q10 (optional phone field, live).
+Answered: Q4 (unverifiable badge removed), Q5 (Google rating 5.0 from 22 reviews, live; all 20 written reviews are on /reviews), Q9 (headlines approved), Q10 (optional phone field, live).
+
+When new Google reviews come in, add them to `src/data/testimonials.ts` and update `googleRating` in `src/constants/site.ts`.
 
 ## 3. Wording to confirm
 

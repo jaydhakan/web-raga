@@ -7,6 +7,19 @@ import { Heading } from '@/components/ui/Heading';
 import { Section } from '@/components/ui/Section';
 import { testimonials } from '@/data/testimonials';
 
+// A spread of trips and detail for the home rail; /reviews shows every review.
+const FEATURED = [
+  'review-pruthvi-ratan',
+  'review-dhaval-rajvir',
+  'review-bhavika-kenia',
+  'review-tailor-kirit',
+  'review-aryan-padalia',
+  'review-ronit-vangani',
+  'review-harsh-parikh',
+  'review-rajat-bohara',
+];
+const featured = testimonials.filter((item) => FEATURED.includes(item.id));
+
 /** Home reviews (§6.9, A-32): a swipeable rail of real Google reviews with prev/next from 768px. */
 export function ReviewsRail() {
   const railRef = useRef<HTMLUListElement>(null);
@@ -62,7 +75,7 @@ export function ReviewsRail() {
         ref={railRef}
         className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scroll-padding-inline:20px] sm:-mx-8 sm:px-8 sm:[scroll-padding-inline:32px] lg:-mx-10 lg:px-10 lg:[scroll-padding-inline:40px] xl:-mx-12 xl:px-12 xl:[scroll-padding-inline:48px]"
       >
-        {testimonials.map((item) => (
+        {featured.map((item) => (
           <li key={item.id} className="flex w-[min(85vw,380px)] shrink-0 snap-start">
             <ReviewCard item={item} compact className="w-full" />
           </li>
