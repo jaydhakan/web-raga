@@ -273,14 +273,79 @@ html:has(.lightbox[open]) { overflow: hidden; background: rgb(15 20 18); } /* th
 /* The thumbnail is cropped and the full image isn't: cover keeps both snapshots undistorted mid-morph */
 ::view-transition-old(media-active), ::view-transition-new(media-active) { height: 100%; object-fit: cover; animation-duration: 320ms; }
 
-/* Gallery tiles: caption overlaid on hover-capable devices, below the image on touch */
-.gallery-tile-caption { padding-top: .75rem; }
+/* Gallery reel (/gallery, GalleryReel.tsx).
+   data-mode="flow": a vertical journal (phones, tablets, reduced motion). Frames rise in and the photo
+   drifts inside its frame on scroll-driven timelines where supported; static otherwise.
+   data-mode="reel": the stage pins under the header and GalleryReel's scroll loop moves the track sideways. */
+.reel { background: var(--raga-forest); overflow-x: clip; --gutter: 1.25rem; }
+@media (min-width: 640px) { .reel { --gutter: 2rem; } }
+.reel-stage { max-width: 72rem; margin-inline: auto; padding: 3.5rem var(--gutter) 5rem; }
+.reel-track { display: flex; flex-direction: column; gap: 5rem; }
+.reel-cue, .reel-hud, .reel-cursor { display: none; }
+.reel-chapter { display: flex; flex-direction: column; gap: 2rem; scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+.reel-numeral { display: block; font-size: 3.5rem; line-height: 1; font-weight: 500; color: var(--raga-gold); margin-bottom: .75rem; }
+.reel-frames { display: flex; flex-direction: column; gap: 3rem; }
+.reel-frame[data-shape='tall'] { width: min(80%, 24rem); }
+.reel-frame[data-shape='tall']:nth-child(even) { align-self: flex-end; }
+@media (min-width: 640px) {
+  .reel-frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: 3rem 2rem; align-items: start; }
+  .reel-frame[data-shape='wide'] { grid-column: span 2; }
+  .reel-frame[data-shape='tall'] { width: auto; }
+}
+.reel-media { position: relative; display: block; overflow: hidden; border-radius: 1.25rem; aspect-ratio: var(--ar); background: rgb(255 250 240 / .06); }
+.reel-parallax { position: absolute; inset: 0; }
+.reel-parallax img, .reel-parallax video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel-parallax img { transition: scale 600ms var(--ease-out); }
+.reel-parallax video { opacity: 0; transition: opacity 300ms ease; }
+.reel-parallax video[data-playing] { opacity: 1; }
+.reel-caption { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .75rem; padding-top: .875rem; }
+.reel-num { grid-row: span 2; font-size: 1.25rem; line-height: 1.25rem; color: var(--raga-amber); }
+.reel-text { grid-column: 2; margin-top: .125rem; }
+.reel-place { transition: color 160ms ease; }
 @media (hover: hover) and (pointer: fine) {
-  .gallery-tile-caption { position: absolute; inset: auto 0 0 0; padding: 2.5rem 1rem 1rem; color: var(--fg-inv-1);
-    background: linear-gradient(to top, rgb(15 20 18 / .82), rgb(15 20 18 / 0)); opacity: 0; transition: opacity 200ms var(--ease-out); }
-  .gallery-tile:hover .gallery-tile-caption, .gallery-tile:focus-visible .gallery-tile-caption { opacity: 1; }
-  .gallery-tile-caption span { color: inherit; }
-  .gallery-tile-caption .gallery-tile-place { color: var(--raga-amber); }
+  .reel-frame button:hover .reel-parallax img { scale: 1.04; }
+  .reel-frame button:hover .reel-place { color: var(--raga-amber); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reel[data-mode='flow'] .reel-media { animation: reel-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
+    .reel[data-mode='flow'] .reel-parallax { inset: -7% 0; animation: reel-drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  }
+}
+@keyframes reel-rise { from { transform: translateY(40px) scale(.94); opacity: .3; } }
+@keyframes reel-drift { from { transform: translateY(-5%); } to { transform: translateY(5%); } }
+
+.reel[data-mode='reel'] .reel-stage { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); max-width: none;
+  padding: 0; display: flex; flex-direction: column; overflow: clip;
+  --edge: clamp(2.5rem, 5vw, 5rem); --gap: clamp(3.5rem, 6vw, 7rem); --avail: calc(100svh - var(--header-h) - 15rem); }
+.reel[data-mode='reel'] .reel-track { flex: 1; min-height: 0; width: max-content; flex-direction: row; align-items: stretch; gap: var(--gap);
+  padding: clamp(1.5rem, 5vh, 3.5rem) var(--edge) 0; will-change: transform; }
+.reel[data-mode='reel'] .reel-intro { width: clamp(24rem, 36vw, 34rem); align-self: center; will-change: transform, opacity; }
+.reel[data-mode='reel'] .reel-cue { display: flex; }
+.reel[data-mode='reel'] .reel-chips { display: none; }
+.reel[data-mode='reel'] .reel-chapter { flex-direction: row; gap: var(--gap); }
+.reel[data-mode='reel'] .reel-chapter-head { width: clamp(14rem, 18vw, 17rem); align-self: center; }
+.reel[data-mode='reel'] .reel-numeral { font-size: clamp(5rem, 3rem + 4vw, 8rem); margin-bottom: 1rem; }
+.reel[data-mode='reel'] .reel-frames { display: flex; flex-direction: row; gap: var(--gap); }
+/* Height-led sizing: tall frames fill the stage, wide ones take ~¾ of it and alternate top / bottom for rhythm. */
+.reel[data-mode='reel'] .reel-frame { --h: min(var(--avail) * .74, 52vw / var(--ar)); width: calc(var(--h) * var(--ar)); flex-shrink: 0; align-self: center; }
+.reel[data-mode='reel'] .reel-frame[data-shape='tall'] { --h: var(--avail); }
+.reel[data-mode='reel'] .reel-frame[data-shape='wide']:nth-child(odd) { align-self: flex-start; }
+.reel[data-mode='reel'] .reel-frame[data-shape='wide']:nth-child(even) { align-self: flex-end; }
+.reel[data-mode='reel'] .reel-parallax { inset: 0 -8%; will-change: transform; }
+.reel[data-mode='reel'] .reel-end { width: 20rem; align-self: center; }
+.reel[data-mode='reel'] .reel-hud { display: flex; align-items: center; gap: 1.5rem; padding: 1rem var(--edge) 1.25rem; }
+.reel-progress { position: relative; flex: 1; height: 1px; background: var(--line-inv); }
+.reel-progress > span { position: absolute; inset: 0; background: var(--raga-amber); transform-origin: left; transform: scaleX(0); }
+@media (hover: hover) and (pointer: fine) {
+  .reel[data-mode='reel'] .reel-cursor { position: fixed; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 5rem; height: 5rem;
+    margin: -2.5rem 0 0 -2.5rem; border-radius: 9999px; pointer-events: none; background: var(--raga-amber); color: var(--raga-ink);
+    font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    opacity: 0; scale: .5; transition: opacity 160ms ease, scale 220ms var(--ease-out); }
+  .reel[data-mode='reel'] .reel-cursor[data-show] { opacity: 1; scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel-parallax img { transition: none; scale: 1 !important; }
 }
 
 /* FAQ accordion (A-23): the panel eases open where ::details-content is supported */

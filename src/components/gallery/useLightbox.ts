@@ -4,7 +4,8 @@ import { flushSync } from 'react-dom';
 export const MORPH = 'media-active';
 export const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const canMorph = () => typeof document.startViewTransition === 'function' && !reduceMotion();
-export const thumbImage = (el: HTMLElement | undefined) => el?.querySelector('img') ?? undefined;
+/** The element the lightbox morphs from and back into: a `[data-morph]` frame if the thumbnail has one, else its <img>. */
+export const thumbImage = (el: HTMLElement | undefined) => el?.querySelector<HTMLElement>('[data-morph]') ?? el?.querySelector('img') ?? undefined;
 export const inViewport = (el: Element) => {
   const r = el.getBoundingClientRect();
   return r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
