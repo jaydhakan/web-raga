@@ -8,6 +8,10 @@
 #   scripts/media.sh hero-mobile <src> <name> [start] phone copy of a hero loop: 720p, muted, no poster
 #                                                     (720px tall; src can be the 1080p hero mp4; target <= 900 KB)
 #   scripts/media.sh upload                           upload public/media/ to storage.vectanix.com/raga
+#   scripts/media.sh photo <jpg>                      responsive WebP copies of a gallery photo, written next to it:
+#                                                     <name>-{480,800,1200,1600}.webp (never upscaled). These are
+#                                                     small, so they live in git under src/assets/; gallery.ts
+#                                                     picks them up automatically.
 #
 # Outputs public/media/videos/<name>.mp4 and <name>.jpg. Reference them in code with
 # mediaUrl('videos/<name>.mp4'). All metadata (incl. iPhone GPS location) is stripped.
@@ -28,6 +32,16 @@ poster() { # first frame for hero (seamless poster->video), mid frame for galler
 }
 
 case "${1:-}" in
+  photo)
+    src=$2 base="${2%.*}"
+    srcw=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$src")
+    for w in 480 800 1200 1600; do
+      [ "$w" -gt "$srcw" ] && w=$srcw
+      ffmpeg -v error -y -i "$src" -map_metadata -1 -vf "scale=$w:-2" -c:v libwebp -quality 78 "$base-$w.webp"
+    done
+    ls -la "$base"-*.webp
+    exit 0
+    ;;
   video)
     src=$2 name=$3
     # Short side 720px (1280x720 landscape / 720x1280 portrait), 30fps, AAC stereo.

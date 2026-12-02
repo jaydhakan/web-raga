@@ -1,8 +1,8 @@
 import { Instagram, Mail, MessageCircle, Phone } from 'lucide-react';
 import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import ragaLogoOnDark from '@/assets/images/logo/raga-logo-on-dark.png';
-import ragaLogo from '@/assets/images/logo/raga-logo-on-light.png';
+import ragaLogoOnDark from '@/assets/images/logo/raga-logo-on-dark.webp';
+import ragaLogo from '@/assets/images/logo/raga-logo-on-light.webp';
 import { navigationLinks } from '@/data/navigation';
 import { siteConfig } from '@/constants/site';
 import { Button } from '@/components/common/Button';
@@ -60,7 +60,7 @@ export function Navbar() {
     >
       <Container className="flex h-full items-center justify-between gap-6">
         <NavLink viewTransition to="/" className="focus-ring shrink-0 rounded-sm">
-          <img src={onDark ? ragaLogoOnDark : ragaLogo} alt={siteConfig.name} className="h-9 w-auto sm:h-11" />
+          <img src={onDark ? ragaLogoOnDark : ragaLogo} alt={siteConfig.name} className="h-9 w-auto sm:h-11" width="344" height="176" />
         </NavLink>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -124,7 +124,7 @@ export function Navbar() {
         <div className="max-h-[100svh] overflow-y-auto pb-[calc(24px+env(safe-area-inset-bottom))]">
           <Container className="flex h-[var(--header-h)] items-center justify-between gap-6">
             <NavLink viewTransition to="/" className="focus-ring shrink-0 rounded-sm" onClick={closeMenu}>
-              <img src={ragaLogo} alt={siteConfig.name} className="h-9 w-auto sm:h-11" />
+              <img src={ragaLogo} alt={siteConfig.name} className="h-9 w-auto sm:h-11" width="344" height="176" />
             </NavLink>
             <button
               className="focus-ring -mr-2.5 inline-flex size-11 items-center justify-center rounded-full"

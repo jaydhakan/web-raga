@@ -81,6 +81,8 @@ export function AboutPage() {
               <button type="button" {...lightbox.thumbProps(i)} className="focus-ring group block w-full overflow-hidden rounded-card bg-raga-sand">
                 <img
                   src={photo.src}
+                  srcSet={photo.srcSet}
+                  sizes="(min-width:1024px) 25vw, 50vw"
                   alt={photo.alt}
                   className={`image-zoom h-auto w-full object-cover ${i % 2 ? 'aspect-square' : 'aspect-[4/5]'}`}
                   width={photo.width}

@@ -1469,7 +1469,7 @@ useLayoutEffect(() => { const el = refs.current[index]; if (el) setRect({ x: el.
 ### Phase E — Performance & SEO
 
 #### 022 — Images: logo, responsive photos, Unsplash srcset, dimensions
-- **Status:** TODO · **Severity:** P2 · **Area:** performance
+- **Status:** DONE · Notes: Q1 fallback (**no dependencies**, Option B) and Q12 fallback (PNG logo resized). Logos: `raga-logo-on-{light,dark}.webp` at 344×176 (2× the 88 px max), 10.8 KB / 11.6 KB (were 173 / 182 KB PNG); width/height on every logo. Gallery: `scripts/media.sh photo <jpg>` writes `<name>-{480,800,1200,1600}.webp` next to the photo (never upscaled, quality 78); `gallery.ts` finds them with `import.meta.glob` and builds `srcSet`; tiles, strip, About mosaic and lightbox pass `sizes`. `src/utils/img.ts`: `unsplash`, `unsplashSrcSet`, `packageImage` (cards, detail hero 100vw + fetchPriority high, detail gallery, lightbox). Hero poster got width/height. **Measured** (dev server, 375 px @2×, image bytes after load, no scroll): Home 1393 → 434 KB, /packages 2469 → 543 KB, /gallery 2957 → 1078 KB, detail 973 → 235 KB; /gallery @1440 3018 → 750 KB. Home is still 34 KB over the 400 KB target: the largest item is the 1920 px hero poster (161 KB). A 720 px phone poster would fix it but needs a new media file uploaded, so it's left as an owner to-do. Lighthouse not run (no Lighthouse in the repo and no new deps); CLS measured in 015 at 0.0003. Original PNG logos kept in `src/assets` as sources (no longer bundled). Step 5 (real package photos) waits on Q2. · **Severity:** P2 · **Area:** performance
 - **Findings:** F-34 (where real photos exist), F-56, F-57, F-58 · **Depends on:** §11 Q1 (dependency decision) · **Scope:** script + ~8 files
 
 **Steps**
@@ -1657,7 +1657,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 019 | Contact visual pass | P2 | — | 002, 006, 008 | DONE |
 | 020 | Footer, FAB, 404 | P2 | F-28, F-40, F-41 | 006, 007, 022 | DONE |
 | 021 | Route transitions + card→detail morph | P3 | — | 012, 014 | DONE |
-| 022 | Images: logo, responsive, srcset, dims | P2 | F-34, F-56–F-58 | Q1 | TODO |
+| 022 | Images: logo, responsive, srcset, dims | P2 | F-34, F-56–F-58 | Q1 | DONE |
 | 023 | Video: smart loading/playback | P1 | F-25, F-55, F-60 | — | DONE |
 | 024 | SEO: domain, robots, sitemap, JSON-LD, OG | P1 | F-61–F-63 | Q3, Q8 | TODO |
 | 025 | Microcopy + typographic polish | P3 | F-30, F-43 | 011–020 | TODO |

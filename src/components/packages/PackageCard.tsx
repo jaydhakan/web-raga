@@ -7,6 +7,7 @@ import { Ticket, TicketPerf } from '@/components/ui/Ticket';
 import { formatINR } from '@/utils/format';
 import { getLowestPriceVariant, getNightsRange } from '@/utils/packageUtils';
 import { getPackageWhatsAppUrl } from '@/utils/whatsapp';
+import { packageImage } from '@/utils/img';
 
 // Load the detail page's code before the click, so the morph has a hero to land on (pages are lazy).
 const preloadDetail = () => void import('@/pages/PackageDetailPage');
@@ -32,8 +33,9 @@ export function PackageCard({ item, size = 'default', className = '' }: PackageC
     <Ticket as="article" className={`card-lift group flex h-full flex-col overflow-hidden ${className}`}>
       <div className={`relative aspect-[16/10] overflow-hidden bg-raga-sand ${isFeature ? 'lg:aspect-auto lg:min-h-72 lg:flex-1' : ''}`}>
         <img
-          src={item.heroImage}
+          {...packageImage(item.heroImage, isFeature ? '(min-width:1024px) 58vw, (min-width:768px) 50vw, 85vw' : '(min-width:1024px) 33vw, (min-width:768px) 50vw, 85vw')}
           alt=""
+          decoding="async"
           className="image-zoom h-full w-full object-cover"
           style={{ viewTransitionName: morphing ? 'trip-image' : undefined }}
           loading="lazy"

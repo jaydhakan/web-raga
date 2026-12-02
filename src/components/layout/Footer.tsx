@@ -1,7 +1,7 @@
 import { ArrowUp, Instagram, Mail, MapPin, MessageCircle, Phone, Star } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import ragaLogo from '@/assets/images/logo/raga-logo-on-dark.png';
+import ragaLogo from '@/assets/images/logo/raga-logo-on-dark.webp';
 import { Button } from '@/components/common/Button';
 import { Container } from '@/components/common/Container';
 import { siteConfig } from '@/constants/site';
@@ -55,6 +55,9 @@ export function Footer() {
           src={ragaLogo}
           alt=""
           aria-hidden="true"
+          width="344"
+          height="176"
+          loading="lazy"
           className="pointer-events-none absolute left-4 top-1/2 h-[80%] w-auto max-w-[30vw] -translate-y-1/2 object-contain object-left opacity-[0.08] sm:left-8 lg:left-10"
         />
         <Container className="relative flex flex-col gap-6 py-12 sm:flex-row sm:items-center sm:justify-end">
@@ -73,7 +76,7 @@ export function Footer() {
 
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
-          <img src={ragaLogo} alt={siteConfig.name} className="h-14 w-auto" width="112" height="56" loading="lazy" />
+          <img src={ragaLogo} alt={siteConfig.name} className="h-14 w-auto" width="344" height="176" loading="lazy" />
           <p className="mt-5 max-w-sm text-sm leading-7 text-fg-inv-3">{siteConfig.tagline}</p>
           <p className="mt-4 flex max-w-sm items-start gap-2 text-sm leading-6 text-fg-inv-3">
             <MapPin size={16} className="mt-0.5 shrink-0 text-raga-amber" aria-hidden="true" />

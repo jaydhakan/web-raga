@@ -42,7 +42,7 @@ export function HeroSection() {
     <section className="surface-dark relative isolate min-h-[100svh] overflow-clip bg-raga-forest">
       {/* The poster is a real image (paints first, LCP); the video fades in over it once it plays (A-06). */}
       <div className="absolute inset-0 -z-10" aria-hidden="true">
-        <img src={heroPoster} alt="" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
+        <img src={heroPoster} alt="" className="absolute inset-0 h-full w-full object-cover" width="1920" height="1080" fetchPriority="high" />
         <video
           ref={videoRef}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[600ms] ease-[ease] ${

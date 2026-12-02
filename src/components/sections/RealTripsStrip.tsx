@@ -34,7 +34,7 @@ export function RealTripsStrip() {
           <li key={photo.id} className="w-[280px] shrink-0 snap-start sm:w-[340px]">
             <button type="button" {...lightbox.thumbProps(i)} className="focus-ring card-lift group block w-full overflow-hidden rounded-card text-left">
               <span className="relative block aspect-[4/5] overflow-hidden bg-raga-sand">
-                <img src={photo.src} alt={photo.alt} className="image-zoom h-full w-full object-cover" loading="lazy" width="340" height="425" />
+                <img src={photo.src} srcSet={photo.srcSet} sizes="(min-width:640px) 340px, 280px" alt={photo.alt} className="image-zoom h-full w-full object-cover" loading="lazy" decoding="async" width="340" height="425" />
                 {photo.video ? (
                   <span className="absolute left-3 top-3 inline-flex h-7 items-center gap-1.5 rounded-full bg-raga-ivory/90 px-3 text-chip font-semibold uppercase text-fg-1">
                     <Play size={12} className="fill-current" aria-hidden="true" /> Video

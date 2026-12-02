@@ -74,6 +74,8 @@ const GalleryTile = forwardRef<HTMLButtonElement, TileProps>(function GalleryTil
       <span className="relative block overflow-hidden rounded-card bg-raga-sand">
         <img
           src={photo.src}
+          srcSet={photo.srcSet}
+          sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
           alt={photo.alt}
           width={photo.width}
           height={photo.height}

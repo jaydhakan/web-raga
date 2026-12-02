@@ -16,6 +16,7 @@ import { travelPackages } from '@/data/packages';
 import type { PackageVariant, TravelPackage } from '@/types/package';
 import { formatINR } from '@/utils/format';
 import { getFeaturedPackages, getLowestPriceVariant, getNightsRange, getPackageBySlug, getStartingVariant } from '@/utils/packageUtils';
+import { packageImage } from '@/utils/img';
 
 const toParam = (name: string) => name.toLowerCase();
 
@@ -46,7 +47,7 @@ export function PackageDetailPage() {
 
   // The hero already shows the cover photo, so the gallery skips it (F-34).
   const gallery = item.gallery.filter((src) => src !== item.heroImage).slice(0, 3);
-  const galleryItems = gallery.map((src, i) => ({ id: src, src, alt: `${item.destination}, photo ${i + 1}` }));
+  const galleryItems = gallery.map((src, i) => ({ id: src, ...packageImage(src, '100vw', 1440), alt: `${item.destination}, photo ${i + 1}` }));
   const lowest = getLowestPriceVariant(item);
   const lowestPrice = lowest.discountedPrice ?? lowest.actualPrice;
   const facts = [
@@ -68,7 +69,7 @@ export function PackageDetailPage() {
       <section className="surface-dark relative isolate flex min-h-[60svh] items-end overflow-clip bg-raga-forest">
         {/* The image and its scrim morph together from the card (A-15); the text gets its own layer so it stays above */}
         <div className="absolute inset-0 -z-10" style={{ viewTransitionName: 'trip-image' }}>
-          <img src={item.heroImage} alt="" className="h-full w-full object-cover" width="2200" height="1467" fetchPriority="high" />
+          <img {...packageImage(item.heroImage, '100vw', 1440)} alt="" className="h-full w-full object-cover" width="2200" height="1467" fetchPriority="high" />
           <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(15_42_36/.1)_0%,rgb(15_42_36/.68)_35%,rgb(15_42_36/.88)_60%,rgb(15_42_36/.92)_100%)]" />
         </div>
         <div className="w-full" style={{ viewTransitionName: 'trip-hero-text' }}>
@@ -135,8 +136,9 @@ export function PackageDetailPage() {
                     className={`focus-ring group overflow-hidden rounded-card bg-raga-sand ${i === 0 && gallery.length > 2 ? 'sm:row-span-2' : ''}`}
                   >
                     <img
-                      src={src}
+                      {...packageImage(src, '(min-width:1024px) 400px, (min-width:640px) 50vw, 100vw', 800)}
                       alt={`${item.destination}, photo ${i + 1}`}
+                      decoding="async"
                       className="image-zoom h-full min-h-56 w-full object-cover"
                       loading="lazy"
                       width="900"

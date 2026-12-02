@@ -6,6 +6,7 @@ import { canMorph, inViewport, MORPH, reduceMotion, thumbImage, type useLightbox
 export type LightboxItem = {
   id: string;
   src: string;
+  srcSet?: string;
   video?: string;
   alt: string;
   width?: number;
@@ -261,6 +262,8 @@ export function Lightbox({ items, label, index, setIndex, thumbs }: LightboxProp
                     mediaRef.current = el;
                   }}
                   src={item.src}
+                  srcSet={item.srcSet}
+                  sizes="(min-width:1024px) 1100px, 100vw"
                   alt={item.alt}
                   width={item.width}
                   height={item.height}

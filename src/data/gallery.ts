@@ -1,12 +1,18 @@
-import cavenaghBridge from '@/assets/images/gallery/singapore-cavenagh-bridge-group.jpg';
-import cruiseDeck from '@/assets/images/gallery/singapore-cruise-deck-group.jpg';
-import marinaBayWaterfront from '@/assets/images/gallery/singapore-marina-bay-waterfront-group.jpg';
-import gardensByTheBay from '@/assets/images/gallery/singapore-gardens-by-the-bay.jpg';
-import merlionPark from '@/assets/images/gallery/singapore-merlion-park.jpg';
-import universalStudiosFamily from '@/assets/images/gallery/singapore-universal-studios-family.jpg';
-import universalStudiosGlobe from '@/assets/images/gallery/singapore-universal-studios-globe.jpg';
-import waterfrontWave from '@/assets/images/gallery/singapore-waterfront-wave.jpg';
 import { mediaUrl } from '@/utils/media';
+
+// Each photo is <name>.jpg plus responsive WebP copies <name>-<width>.webp made by `scripts/media.sh photo`.
+const files = import.meta.glob<string>('/src/assets/images/gallery/*.{jpg,webp}', { eager: true, query: '?url', import: 'default' });
+
+const photo = (name: string) => {
+  const src = files[`/src/assets/images/gallery/${name}.jpg`];
+  const widths = Object.entries(files)
+    .flatMap(([path, url]) => {
+      const m = path.match(/\/([^/]+)-(\d+)\.webp$/);
+      return m && m[1] === name ? [[Number(m[2]), url] as const] : [];
+    })
+    .sort((a, b) => a[0] - b[0]);
+  return { src, srcSet: widths.map(([w, url]) => `${url} ${w}w`).join(', ') || undefined };
+};
 
 const video = (name: string) => ({ src: mediaUrl(`videos/${name}.jpg`), video: mediaUrl(`videos/${name}.mp4`) });
 
@@ -14,6 +20,8 @@ export type GalleryPhoto = {
   id: string;
   /** Photo, or the poster frame when `video` is set. */
   src: string;
+  /** Responsive WebP copies of `src` (photos only). */
+  srcSet?: string;
   /** Clip on the media host (made with scripts/media.sh). */
   video?: string;
   /** Intrinsic size of `src`, so tiles reserve space before the image loads (no layout shift). */
@@ -64,7 +72,7 @@ export const galleryPhotos: GalleryPhoto[] = [
   },
   {
     id: 'gallery-08',
-    src: marinaBayWaterfront,
+    ...photo('singapore-marina-bay-waterfront-group'),
     width: 1200,
     height: 1600,
     alt: 'RAGA International group photo on the Marina Bay waterfront with Marina Bay Sands and the ArtScience Museum behind',
@@ -84,7 +92,7 @@ export const galleryPhotos: GalleryPhoto[] = [
   },
   {
     id: 'gallery-01',
-    src: cavenaghBridge,
+    ...photo('singapore-cavenagh-bridge-group'),
     width: 1920,
     height: 1440,
     alt: 'Travel group celebrating on the historic Anderson Bridge in Singapore',
@@ -94,7 +102,7 @@ export const galleryPhotos: GalleryPhoto[] = [
   },
   {
     id: 'gallery-02',
-    src: universalStudiosFamily,
+    ...photo('singapore-universal-studios-family'),
     width: 1280,
     height: 960,
     alt: 'Family posing together at the Universal Studios Singapore entrance globe',
@@ -104,7 +112,7 @@ export const galleryPhotos: GalleryPhoto[] = [
   },
   {
     id: 'gallery-03',
-    src: gardensByTheBay,
+    ...photo('singapore-gardens-by-the-bay'),
     width: 1280,
     height: 960,
     alt: 'Group photo inside the Cloud Forest at Gardens by the Bay, Singapore',
@@ -114,7 +122,7 @@ export const galleryPhotos: GalleryPhoto[] = [
   },
   {
     id: 'gallery-04',
-    src: cruiseDeck,
+    ...photo('singapore-cruise-deck-group'),
     width: 1280,
     height: 960,
     alt: 'Large group photo on the deck of a cruise ship departing Singapore',
@@ -124,7 +132,7 @@ export const galleryPhotos: GalleryPhoto[] = [
   },
   {
     id: 'gallery-05',
-    src: merlionPark,
+    ...photo('singapore-merlion-park'),
     width: 1440,
     height: 1920,
     alt: 'Traveller sharing a playful moment with the Merlion statue at Merlion Park',
@@ -134,7 +142,7 @@ export const galleryPhotos: GalleryPhoto[] = [
   },
   {
     id: 'gallery-06',
-    src: universalStudiosGlobe,
+    ...photo('singapore-universal-studios-globe'),
     width: 1280,
     height: 720,
     alt: 'Travel group cheering under the rotating globe at Universal Studios Singapore',
@@ -144,7 +152,7 @@ export const galleryPhotos: GalleryPhoto[] = [
   },
   {
     id: 'gallery-07',
-    src: waterfrontWave,
+    ...photo('singapore-waterfront-wave'),
     width: 720,
     height: 1280,
     alt: 'Traveller waving at the camera on a Singapore waterfront observation deck',
