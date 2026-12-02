@@ -83,7 +83,7 @@ export function Footer() {
         <Column title="Trips">
           {travelPackages.map((item) => (
             <li key={item.slug}>
-              <Link className={linkClass} to={`/packages/${item.slug}`}>
+              <Link viewTransition className={linkClass} to={`/packages/${item.slug}`}>
                 {item.title}
               </Link>
             </li>
@@ -92,7 +92,7 @@ export function Footer() {
         <Column title="Company">
           {company.map((link) => (
             <li key={link.href}>
-              <Link className={linkClass} to={link.href}>
+              <Link viewTransition className={linkClass} to={link.href}>
                 {link.label}
               </Link>
             </li>

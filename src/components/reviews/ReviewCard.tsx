@@ -69,7 +69,7 @@ export function ReviewCard({ item, compact = false, className = '' }: ReviewCard
       {item.translatedFrom ? <p className="mt-2 text-sm italic text-fg-3">Translated from {item.translatedFrom} by Google</p> : null}
 
       {compact && clamped ? (
-        <Link to={`/reviews#${item.id}`} className="focus-ring mt-3 inline-flex min-h-11 items-center self-start rounded-sm text-sm font-semibold text-raga-pine underline-offset-4 hover:underline">
+        <Link viewTransition to={`/reviews#${item.id}`} className="focus-ring mt-3 inline-flex min-h-11 items-center self-start rounded-sm text-sm font-semibold text-raga-pine underline-offset-4 hover:underline">
           Read more<span className="sr-only">: {item.name}&rsquo;s review</span>
         </Link>
       ) : null}

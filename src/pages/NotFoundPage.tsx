@@ -29,7 +29,7 @@ export function NotFoundPage() {
       <ul className="mx-auto mt-6 grid max-w-xl gap-x-6 sm:grid-cols-2">
         {travelPackages.map((item) => (
           <li key={item.slug}>
-            <Link
+            <Link viewTransition
               to={`/packages/${item.slug}`}
               className="focus-ring flex min-h-11 items-center justify-center rounded-sm font-semibold text-raga-pine underline-offset-4 hover:underline"
             >

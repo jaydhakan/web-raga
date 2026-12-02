@@ -66,32 +66,37 @@ export function PackageDetailPage() {
       />
 
       <section className="surface-dark relative isolate flex min-h-[60svh] items-end overflow-clip bg-raga-forest">
-        <img src={item.heroImage} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" width="2200" height="1467" fetchPriority="high" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(15_42_36/.1)_0%,rgb(15_42_36/.68)_35%,rgb(15_42_36/.88)_60%,rgb(15_42_36/.92)_100%)]" />
-        <Container className="pb-10 pt-24">
-          <nav aria-label="Breadcrumb" className="text-sm text-fg-inv-1">
-            <ol className="flex items-center gap-1">
-              <li>
-                <Link to="/packages" className="focus-ring inline-flex min-h-11 items-center rounded-sm underline-offset-4 hover:underline">
-                  Trips
-                </Link>
-              </li>
-              <li aria-hidden="true">
-                <ChevronRight size={14} />
-              </li>
-              <li aria-current="page">{item.country}</li>
-            </ol>
-          </nav>
-          <h1 className="mt-2 font-display text-display-l font-semibold text-fg-inv-1">{item.title}</h1>
-          <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
-            {facts.map(([label, value]) => (
-              <div key={label}>
-                <dt className="text-chip font-semibold uppercase text-fg-inv-2">{label}</dt>
-                <dd className="mt-1 text-base font-semibold tabular-nums text-fg-inv-1">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </Container>
+        {/* The image and its scrim morph together from the card (A-15); the text gets its own layer so it stays above */}
+        <div className="absolute inset-0 -z-10" style={{ viewTransitionName: 'trip-image' }}>
+          <img src={item.heroImage} alt="" className="h-full w-full object-cover" width="2200" height="1467" fetchPriority="high" />
+          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(15_42_36/.1)_0%,rgb(15_42_36/.68)_35%,rgb(15_42_36/.88)_60%,rgb(15_42_36/.92)_100%)]" />
+        </div>
+        <div className="w-full" style={{ viewTransitionName: 'trip-hero-text' }}>
+          <Container className="pb-10 pt-24">
+            <nav aria-label="Breadcrumb" className="text-sm text-fg-inv-1">
+              <ol className="flex items-center gap-1">
+                <li>
+                  <Link viewTransition to="/packages" className="focus-ring inline-flex min-h-11 items-center rounded-sm underline-offset-4 hover:underline">
+                    Trips
+                  </Link>
+                </li>
+                <li aria-hidden="true">
+                  <ChevronRight size={14} />
+                </li>
+                <li aria-current="page">{item.country}</li>
+              </ol>
+            </nav>
+            <h1 className="mt-2 font-display text-display-l font-semibold text-fg-inv-1">{item.title}</h1>
+            <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
+              {facts.map(([label, value]) => (
+                <div key={label}>
+                  <dt className="text-chip font-semibold uppercase text-fg-inv-2">{label}</dt>
+                  <dd className="mt-1 text-base font-semibold tabular-nums text-fg-inv-1">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Container>
+        </div>
       </section>
 
       <Container className="grid gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16 lg:py-16">

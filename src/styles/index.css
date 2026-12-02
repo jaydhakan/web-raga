@@ -333,6 +333,18 @@ body:has(dialog[open]) .fab { opacity: 0; pointer-events: none; }
 @keyframes vt-in { from { opacity: 0; transform: scale(.96); } }
 @keyframes vt-out { to { opacity: 0; } }
 
+/* Route transitions (A-14) and the card → detail image morph (A-15) */
+::view-transition-old(root) { animation: vt-fade-out 120ms ease both; }
+::view-transition-new(root) { animation: vt-fade-in 180ms ease both; }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+::view-transition-group(trip-image) { animation-duration: 380ms; animation-timing-function: var(--ease-in-out); }
+::view-transition-image-pair(trip-image) { isolation: isolate; }
+::view-transition-old(trip-image), ::view-transition-new(trip-image) { height: 100%; object-fit: cover; animation-duration: 380ms; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
 /* Variant segmented control (A-18) and price swap (A-19) */
 .variant-pill { position: absolute; inset-block: 4px; left: 4px; border-radius: 9999px; background: var(--raga-pine);
   transition: transform 260ms var(--ease-in-out), width 260ms var(--ease-in-out); }

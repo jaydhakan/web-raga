@@ -68,7 +68,7 @@ export function Button(props: AsButton | AsLink) {
         </a>
       );
     }
-    return <Link className={classes} to={href} {...anchorRest}>{content}</Link>;
+    return <Link viewTransition className={classes} to={href} {...anchorRest}>{content}</Link>;
   }
 
   const { variant: _v, size: _s, leadingIcon: _l, trailingIcon: _t, fullWidth: _f, className: _c, children: _ch, ...buttonRest } = props as AsButton;

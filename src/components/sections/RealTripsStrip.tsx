@@ -46,7 +46,7 @@ export function RealTripsStrip() {
           </li>
         ))}
       </ul>
-      <Link to="/gallery" className="focus-ring mt-6 inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-raga-pine underline-offset-4 hover:underline">
+      <Link viewTransition to="/gallery" className="focus-ring mt-6 inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-raga-pine underline-offset-4 hover:underline">
         See the full gallery
       </Link>
       <Lightbox items={items} label="Moments from real RAGA trips" {...lightbox} />

@@ -62,7 +62,7 @@ export function RouteMap() {
             <div key={stop.slug} className="route-pin absolute -translate-x-1/2 -translate-y-1/2" style={{ ...at(stop.x, stop.y), '--i': i } as CSSProperties}>
               {/* Phones: a dot only; the list below the map holds the links */}
               <span aria-hidden="true" className="block size-2.5 rounded-full bg-raga-gold ring-4 ring-raga-ivory md:hidden" />
-              <Link
+              <Link viewTransition
                 to={`/packages/${stop.slug}`}
                 className="focus-ring group hidden size-11 items-center justify-center rounded-full md:flex"
                 aria-label={`${stop.label}${stop.price ? `, from ${stop.price}` : ''}`}
@@ -85,7 +85,7 @@ export function RouteMap() {
       <ul className="mt-6 grid grid-cols-2 gap-x-4 md:hidden">
         {stops.map((stop) => (
           <li key={stop.slug}>
-            <Link
+            <Link viewTransition
               to={`/packages/${stop.slug}`}
               aria-label={`${stop.label}${stop.price ? `, from ${stop.price}` : ''}`}
               className="focus-ring flex min-h-14 flex-col justify-center rounded-sm border-b border-line py-2"

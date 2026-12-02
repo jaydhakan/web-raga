@@ -1445,7 +1445,7 @@ useLayoutEffect(() => { const el = refs.current[index]; if (el) setRect({ x: el.
 ---
 
 #### 021 — Route transitions + card→detail morph (View Transitions)
-- **Status:** TODO · **Severity:** P3 · **Area:** motion
+- **Status:** DONE · Notes: `viewTransition` on every internal Link/NavLink (and Button's internal Link). PackageCard names its image `trip-image` only while `useViewTransitionState('/packages/:slug')` is true; the detail hero names a wrapper holding image + scrim (so the scrim morphs with it) and the hero text gets its own `trip-hero-text` layer so it stays above the moving image. CSS per step 3 plus `object-fit: cover` on the trip-image snapshots (16:10 card → wide hero). **Deviation:** pages are `React.lazy`, so a first visit would snapshot the Suspense spacer instead of the hero; PackageCard preloads the detail chunk on pointerenter/focus. Verified (Chromium): /packages → detail runs a transition with a trip-image old+new pair; Back pairs it again; nav links cross-fade root; 8 rapid nav clicks leave no view-transition pseudo-elements; no console errors; under RM no view-transition animations run. Feel at real speed needs a human eye (slowed-down captures are unreliable for VT). · **Severity:** P3 · **Area:** motion
 - **Findings:** (A-14, A-15) · **Depends on:** 012, 014 · **Scope:** ~6 files, ~80 lines
 
 **Steps**
@@ -1656,7 +1656,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 018 | FAQ accordion | P2 | F-18, F-50 | 006 | DONE |
 | 019 | Contact visual pass | P2 | — | 002, 006, 008 | DONE |
 | 020 | Footer, FAB, 404 | P2 | F-28, F-40, F-41 | 006, 007, 022 | DONE |
-| 021 | Route transitions + card→detail morph | P3 | — | 012, 014 | TODO |
+| 021 | Route transitions + card→detail morph | P3 | — | 012, 014 | DONE |
 | 022 | Images: logo, responsive, srcset, dims | P2 | F-34, F-56–F-58 | Q1 | TODO |
 | 023 | Video: smart loading/playback | P1 | F-25, F-55, F-60 | — | DONE |
 | 024 | SEO: domain, robots, sitemap, JSON-LD, OG | P1 | F-61–F-63 | Q3, Q8 | TODO |

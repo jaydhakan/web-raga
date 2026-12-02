@@ -59,13 +59,13 @@ export function Navbar() {
       }`}
     >
       <Container className="flex h-full items-center justify-between gap-6">
-        <NavLink to="/" className="focus-ring shrink-0 rounded-sm">
+        <NavLink viewTransition to="/" className="focus-ring shrink-0 rounded-sm">
           <img src={onDark ? ragaLogoOnDark : ragaLogo} alt={siteConfig.name} className="h-9 w-auto sm:h-11" />
         </NavLink>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {desktopLinks.map((link) => (
-            <NavLink
+            <NavLink viewTransition
               key={link.href}
               to={link.href}
               className={({ isActive }) =>
@@ -123,7 +123,7 @@ export function Navbar() {
       >
         <div className="max-h-[100svh] overflow-y-auto pb-[calc(24px+env(safe-area-inset-bottom))]">
           <Container className="flex h-[var(--header-h)] items-center justify-between gap-6">
-            <NavLink to="/" className="focus-ring shrink-0 rounded-sm" onClick={closeMenu}>
+            <NavLink viewTransition to="/" className="focus-ring shrink-0 rounded-sm" onClick={closeMenu}>
               <img src={ragaLogo} alt={siteConfig.name} className="h-9 w-auto sm:h-11" />
             </NavLink>
             <button
@@ -141,7 +141,7 @@ export function Navbar() {
               <ul className="divide-y divide-line border-y border-line">
                 {navigationLinks.map((link, index) => (
                   <li key={link.href} data-stagger style={stagger(index)}>
-                    <NavLink
+                    <NavLink viewTransition
                       to={link.href}
                       onClick={closeMenu}
                       className={({ isActive }) =>
