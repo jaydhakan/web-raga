@@ -1,7 +1,7 @@
 import { Seo } from '@/components/common/Seo';
 import { ContactCtaSection } from '@/components/sections/ContactCtaSection';
 import { FaqSection } from '@/components/sections/FaqSection';
-import { FeaturedPackages } from '@/components/sections/FeaturedPackages';
+import { FeaturedTrips } from '@/components/sections/FeaturedTrips';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { ProofBar } from '@/components/sections/ProofBar';
 import {
@@ -21,7 +21,7 @@ export function HomePage() {
       <HeroSection />
       <ProofBar />
       <TrustSection />
-      <FeaturedPackages />
+      <FeaturedTrips />
       <WhyChooseSection />
       <PopularDestinationsSection />
       <CustomTripsCtaSection />

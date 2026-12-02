@@ -46,3 +46,14 @@ export const getTravelKinds = (item: TravelPackage) => {
 
   return kinds;
 };
+
+/** "5 nights / 6 days" across variants → "5–6 nights" (or "4 nights" when they all match). */
+export const getNightsRange = (item: TravelPackage) => {
+  const nights = item.variants
+    .map((variant) => Number.parseInt(variant.duration, 10))
+    .filter((n) => !Number.isNaN(n));
+  if (!nights.length) return getDurationRange(item);
+  const min = Math.min(...nights);
+  const max = Math.max(...nights);
+  return min === max ? `${min} night${min === 1 ? '' : 's'}` : `${min}–${max} nights`;
+};

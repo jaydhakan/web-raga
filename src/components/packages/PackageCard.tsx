@@ -1,115 +1,89 @@
-import { ArrowRight, MessageCircle, MapPin, Sparkles } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { TravelPackage } from '@/types/package';
 import { Button } from '@/components/common/Button';
-import {
-  getBestSellingVariant,
-  getDurationRange,
-  getLowestPriceVariant,
-} from '@/utils/packageUtils';
+import { Chip } from '@/components/ui/Chip';
+import { Ticket, TicketPerf } from '@/components/ui/Ticket';
+import { formatINR } from '@/utils/format';
+import { getLowestPriceVariant, getNightsRange } from '@/utils/packageUtils';
 import { getPackageWhatsAppUrl } from '@/utils/whatsapp';
 
 type PackageCardProps = {
   item: TravelPackage;
+  /** `feature`: the large first card in the home bento (bigger title, adds the summary). */
+  size?: 'default' | 'feature';
+  className?: string;
 };
 
-export function PackageCard({ item }: PackageCardProps) {
-  const lowestVariant = getLowestPriceVariant(item);
-  const bestSellingVariant = getBestSellingVariant(item);
-  const durationRange = getDurationRange(item);
-  const whatsappUrl = getPackageWhatsAppUrl(item);
+/** Ticket card (§6.5): image, perforation, country, title, meta, price, two actions. */
+export function PackageCard({ item, size = 'default', className = '' }: PackageCardProps) {
+  const lowest = getLowestPriceVariant(item);
+  const price = lowest.discountedPrice ?? lowest.actualPrice;
+  const wasPrice = lowest.discountedPrice && lowest.actualPrice ? lowest.actualPrice : undefined;
+  const isFeature = size === 'feature';
 
   return (
-    // `relative` establishes the stacking context for the stretched link overlay
-    <article className="card-lift rounded-card border border-line bg-raga-ivory group relative flex h-full cursor-pointer flex-col overflow-hidden">
-      <div className="relative aspect-[4/3] overflow-hidden bg-raga-sand">
+    // The title link stretches over the whole card; the two actions sit above it with z-10.
+    <Ticket as="article" className={`card-lift group flex h-full flex-col overflow-hidden ${className}`}>
+      <div className={`relative aspect-[16/10] overflow-hidden bg-raga-sand ${isFeature ? 'lg:aspect-auto lg:min-h-72 lg:flex-1' : ''}`}>
         <img
           src={item.heroImage}
-          alt={`${item.title} package card image for ${item.destination}`}
+          alt=""
           className="image-zoom h-full w-full object-cover"
           loading="lazy"
           width="900"
-          height="675"
+          height="563"
         />
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-raga-ink/[0.72] to-transparent" />
-        <div className="text-chip absolute left-4 top-4 rounded-full bg-raga-ivory/[0.94] px-3 py-1.5 font-semibold uppercase text-raga-pine shadow-card">
+        <Chip variant="onImage" className="absolute left-4 top-4">
           {item.packageType}
-        </div>
-        <div className="absolute bottom-4 left-4 inline-flex max-w-[calc(100%-2rem)] items-center gap-2 rounded-full bg-raga-gold px-3 py-1.5 text-xs font-semibold text-raga-ink shadow-card">
-          <Sparkles size={13} aria-hidden="true" />
-          Popular choice: {bestSellingVariant.variantName}
-        </div>
+        </Chip>
       </div>
-      <div className="flex flex-1 flex-col p-6">
-        <div className="text-eyebrow mb-4 flex items-center gap-2 font-semibold uppercase text-raga-rust">
-          <MapPin size={14} aria-hidden="true" />
-          {item.destination}, {item.country}
-        </div>
-        {/*
-          Stretched-link pattern: the ::after pseudo-element on this <Link> expands to cover
-          the entire card (position: absolute; inset: 0). All interactive elements below use
-          `relative z-10` to sit above it — no stopPropagation needed.
-        */}
-        <h3 className="font-display text-display-s font-semibold">
+      <TicketPerf />
+      <div className={`flex flex-col p-5 sm:p-6 ${isFeature ? 'flex-1 lg:flex-none' : 'flex-1'}`}>
+        <p className="truncate text-eyebrow font-semibold uppercase text-fg-rust">{item.country}</p>
+        <h3 className={`mt-2 font-display text-display-s font-semibold ${isFeature ? 'lg:text-display-m' : ''}`}>
           <Link
             to={`/packages/${item.slug}`}
             className="focus-ring rounded-sm after:absolute after:inset-0 after:z-0 after:content-['']"
-            aria-label={`View ${item.title} package details`}
           >
             {item.title}
           </Link>
         </h3>
-        <p className="mt-4 text-sm leading-7 text-fg-2">{item.shortDescription}</p>
+        <p className="mt-2 text-sm tabular-nums text-fg-3">
+          {getNightsRange(item)} · {item.variants.length} comfort levels
+        </p>
+        {isFeature ? <p className="mt-4 hidden max-w-prose text-base text-fg-2 lg:block">{item.shortDescription}</p> : null}
 
-        <ul className="mt-5 grid gap-2 text-sm font-semibold leading-6 text-fg-2">
-          {item.highlights.slice(0, 3).map((highlight) => (
-            <li key={highlight} className="flex gap-2">
-              <span className="mt-2 size-1.5 shrink-0 rounded-full bg-raga-gold" />
-              {highlight}
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-auto pt-6">
-          <div className="rounded-brand border border-line bg-white/[0.72] p-4 shadow-sm">
-            <p className="text-eyebrow font-bold uppercase text-fg-3">
-              Duration
-            </p>
-            <p className="mt-1 text-sm font-bold text-raga-ink">{durationRange}</p>
-            <p className="text-eyebrow mt-4 font-bold uppercase text-fg-3">
-              Starting from
-            </p>
-            <p className="mt-1 text-xl font-bold text-raga-pine">{lowestVariant.priceLabel}</p>
-            <p className="mt-2 text-xs font-bold text-fg-3">
-              Transparent inclusions. Variant-wise pricing.
-            </p>
+        <div className="mt-auto flex items-end justify-between gap-3 pt-6">
+          <div>
+            <p className="text-chip font-semibold uppercase text-fg-3">From</p>
+            <p className="text-chip font-semibold uppercase text-fg-3">per person</p>
+          </div>
+          <div className="text-right tabular-nums">
+            {price ? <p className="text-2xl font-bold text-fg-1">{formatINR(price)}</p> : <p className="text-base font-semibold">{lowest.priceLabel}</p>}
+            {wasPrice ? (
+              <s className="text-sm text-fg-3">
+                <span className="sr-only">was </span>
+                {formatINR(wasPrice)}
+              </s>
+            ) : null}
           </div>
         </div>
-
-        {/* relative z-10 lifts both buttons above the stretched-link overlay */}
-        {/* Stacked until plan 012's ticket card: two nowrap labels don't fit side by side */}
-        <div className="relative z-10 mt-5 grid gap-3">
-          <Button href={whatsappUrl} external externalLabel="(opens WhatsApp)" fullWidth leadingIcon={<MessageCircle size={18} />}>
-            Get price on WhatsApp
-          </Button>
-          <Button href={`/packages/${item.slug}`} variant="secondary" fullWidth trailingIcon={<ArrowRight size={18} />}>
-            View trip
-          </Button>
-        </div>
-        <p className="relative z-10 mt-3 text-center text-xs font-bold text-fg-3">
-          Free WhatsApp consultation. No hidden charges in final quote.
-        </p>
-        <div className="relative z-10 mt-4 flex shrink-0 flex-wrap items-center gap-2 border-t border-line pt-4">
-          {item.variants.map((variant) => (
-            <span
-              key={variant.variantName}
-              className="text-chip rounded-full border border-line px-3 py-1 font-bold uppercase text-fg-3"
-            >
-              {variant.variantName}
-            </span>
-          ))}
-        </div>
       </div>
-    </article>
+      <div className="relative z-10 flex items-center gap-3 border-t border-line px-5 py-4 sm:px-6">
+        <Button href={`/packages/${item.slug}`} variant="secondary" size="sm" trailingIcon={<ArrowRight size={16} />} className="flex-1">
+          View trip
+        </Button>
+        <a
+          href={getPackageWhatsAppUrl(item)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Get price for ${item.title} on WhatsApp (opens WhatsApp)`}
+          className="focus-ring inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-raga-pine text-raga-ivory transition-[background-color,transform] duration-fast ease-out hover:bg-raga-forest active:scale-[0.97]"
+        >
+          <MessageCircle size={18} aria-hidden="true" />
+        </a>
+      </div>
+    </Ticket>
   );
 }

@@ -1149,7 +1149,7 @@ export function Reveal({ as: Tag = 'div', children, className = '', stagger = fa
 ### Phase D — Revamp by surface
 
 #### 010 — Cinematic hero + boarding-pass quick enquiry
-- **Status:** DONE, ✋ awaiting owner sign-off (session 3) · Notes: **overlay stops changed from §6.2 for contrast.** Measured against the brightest 10% of five video frames, the plan's overlay left the lede at 1.84:1 (375) and 3.56:1 (1440). Now: mobile `.35 0% / .2 25% / .65 50% / .85 100%`, desktop `.88 0% / .65 45% / .1 100%`, lede `fg-inv-1` → lede ≥6.04:1, h1 ≥7.61:1. Headline is plan 025's proposal (`TODO(owner)` Q9); widget footnote uses the Q6 fallback. Hero eyebrow dropped (§6.2's content list has none). Widget uses Select for travellers (1–19, 20+; 0–10) and the builder's `from/adults/children`. Phone sheet has its own title row and a light context (`--focus` pine, ivory notches). `:where(.surface-dark) .ticket` so utilities can override `--notch-bg`. `Ticket` now passes props through. `useHeaderState` starts transparent on a fresh home load (no solid→clear fade). Proof bar: `guestCount`/`foundedYear` added to `founder.ts` (numeric forms of existing claims). Verified: 375×667 h1 = 2 lines, CTAs end at 483/551/619 px; RM runs no hero animations; sheet focus/Esc/backdrop/scroll-lock; both briefs decode correctly · **Severity:** P2 · **Area:** visual / motion / conversion
+- **Status:** DONE, ✋ signed off by owner 2026-12-02 (session 3) · Notes: **overlay stops changed from §6.2 for contrast.** Measured against the brightest 10% of five video frames, the plan's overlay left the lede at 1.84:1 (375) and 3.56:1 (1440). Now: mobile `.35 0% / .2 25% / .65 50% / .85 100%`, desktop `.88 0% / .65 45% / .1 100%`, lede `fg-inv-1` → lede ≥6.04:1, h1 ≥7.61:1. Headline is plan 025's proposal (`TODO(owner)` Q9); widget footnote uses the Q6 fallback. Hero eyebrow dropped (§6.2's content list has none). Widget uses Select for travellers (1–19, 20+; 0–10) and the builder's `from/adults/children`. Phone sheet has its own title row and a light context (`--focus` pine, ivory notches). `:where(.surface-dark) .ticket` so utilities can override `--notch-bg`. `Ticket` now passes props through. `useHeaderState` starts transparent on a fresh home load (no solid→clear fade). Proof bar: `guestCount`/`foundedYear` added to `founder.ts` (numeric forms of existing claims). Verified: 375×667 h1 = 2 lines, CTAs end at 483/551/619 px; RM runs no hero animations; sheet focus/Esc/backdrop/scroll-lock; both briefs decode correctly · **Severity:** P2 · **Area:** visual / motion / conversion
 - **Findings:** F-35 (+ A-05–A-08), part of F-55 · **Depends on:** 001, 002 (form primitives), 006, 007, 008 · **Scope:** 3–4 files, ~300 lines
 - **Checkpoint:** after this plan, take 375 and 1440 screenshots and **get owner sign-off on the direction** before 011–020.
 
@@ -1242,7 +1242,7 @@ const arc = (x2: number, y2: number) => {
 ---
 
 #### 012 — Ticket package card + Featured bento
-- **Status:** TODO · **Severity:** P1 · **Area:** visual / slop
+- **Status:** DONE (session 3) · Notes: images are 16:10 on every card (spec allows it; 4:3 made a /packages card 576 px at 1440, now 529). The feature card's image grows to fill its two-row slot on desktop; on phones it looks like the others (summary and larger title from `lg` only). WhatsApp icon button is 44×44 (not 40) for the touch-target floor. `viewTransition` and the image's `view-transition-name` are left to 021. Heading uses plan 025's "Trips our travellers book most" (Q9 approved). Verified: no wrapped buttons at 375/768/1024/1440; bento has no gaps (feature = two rows + gap); rail counter updates; Tab = title → View trip → WhatsApp · **Severity:** P1 · **Area:** visual / slop
 - **Findings:** F-06, F-32, F-33, F-43 (+ A-33) · **Depends on:** 006, 007, 008 · **Scope:** 3 files, ~200 lines
 
 **Steps**
@@ -1624,7 +1624,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | Q6 | Any **response-time** promise for WhatsApp (e.g. "replies within 2 hours, 9am–9pm")? | Only if it's true and kept | 010 |
 | Q7 | About-page **milestones** (founding year 2012? first international group? cruise partnerships?) | Supply 4–6 facts; no invented history | 017 |
 | Q8 | **Prerender** for SEO/social: worth a post-build snapshot step? | Yes, after the revamp | 024 |
-| Q9 | Approve the **hero and section headlines** in plan 025? | Review the table in 025 | 010, 011, 025 |
+| Q9 | Approve the **hero and section headlines** in plan 025? **Answered 2026-12-02: approved with the hero sign-off ("finish the whole plan")** | Review the table in 025 | 010, 011, 025 |
 | Q10 | Add **phone number** as a contact-form field? **Answered (session 1): yes, optional** | Yes, optional field, included in the WhatsApp text | 002 |
 | Q11 | Any plan for **domestic (India) packages**? | If not soon, the "Domestic" filter disappears automatically | 003, 013 |
 | Q12 | An **SVG logo** source file? | Strongly preferred over the PNGs | 020, 022 |
@@ -1643,9 +1643,9 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 007 | Button system + CTA vocabulary | P1 | F-07, F-28, F-29, F-53 | 006 | DONE |
 | 008 | Primitives: Section, Heading, Chip, Ticket, Stat | P2 | F-30 | 006 | DONE |
 | 009 | Motion system: Reveal, deletions, gentle RM | P1 | F-25, F-46–F-48 | 006 | DONE |
-| 010 | Cinematic hero + boarding-pass enquiry ✋ checkpoint | P2 | F-35, F-55* | 001, 002, 006–008 | DONE ✋ sign-off |
+| 010 | Cinematic hero + boarding-pass enquiry ✋ checkpoint | P2 | F-35, F-55* | 001, 002, 006–008 | DONE (signed off) |
 | 011 | Home narrative, route map, trust story (011a/011b) | P1 | F-30, F-31 | 008–010, 012 | TODO |
-| 012 | Ticket card + featured bento | P1 | F-06, F-32, F-33, F-43 | 006–008 | TODO |
+| 012 | Ticket card + featured bento | P1 | F-06, F-32, F-33, F-43 | 006–008 | DONE |
 | 013 | /packages: sticky filters, URL, FLIP | P2 | F-17, F-36, F-52 | 004, 012 | TODO |
 | 014 | Detail: rail, variants, sticky bar, timeline (014a/014b) | P2 | F-08, F-34, F-39, F-51 | 004, 007, 008, 012 | TODO |
 | 015 | Gallery + Lightbox v2 | P1 | F-05, F-26, F-54, F-57 | 004, 022 | TODO |
