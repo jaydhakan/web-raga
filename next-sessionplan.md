@@ -1192,7 +1192,7 @@ export function Reveal({ as: Tag = 'div', children, className = '', stagger = fa
 ---
 
 #### 011 — Home narrative restructure, route map, trust story
-- **Status:** 011a DONE · 011b TODO · 011a notes: Home at 375 = 8,760 px (was 21,749); no image repeats. `FaqList` (hairline `<details>`, two-bar `+`, A-23 `::details-content` ease) built here for the final CTA and reused by 018. `CtaTicket` (pine ticket) backs both `FinalCta` and the restyled `ContactCtaSection` (no sand wrapper; eyebrow prop dropped). Ghost buttons turn amber inside `.surface-dark`. Display numerals use `lining-nums` (Cormorant's default old-style figures read "01" as "oı"). `TestimonialsSection` stays in the reviews slot until 016; `FaqSection` (FAQ page) until 018. Deleted: `HomeExperienceSections.tsx`, `TrustSection.tsx`, `whyChooseItems`, `trustBadges` (and its Q4 TODO; the claim is gone from the site) · **Severity:** P1 · **Area:** slop / layout / motion
+- **Status:** 011a DONE · 011b DONE · 011a notes: Home at 375 = 8,760 px (was 21,749); no image repeats. `FaqList` (hairline `<details>`, two-bar `+`, A-23 `::details-content` ease) built here for the final CTA and reused by 018. `CtaTicket` (pine ticket) backs both `FinalCta` and the restyled `ContactCtaSection` (no sand wrapper; eyebrow prop dropped). Ghost buttons turn amber inside `.surface-dark`. Display numerals use `lining-nums` (Cormorant's default old-style figures read "01" as "oı"). `TestimonialsSection` stays in the reviews slot until 016; `FaqSection` (FAQ page) until 018. Deleted: `HomeExperienceSections.tsx`, `TrustSection.tsx`, `whyChooseItems`, `trustBadges` (and its Q4 TODO; the claim is gone from the site). 011b notes: pins are HTML `<Link>`s positioned over the SVG by the same projection (percent coordinates) instead of `<a>` inside the SVG, giving real 44 px targets, the shared focus ring and crisp labels; the SVG only draws arcs (`role=img` + `<title>`). Labels show name + lowest price (no thumbnail tooltip). Under 768 px the pins are dots and a 2-column link list sits below. `.route-pin` animates `scale` (not `transform`) so it doesn't fight the centring translate. The map wrapper skips the generic reveal fade so the draw is visible · **Severity:** P1 · **Area:** slop / layout / motion
 - **Findings:** F-30, F-31 (+ A-10–A-13) · **Depends on:** 008, 009, 010, 012 (cards) · **Scope:** split **011a** (order, merges, how-it-works, final CTA) and **011b** (route map), ~300 lines each
 
 **011a steps**
@@ -1645,7 +1645,7 @@ These are decisions only the owner can make. Each one names the plans it blocks.
 | 009 | Motion system: Reveal, deletions, gentle RM | P1 | F-25, F-46–F-48 | 006 | DONE |
 | 010 | Cinematic hero + boarding-pass enquiry ✋ checkpoint | P2 | F-35, F-55* | 001, 002, 006–008 | DONE (signed off) |
 | 011a | Home narrative: order, how-it-works, trust story, final CTA, real trips | P1 | F-30, F-31 | 008–010, 012 | DONE |
-| 011b | Route map | P1 | F-31 (A-12, A-13) | 011a | TODO |
+| 011b | Route map | P1 | F-31 (A-12, A-13) | 011a | DONE |
 | 012 | Ticket card + featured bento | P1 | F-06, F-32, F-33, F-43 | 006–008 | DONE |
 | 013 | /packages: sticky filters, URL, FLIP | P2 | F-17, F-36, F-52 | 004, 012 | TODO |
 | 014 | Detail: rail, variants, sticky bar, timeline (014a/014b) | P2 | F-08, F-34, F-39, F-51 | 004, 007, 008, 012 | TODO |

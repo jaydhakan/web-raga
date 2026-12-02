@@ -273,6 +273,24 @@ html:has(.brief-sheet[open]) { overflow: hidden; }
   .faq-plus { transition: none; }
   .faq-item[open] .faq-plus { transform: none; }
 }
+/* Route map (A-12 draw, A-13 pins) */
+.route-line { fill: none; stroke: var(--raga-gold); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+@supports (animation-timeline: view()) {
+  .route-map .route-line { animation: draw linear both; animation-timeline: view(); animation-range: entry 10% cover 55%; }
+}
+@supports not (animation-timeline: view()) {
+  .route-map[data-reveal='in'] .route-line { transition: stroke-dashoffset 1600ms var(--ease-in-out); transition-delay: calc(var(--i) * 120ms); stroke-dashoffset: 0; }
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.route-pin { opacity: 0; scale: .9; transition: opacity 280ms var(--ease-out), scale 280ms var(--ease-out); transition-delay: calc(var(--i) * 120ms + 1400ms); }
+.route-map[data-reveal='in'] .route-pin { opacity: 1; scale: 1; }
+/* The map's own fade-up would hide the drawing; keep the wrapper still and let the lines do the work */
+.route-map[data-reveal] { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .route-line { stroke-dashoffset: 0 !important; animation: none !important; }
+  .route-pin { opacity: 1; scale: 1; transition: none; }
+}
+
 /* Section reveal (A-10, <Reveal>) */
 [data-reveal] { transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
 [data-reveal='out'] { opacity: 0; transform: translateY(24px); }
